@@ -7,10 +7,10 @@ import { supabase } from "@/lib/supabase";
 
 type Politician = {
   id: string;
-  nome: string;
-  foto_url: string | null;
-  biografia: string | null;
-  data_de_aniversario: string | null;
+  name: string;
+  photo_url: string | null;
+  biography: string | null;
+  birth_date: string | null;
 };
 
 export default function AdminPage() {
@@ -27,12 +27,12 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false);
 
   async function loadPoliticians() {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("politicians")
       .select("*")
-      .order("nome");
+      .order("name");
 
-    setPoliticians(data || []);
+    if (!error) setPoliticians(data || []);
   }
 
   useEffect(() => {
@@ -70,10 +70,10 @@ export default function AdminPage() {
     setMessage("");
 
     const { error } = await supabase.from("politicians").insert({
-      nome,
-      foto_url: foto || null,
-      biografia: biografia || null,
-      data_de_aniversario: aniversario || null,
+      name: nome,
+      photo_url: foto || null,
+      biography: biografia || null,
+      birth_date: aniversario || null,
     });
 
     setSaving(false);
@@ -119,36 +119,25 @@ export default function AdminPage() {
 
       <form onSubmit={savePolitician}>
         <label>Nome completo</label>
-        <input
-          required
-          value={nome}
+        <input required value={nome}
           onChange={(e) => setNome(e.target.value)}
-          style={inputStyle}
-        />
+          style={inputStyle} />
 
         <label>URL da foto</label>
-        <input
-          value={foto}
+        <input value={foto}
           onChange={(e) => setFoto(e.target.value)}
           placeholder="https://..."
-          style={inputStyle}
-        />
+          style={inputStyle} />
 
         <label>Biografia</label>
-        <textarea
-          value={biografia}
+        <textarea value={biografia}
           onChange={(e) => setBiografia(e.target.value)}
-          rows={4}
-          style={inputStyle}
-        />
+          rows={4} style={inputStyle} />
 
         <label>Data de nascimento</label>
-        <input
-          type="date"
-          value={aniversario}
+        <input type="date" value={aniversario}
           onChange={(e) => setAniversario(e.target.value)}
-          style={inputStyle}
-        />
+          style={inputStyle} />
 
         <button type="submit" disabled={saving} style={buttonStyle}>
           {saving ? "Salvando..." : "Cadastrar político"}
@@ -171,8 +160,8 @@ export default function AdminPage() {
             borderRadius: 8,
             marginBottom: 10
           }}>
-            <strong>{politician.nome}</strong>
-            {politician.biografia && <p>{politician.biografia}</p>}
+            <strong>{politician.name}</strong>
+            {politician.biography && <p>{politician.biography}</p>}
           </div>
         ))
       )}
