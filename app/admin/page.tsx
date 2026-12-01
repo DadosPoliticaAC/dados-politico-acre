@@ -150,6 +150,37 @@ export default function SourcesPage() {
 
   return (
     <main style={{
+      
+<button
+  onClick={async () => {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+
+    if (!token) {
+      alert("Faça login novamente.");
+      return;
+    }
+
+    const response = await fetch("/api/fontes/dados-abertos", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      alert(result.error || "Erro na consulta.");
+      return;
+    }
+
+    alert(`Consulta concluída! Conjuntos encontrados: ${result.total}`);
+  }}
+>
+  Consultar Dados Abertos do Acre
+</button>
+
       maxWidth: 1100,
       margin: "0 auto",
       padding: 24,
