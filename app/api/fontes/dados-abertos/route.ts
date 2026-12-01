@@ -5,6 +5,10 @@ import { createClient } from "@supabase/supabase-js";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  let supabase: ReturnType<typeof createClient> | null = null;
+  let runId: string | null = null;
+  let sourceId: string | null = null;
+
   try {
     const authorization = request.headers.get("authorization");
 
@@ -17,7 +21,7 @@ export async function POST(request: Request) {
 
     const token = authorization.replace("Bearer ", "");
 
-    const supabase = createClient(
+    supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
       {
@@ -58,13 +62,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const sourceUrl =
+    const registeredUrl =
       "https://www.dados.ac.gov.br/api/3/action/package_search";
 
     const { data: source, error: sourceError } = await supabase
       .from("data_sources")
       .select("id")
-      .eq("source_url", sourceUrl)
+      .eq("source_url", registeredUrl)
       .limit(1)
       .single();
 
@@ -74,6 +78,8 @@ export async function POST(request: Request) {
         { status: 404 }
       );
     }
+
+    sourceId = source.id;
 
     const { data: run, error: runError } = await supabase
       .from("data_import_runs")
@@ -85,14 +91,18 @@ export async function POST(request: Request) {
       .single();
 
     if (runError || !run) {
-      return NextResponse.json(
-        { error: "Não foi possível iniciar o registro da consulta." },
-        { status: 500 }
+      throw new Error(
+        "Não foi possível iniciar o registro da consulta: " +
+        (runError?.message || "erro desconhecido")
       );
     }
 
-    const response = await fetch(
-      `${sourceUrl}?q=*&rows=100`,
+    runId = run.id;
+
+    const apiBase = "https://dados.ac.gov.br/api/3/action";
+
+    const listResponse = await fetch(
+      `${apiBase}/package_list`,
       {
         headers: { Accept: "application/json" },
         cache: "no-store",
@@ -100,42 +110,74 @@ export async function POST(request: Request) {
       }
     );
 
-    if (!response.ok) {
-      throw new Error(`Portal respondeu com HTTP ${response.status}`);
+    if (!listResponse.ok) {
+      throw new Error(
+        `Portal respondeu com HTTP ${listResponse.status}`
+      );
     }
 
-    const result = await response.json();
+    const listResult = await listResponse.json();
 
-    if (!result.success || !result.result) {
-      throw new Error("Resposta inválida da API CKAN.");
+    if (!listResult.success || !Array.isArray(listResult.result)) {
+      throw new Error("A API não retornou uma lista válida de conjuntos.");
     }
 
-    const datasets = result.result.results || [];
+    const packageNames: string[] = listResult.result;
 
-    const catalog = datasets.map((dataset: any) => ({
-      id: dataset.id,
-      title: dataset.title,
-      name: dataset.name,
-      notes: dataset.notes,
-      organization: dataset.organization?.title || null,
-      resources: (dataset.resources || []).map((resource: any) => ({
-        name: resource.name,
-        format: resource.format,
-        url: resource.url,
-      })),
-    }));
+    const catalog = [];
+
+    for (const packageName of packageNames) {
+      const detailResponse = await fetch(
+        `${apiBase}/package_show?id=${encodeURIComponent(packageName)}`,
+        {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          signal: AbortSignal.timeout(20000),
+        }
+      );
+
+      if (!detailResponse.ok) {
+        continue;
+      }
+
+      const detailResult = await detailResponse.json();
+
+      if (!detailResult.success || !detailResult.result) {
+        continue;
+      }
+
+      const dataset = detailResult.result;
+
+      catalog.push({
+        id: dataset.id,
+        name: dataset.name,
+        title: dataset.title,
+        notes: dataset.notes,
+        organization: dataset.organization?.title || null,
+        metadata_modified: dataset.metadata_modified || null,
+        resources: (dataset.resources || []).map((resource: any) => ({
+          id: resource.id,
+          name: resource.name,
+          format: resource.format,
+          url: resource.url,
+        })),
+      });
+    }
 
     const { error: updateRunError } = await supabase
       .from("data_import_runs")
       .update({
         status: "success",
         finished_at: new Date().toISOString(),
-        records_read: datasets.length,
+        records_read: catalog.length,
       })
-      .eq("id", run.id);
+      .eq("id", runId);
 
     if (updateRunError) {
-      throw new Error("Consulta realizada, mas não foi possível registrar o resultado.");
+      throw new Error(
+        "Consulta realizada, mas houve erro ao registrar o resultado: " +
+        updateRunError.message
+      );
     }
 
     await supabase
@@ -145,16 +187,37 @@ export async function POST(request: Request) {
         sync_status: "success",
         last_error: null,
       })
-      .eq("id", source.id);
+      .eq("id", sourceId);
 
     return NextResponse.json({
       success: true,
       message: "Catálogo consultado com sucesso.",
-      total: datasets.length,
+      total: catalog.length,
       datasets: catalog,
     });
 
   } catch (error: any) {
+    if (supabase && runId) {
+      await supabase
+        .from("data_import_runs")
+        .update({
+          status: "failed",
+          finished_at: new Date().toISOString(),
+          error_message: error.message || "Erro na integração.",
+        })
+        .eq("id", runId);
+    }
+
+    if (supabase && sourceId) {
+      await supabase
+        .from("data_sources")
+        .update({
+          sync_status: "failed",
+          last_error: error.message || "Erro na integração.",
+        })
+        .eq("id", sourceId);
+    }
+
     return NextResponse.json(
       {
         success: false,
