@@ -18,51 +18,77 @@ type Source = {
   last_error: string | null;
 };
 
+const initialForm = {
+  name: "",
+  agency: "",
+  sphere: "state",
+  data_type: "other",
+  source_url: "",
+  access_type: "manual",
+};
+
+const inputStyle: React.CSSProperties = {
+  width: "100%",
+  padding: 11,
+  border: "1px solid #cbd5e1",
+  borderRadius: 6,
+  marginTop: 5,
+  marginBottom: 14,
+  boxSizing: "border-box",
+};
+
+const buttonStyle: React.CSSProperties = {
+  padding: "11px 16px",
+  background: "#1d4ed8",
+  color: "#fff",
+  border: 0,
+  borderRadius: 6,
+  cursor: "pointer",
+  fontWeight: 600,
+};
+
 export default function SourcesPage() {
   const [sources, setSources] = useState<Source[]>([]);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [consulting, setConsulting] = useState(false);
   const [message, setMessage] = useState("");
+  const [form, setForm] = useState(initialForm);
 
-  const [form, setForm] = useState({
-    name: "",
-    agency: "",
-    sphere: "state",
-    data_type: "expenses",
-    source_url: "",
-    access_type: "manual",
-  });
+  useEffect(() => {
+    checkAdmin();
+  }, []);
 
   async function checkAdmin() {
-    const { data: auth } = await supabase.auth.getUser();
+    const { data } = await supabase.auth.getUser();
 
-    if (!auth.user) {
+    if (!data.user) {
       window.location.href = "/login";
-      return false;
+      return;
     }
 
-    const { data: profile } = await supabase
+    const { data: profile, error } = await supabase
       .from("profiles")
       .select("role, active")
-      .eq("id", auth.user.id)
+      .eq("id", data.user.id)
       .single();
 
-    if (!profile || profile.role !== "primary" || !profile.active) {
-      window.location.href = "/";
-      return false;
+    if (
+      error ||
+      !profile ||
+      profile.role !== "primary" ||
+      profile.active !== true
+    ) {
+      setMessage("Acesso restrito ao administrador principal.");
+      setLoading(false);
+      return;
     }
 
-    return true;
+    await loadSources();
   }
 
   async function loadSources() {
     setLoading(true);
-
-    const allowed = await checkAdmin();
-
-    if (!allowed) {
-      setLoading(false);
-      return;
-    }
 
     const { data, error } = await supabase
       .from("data_sources")
@@ -78,12 +104,9 @@ export default function SourcesPage() {
     setLoading(false);
   }
 
-  useEffect(() => {
-    loadSources();
-  }, []);
-
-  async function addSource(e: React.FormEvent) {
-    e.preventDefault();
+  async function addSource(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true);
     setMessage("");
 
     const { error } = await supabase
@@ -95,22 +118,14 @@ export default function SourcesPage() {
       });
 
     if (error) {
-      setMessage("Erro ao cadastrar: " + error.message);
-      return;
+      setMessage("Erro ao cadastrar fonte: " + error.message);
+    } else {
+      setMessage("Fonte cadastrada com sucesso.");
+      setForm(initialForm);
+      await loadSources();
     }
 
-    setMessage("Fonte cadastrada com sucesso.");
-
-    setForm({
-      name: "",
-      agency: "",
-      sphere: "state",
-      data_type: "expenses",
-      source_url: "",
-      access_type: "manual",
-    });
-
-    loadSources();
+    setSaving(false);
   }
 
   async function toggleSource(source: Source) {
@@ -120,279 +135,257 @@ export default function SourcesPage() {
       .eq("id", source.id);
 
     if (error) {
-      setMessage(error.message);
+      setMessage("Erro ao atualizar fonte: " + error.message);
     } else {
-      loadSources();
+      await loadSources();
     }
   }
 
-  const types: Record<string, string> = {
-    expenses: "Despesas públicas",
-    personnel: "Servidores e comissionados",
-    movements: "Nomeações e exonerações",
-    legislative: "Despesas parlamentares",
-    staff: "Quantidade de funcionários",
-    budget: "Orçamento e arrecadação",
-    projects: "Obras e investimentos",
-    contracts: "Contratos e licitações",
-    other: "Outros dados",
-  };
+  async function consultOpenData() {
+    setConsulting(true);
+    setMessage("");
 
-  const spheres: Record<string, string> = {
-    municipal: "Municipal",
-    state: "Estadual",
-    federal: "Federal",
-  };
+    try {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+
+      if (!token) {
+        setMessage("Faça login novamente.");
+        return;
+      }
+
+      const response = await fetch("/api/fontes/dados-abertos", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        setMessage(result.error || "Erro na consulta.");
+        return;
+      }
+
+      setMessage(
+        `Consulta concluída. Conjuntos encontrados: ${result.total}.`
+      );
+
+      await loadSources();
+    } catch {
+      setMessage("Erro ao conectar com o serviço de dados abertos.");
+    } finally {
+      setConsulting(false);
+    }
+  }
 
   if (loading) {
     return <main style={{ padding: 32 }}>Carregando painel...</main>;
   }
 
   return (
-    <main style={{
-      
-<button
-  onClick={async () => {
-    const { data } = await supabase.auth.getSession();
-    const token = data.session?.access_token;
+    <main
+      style={{
+        maxWidth: 1100,
+        margin: "0 auto",
+        padding: 24,
+        color: "#172033",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <h1>Fontes e Integrações</h1>
 
-    if (!token) {
-      alert("Faça login novamente.");
-      return;
-    }
-
-    const response = await fetch("/api/fontes/dados-abertos", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      alert(result.error || "Erro na consulta.");
-      return;
-    }
-
-    alert(`Consulta concluída! Conjuntos encontrados: ${result.total}`);
-  }}
->
-  Consultar Dados Abertos do Acre
-</button>
-
-      maxWidth: 1100,
-      margin: "0 auto",
-      padding: 24,
-      color: "#172033",
-      fontFamily: "Arial, sans-serif"
-    }}>
-      <a href="/admin" style={{ color: "#2563eb" }}>
-        ← Voltar ao painel administrativo
-      </a>
-
-      <h1 style={{ marginTop: 24 }}>
-        Fontes e integrações
-      </h1>
-
-      <p style={{ color: "#64748b" }}>
-        Cadastro e acompanhamento das fontes oficiais do Banco de Dados Políticos AC.
+      <p>
+        Gerenciamento das fontes oficiais utilizadas pelo Banco de Dados
+        Políticos AC.
       </p>
 
+      <button
+        onClick={consultOpenData}
+        disabled={consulting}
+        style={{
+          ...buttonStyle,
+          opacity: consulting ? 0.6 : 1,
+        }}
+      >
+        {consulting
+          ? "Consultando..."
+          : "Consultar Dados Abertos do Acre"}
+      </button>
+
       {message && (
-        <p style={{
-          padding: 12,
-          background: "#eff6ff",
-          borderRadius: 8
-        }}>
+        <p
+          style={{
+            padding: 12,
+            background: "#eff6ff",
+            borderRadius: 6,
+            marginTop: 16,
+          }}
+        >
           {message}
         </p>
       )}
 
-      <section style={{
-        marginTop: 28,
-        padding: 22,
-        border: "1px solid #e2e8f0",
-        borderRadius: 12
-      }}>
-        <h2>Adicionar fonte oficial</h2>
+      <hr style={{ margin: "28px 0" }} />
 
-        <form onSubmit={addSource}>
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: 14
-          }}>
-            <label>
-              Nome da fonte
-              <input
-                required
-                value={form.name}
-                onChange={e => setForm({ ...form, name: e.target.value })}
-                placeholder="Portal da Transparência"
-                style={inputStyle}
-              />
-            </label>
+      <h2>Cadastrar nova fonte</h2>
 
-            <label>
-              Órgão responsável
-              <input
-                required
-                value={form.agency}
-                onChange={e => setForm({ ...form, agency: e.target.value })}
-                placeholder="Governo do Acre"
-                style={inputStyle}
-              />
-            </label>
+      <form onSubmit={addSource}>
+        <label>Nome da fonte</label>
+        <input
+          style={inputStyle}
+          value={form.name}
+          onChange={(e) =>
+            setForm({ ...form, name: e.target.value })
+          }
+          required
+        />
 
-            <label>
-              Esfera
-              <select
-                value={form.sphere}
-                onChange={e => setForm({ ...form, sphere: e.target.value })}
-                style={inputStyle}
-              >
-                <option value="municipal">Municipal</option>
-                <option value="state">Estadual</option>
-                <option value="federal">Federal</option>
-              </select>
-            </label>
+        <label>Órgão responsável</label>
+        <input
+          style={inputStyle}
+          value={form.agency}
+          onChange={(e) =>
+            setForm({ ...form, agency: e.target.value })
+          }
+          required
+        />
 
-            <label>
-              Tipo de informação
-              <select
-                value={form.data_type}
-                onChange={e => setForm({ ...form, data_type: e.target.value })}
-                style={inputStyle}
-              >
-                {Object.entries(types).map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
-                ))}
-              </select>
-            </label>
+        <label>Esfera</label>
+        <select
+          style={inputStyle}
+          value={form.sphere}
+          onChange={(e) =>
+            setForm({ ...form, sphere: e.target.value })
+          }
+        >
+          <option value="state">Estadual</option>
+          <option value="municipal">Municipal</option>
+          <option value="federal">Federal</option>
+        </select>
 
-            <label>
-              Forma de acesso
-              <select
-                value={form.access_type}
-                onChange={e => setForm({ ...form, access_type: e.target.value })}
-                style={inputStyle}
-              >
-                <option value="manual">Manual</option>
-                <option value="api">API</option>
-                <option value="csv">Arquivo CSV</option>
-                <option value="json">Arquivo JSON</option>
-              </select>
-            </label>
+        <label>Tipo de informação</label>
+        <select
+          style={inputStyle}
+          value={form.data_type}
+          onChange={(e) =>
+            setForm({ ...form, data_type: e.target.value })
+          }
+        >
+          <option value="personnel">Servidores e pessoal</option>
+          <option value="expenses">Despesas públicas</option>
+          <option value="legislative">Despesas legislativas</option>
+          <option value="contracts">Contratos</option>
+          <option value="projects">Obras e projetos</option>
+          <option value="other">Outros dados</option>
+        </select>
 
-            <label>
-              Endereço oficial da fonte
-              <input
-                required
-                type="url"
-                value={form.source_url}
-                onChange={e => setForm({ ...form, source_url: e.target.value })}
-                placeholder="https://..."
-                style={inputStyle}
-              />
-            </label>
-          </div>
+        <label>Endereço da fonte ou API</label>
+        <input
+          style={inputStyle}
+          type="url"
+          value={form.source_url}
+          onChange={(e) =>
+            setForm({ ...form, source_url: e.target.value })
+          }
+          required
+        />
 
-          <button type="submit" style={buttonStyle}>
-            Cadastrar fonte
-          </button>
-        </form>
-      </section>
+        <label>Forma de acesso</label>
+        <select
+          style={inputStyle}
+          value={form.access_type}
+          onChange={(e) =>
+            setForm({ ...form, access_type: e.target.value })
+          }
+        >
+          <option value="api">API</option>
+          <option value="csv">CSV</option>
+          <option value="json">JSON</option>
+          <option value="manual">Manual</option>
+        </select>
 
-      <section style={{ marginTop: 36 }}>
-        <h2>Fontes cadastradas ({sources.length})</h2>
+        <button
+          type="submit"
+          disabled={saving}
+          style={buttonStyle}
+        >
+          {saving ? "Salvando..." : "Cadastrar fonte"}
+        </button>
+      </form>
 
-        {sources.length === 0 && (
-          <p>Nenhuma fonte cadastrada.</p>
-        )}
+      <hr style={{ margin: "32px 0" }} />
 
-        <div style={{ display: "grid", gap: 14 }}>
-          {sources.map(source => (
-            <article
-              key={source.id}
-              style={{
-                padding: 18,
-                border: "1px solid #e2e8f0",
-                borderRadius: 12
-              }}
+      <h2>Fontes cadastradas ({sources.length})</h2>
+
+      {sources.length === 0 && (
+        <p>Nenhuma fonte cadastrada.</p>
+      )}
+
+      {sources.map((source) => (
+        <section
+          key={source.id}
+          style={{
+            border: "1px solid #dbe2ea",
+            borderRadius: 8,
+            padding: 18,
+            marginBottom: 14,
+          }}
+        >
+          <h3>{source.name}</h3>
+
+          <p>
+            <strong>Órgão:</strong> {source.agency}
+          </p>
+
+          <p>
+            <strong>Esfera:</strong> {source.sphere}
+          </p>
+
+          <p>
+            <strong>Tipo:</strong> {source.data_type}
+          </p>
+
+          <p>
+            <strong>Endereço:</strong>{" "}
+            <a
+              href={source.source_url}
+              target="_blank"
+              rel="noreferrer"
             >
-              <div style={{
-                display: "flex",
-                justifyContent: "space-between",
-                flexWrap: "wrap",
-                gap: 12
-              }}>
-                <div>
-                  <h3 style={{ margin: 0 }}>{source.name}</h3>
-                  <p>{source.agency} · {spheres[source.sphere]}</p>
-                  <p>{types[source.data_type] || source.data_type}</p>
-                  <p>
-                    Acesso: {source.access_type.toUpperCase()}
-                  </p>
-                  <a
-                    href={source.source_url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Abrir fonte oficial
-                  </a>
-                  <p>
-                    Última atualização:{" "}
-                    {source.last_sync_at
-                      ? new Date(source.last_sync_at).toLocaleString("pt-BR")
-                      : "Ainda não sincronizada"}
-                  </p>
-                  <p>
-                    Situação: {source.sync_status}
-                  </p>
-                  {source.last_error && (
-                    <p style={{ color: "#b91c1c" }}>
-                      Erro: {source.last_error}
-                    </p>
-                  )}
-                </div>
+              Acessar fonte
+            </a>
+          </p>
 
-                <button
-                  onClick={() => toggleSource(source)}
-                  style={{
-                    ...buttonStyle,
-                    background: source.active ? "#991b1b" : "#166534",
-                    height: 42
-                  }}
-                >
-                  {source.active ? "Desativar" : "Ativar"}
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+          <p>
+            <strong>Status:</strong> {source.sync_status}
+          </p>
+
+          <p>
+            <strong>Última consulta:</strong>{" "}
+            {source.last_sync_at
+              ? new Date(source.last_sync_at).toLocaleString("pt-BR")
+              : "Ainda não consultada"}
+          </p>
+
+          {source.last_error && (
+            <p style={{ color: "#b91c1c" }}>
+              <strong>Erro:</strong> {source.last_error}
+            </p>
+          )}
+
+          <button
+            onClick={() => toggleSource(source)}
+            style={{
+              ...buttonStyle,
+              background: source.active ? "#b91c1c" : "#15803d",
+            }}
+          >
+            {source.active ? "Desativar fonte" : "Ativar fonte"}
+          </button>
+        </section>
+      ))}
     </main>
   );
 }
-
-const inputStyle: React.CSSProperties = {
-  display: "block",
-  width: "100%",
-  padding: 11,
-  marginTop: 6,
-  border: "1px solid #cbd5e1",
-  borderRadius: 7,
-  boxSizing: "border-box",
-};
-
-const buttonStyle: React.CSSProperties = {
-  marginTop: 18,
-  padding: "12px 20px",
-  border: 0,
-  borderRadius: 7,
-  background: "#1d4ed8",
-  color: "#fff",
-  cursor: "pointer",
-  fontWeight: 600,
-};
