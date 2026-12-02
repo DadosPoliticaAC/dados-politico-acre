@@ -89,7 +89,7 @@ export default function Home() {
                     <strong>{item.title}</strong>
                     <span>{item.detail}</span>
                     {scope === "municipio" && <small>{municipality}</small>}
-                    <b>Consultar ↗</b>
+                    <b className="institution-link">Consultar</b>
                   </a>
                 ))}
               </div>
