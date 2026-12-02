@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
@@ -36,13 +35,22 @@ function normalize(value: string) {
 }
 
 export default function ConsultaPage() {
-  const params = useSearchParams();
   const [rows, setRows] = useState<MandateRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [scope, setScope] = useState(params.get("scope") || "municipio");
-  const [municipality, setMunicipality] = useState(params.get("municipio") || "Rio Branco");
-  const [office, setOffice] = useState(params.get("office") || "");
+  const [scope, setScope] = useState("municipio");
+  const [municipality, setMunicipality] = useState("Rio Branco");
+  const [office, setOffice] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedScope = params.get("scope");
+    const requestedMunicipality = params.get("municipio");
+    const requestedOffice = params.get("office");
+    if (requestedScope === "estado" || requestedScope === "municipio") setScope(requestedScope);
+    if (requestedMunicipality && municipalities.includes(requestedMunicipality)) setMunicipality(requestedMunicipality);
+    if (requestedOffice) setOffice(requestedOffice);
+  }, []);
 
   useEffect(() => {
     let active = true;
