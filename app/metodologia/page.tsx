@@ -87,7 +87,7 @@ const sources = [
   },
   {
     title: "ALEAC — Relatório de Gestão Fiscal do 3º quadrimestre de 2025",
-    detail: "Demonstrativo oficial do exercício de 2025, com DTP de R$ 191.764.474,84 (1,71% da RCL ajustada) e os limites máximo, prudencial e de alerta. Período de janeiro a dezembro de 2025.",
+    detail: "Demonstrativo oficial do exercício de 2025, com limites fiscais e DTP de 1,71% da RCL ajustada no quadro-resumo. Há divergência entre o total da despesa líquida e o quadro-resumo; por isso, o registro monetário de DTP permanece pendente de conferência manual.",
     url: "https://app.al.ac.leg.br/relatorios/51/download"
   },
   {
