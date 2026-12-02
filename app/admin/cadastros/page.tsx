@@ -188,6 +188,7 @@ export default function CadastrosPage() {
             <option value="active">Em exercício</option>
             <option value="finished">Encerrado</option>
             <option value="interrupted">Interrompido</option>
+            <option value="elected">Eleito(a) — posse futura</option>
           </select>
           <button style={button} disabled={savingMandate || politicians.length === 0}>{savingMandate ? "Salvando…" : "Cadastrar mandato"}</button>
         </form>
