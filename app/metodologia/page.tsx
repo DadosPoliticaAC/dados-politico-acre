@@ -161,6 +161,21 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-de-contrato-administrativo-n%C2%BA3472026-presta%C3%A7%C3%A3o-de-servi%C3%A7os-de-reprografia"
   },
   {
+    title: "Cruzeiro do Sul — Contrato nº 420/2026, plataforma de acompanhamento fiscal",
+    detail: "Licenciamento de plataforma para centralização de dados contábeis e geração de relatórios e indicadores fiscais. Valor global publicado de R$ 65.000,00, sendo R$ 60.000,00 pelo licenciamento por 12 meses e R$ 5.000,00 pela implantação. Valor contratual não equivale a pagamento realizado.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA4202026-falcon-tech-ltda-dl-n%C2%BA0062026-doeac-n%C2%BA14363"
+  },
+  {
+    title: "Cruzeiro do Sul — Contrato nº 425/2026, aquisição de veículos administrativos",
+    detail: "Aquisição de dois veículos Volkswagen Polo Sense, com valor global publicado de R$ 221.174,00, prazo de entrega de até 60 dias após ordem de entrega e vigência de 12 meses. Valor contratual não equivale a pagamento realizado.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA4252026-recol-ve%C3%ADculos-ltda-pe-n%C2%BA0252026-doeac-n%C2%BA14377"
+  },
+  {
+    title: "Cruzeiro do Sul — Contrato nº 557/2026, fornecimento de gêneros alimentícios",
+    detail: "Fornecimento parcelado de gêneros alimentícios à Secretaria Municipal de Educação, Esporte e Lazer, por adesão à ata de registro de preços originária da Prefeitura de Rodrigues Alves. Valor global publicado de R$ 434.985,00; vigência de 23/11/2026 a 23/11/2027. Valor contratual não equivale a pagamento realizado.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA5572026-a.-o.-santos-ltda-pp-srp-n%C2%BA0082026-doeac-n%C2%BA14440"
+  },
+  {
     title: "Prefeitura de Cruzeiro do Sul — Designação de gestores e fiscais de contratos",
     detail: "Página oficial que reúne portarias de designação dos responsáveis pela gestão e fiscalização dos contratos municipais. A página lista atos de 2025, 2024, 2023, 2022 e 2021; informa que o conteúdo acompanha as publicações do Diário Oficial. A coleta de portarias ainda depende de leitura e vinculação individual a cada contrato.",
     url: "https://www.cruzeirodosul.ac.gov.br/paginas/fiscal-de-contratos"
