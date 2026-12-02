@@ -1,0 +1,138 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+
+type MandateRow = {
+  id: string;
+  position: string;
+  sphere: string;
+  municipality_id: number | null;
+  party_id: number | null;
+  start_date: string | null;
+  end_date: string | null;
+  status: string;
+  politicians: { id: string; name: string; photo_url: string | null; biography: string | null } | null;
+  municipalities: { name: string } | null;
+  parties: { acronym: string; name: string } | null;
+};
+
+const municipalities = [
+  "Acrelândia", "Assis Brasil", "Brasiléia", "Bujari", "Capixaba",
+  "Cruzeiro do Sul", "Epitaciolândia", "Feijó", "Jordão", "Mâncio Lima",
+  "Manoel Urbano", "Marechal Thaumaturgo", "Plácido de Castro", "Porto Acre",
+  "Porto Walter", "Rio Branco", "Rodrigues Alves", "Santa Rosa do Purus",
+  "Sena Madureira", "Senador Guiomard", "Tarauacá", "Xapuri"
+];
+
+const labels: Record<string, string> = {
+  municipal: "Municipal", state: "Estadual", federal: "Federal",
+};
+
+function normalize(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+export default function ConsultaPage() {
+  const params = useSearchParams();
+  const [rows, setRows] = useState<MandateRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [scope, setScope] = useState(params.get("scope") || "municipio");
+  const [municipality, setMunicipality] = useState(params.get("municipio") || "Rio Branco");
+  const [office, setOffice] = useState(params.get("office") || "");
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      setLoading(true);
+      setError("");
+      let query = supabase
+        .from("mandates")
+        .select("id, position, sphere, municipality_id, party_id, start_date, end_date, status, politicians(id, name, photo_url, biography), municipalities(name), parties(acronym, name)")
+        .gte("start_date", "2024-01-01")
+        .order("position", { ascending: true });
+      if (scope === "municipio") query = query.eq("sphere", "municipal");
+      else query = query.in("sphere", ["state", "federal"]);
+      if (office) query = query.ilike("position", `%${office}%`);
+      const { data, error: queryError } = await query;
+      if (!active) return;
+      if (queryError) setError("Não foi possível carregar os mandatos: " + queryError.message);
+      else setRows((data || []) as unknown as MandateRow[]);
+      setLoading(false);
+    }
+    load();
+    return () => { active = false; };
+  }, [scope, office]);
+
+  const filtered = useMemo(() => rows.filter((row) => {
+    if (scope === "municipio" && row.municipalities?.name && normalize(row.municipalities.name) !== normalize(municipality)) return false;
+    return true;
+  }), [rows, scope, municipality]);
+
+  return (
+    <main className="directory-page">
+      <div className="wrap directory-wrap">
+        <Link href="/" className="directory-back">← Página inicial</Link>
+        <span className="section-kicker">BANCO DE DADOS POLÍTICOS AC</span>
+        <h1>Consulta de representantes</h1>
+        <p className="directory-intro">Mandatos com início a partir de 2024. Os resultados dependem dos registros efetivamente cadastrados e publicados no banco de dados.</p>
+
+        <div className="directory-filters">
+          <label>ESFERA
+            <select value={scope} onChange={(e) => { setScope(e.target.value); setOffice(""); }}>
+              <option value="municipio">Município</option>
+              <option value="estado">Estado e representação federal</option>
+            </select>
+          </label>
+          {scope === "municipio" && <label>MUNICÍPIO
+            <select value={municipality} onChange={(e) => setMunicipality(e.target.value)}>
+              {municipalities.map((name) => <option key={name}>{name}</option>)}
+            </select>
+          </label>}
+          <label>CARGO / INSTITUIÇÃO
+            <select value={office} onChange={(e) => setOffice(e.target.value)}>
+              <option value="">Todos os cargos</option>
+              {scope === "municipio" ? <>
+                <option value="prefeito">Prefeito</option>
+                <option value="vereador">Vereador</option>
+              </> : <>
+                <option value="governador">Governador</option>
+                <option value="deputado estadual">Deputado estadual</option>
+                <option value="deputado federal">Deputado federal</option>
+                <option value="senador">Senador</option>
+              </>}
+            </select>
+          </label>
+        </div>
+
+        {loading && <p className="directory-state">Carregando registros...</p>}
+        {error && <p className="directory-error">{error}</p>}
+        {!loading && !error && filtered.length === 0 && <div className="directory-empty">
+          <strong>Nenhum mandato cadastrado para este filtro.</strong>
+          <p>Isso não significa que o cargo esteja vago ou que não existam representantes. Significa apenas que ainda não há registro correspondente na base desta plataforma.</p>
+        </div>}
+        {!loading && !error && filtered.length > 0 && <>
+          <p className="directory-count">{filtered.length} registro(s) encontrado(s)</p>
+          <div className="politician-grid">
+            {filtered.map((row) => row.politicians && <Link className="politician-card" href={`/politico/${row.politicians.id}`} key={row.id}>
+              <div className="politician-avatar">
+                {row.politicians.photo_url ? <img src={row.politicians.photo_url} alt={row.politicians.name} /> : <span>{row.politicians.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}
+              </div>
+              <div className="politician-card-body">
+                <span className="politician-office">{row.position} · {labels[row.sphere] || row.sphere}</span>
+                <h2>{row.politicians.name}</h2>
+                <p>{row.parties?.acronym || "Partido não informado"}{row.municipalities?.name ? " · " + row.municipalities.name : ""}</p>
+                <small>{row.start_date ? new Date(row.start_date + "T12:00:00").toLocaleDateString("pt-BR") : "Início não informado"} – {row.end_date ? new Date(row.end_date + "T12:00:00").toLocaleDateString("pt-BR") : "Fim não informado"}</small>
+                <b>Ver perfil completo →</b>
+              </div>
+            </Link>)}
+          </div>
+        </>}
+        <p className="directory-note">Dados ausentes são apresentados como não informados. A plataforma não presume valores nem substitui as fontes oficiais.</p>
+      </div>
+    </main>
+  );
+}
