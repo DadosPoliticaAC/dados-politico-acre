@@ -43,7 +43,7 @@ export default function Home() {
         </a>
         <nav className="nav">
           <a href="#consulta">Consultar</a>
-          <a href="/ranking">Ranking</a>
+          <a href="/ranking">Ranking</a>\n          <a href="/vereadores">Vereadores</a>
           <a href="/fiscalizacao">Fiscalização</a>
           <a href="/metodologia">Metodologia</a>
           <a href="/pessoal">Pessoal</a>
