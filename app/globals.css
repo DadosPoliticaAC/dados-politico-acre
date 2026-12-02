@@ -1087,3 +1087,30 @@ select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--acre-yellow);
   outline-offset: 3px;
 }
+
+/* Contraste: amarelo somente em superfícies escuras */
+.eyebrow,
+.section-kicker,
+.brand-copy strong b,
+.section-heading h2 em,
+.preview-inner h2 em {
+  color: var(--green);
+}
+
+.eyebrow-line {
+  background: var(--green);
+}
+
+.hero .eyebrow,
+.hero h1 em,
+.method h2 em,
+.about h2 em,
+.hero-note .shield,
+.hero-index span,
+.about-symbol span {
+  color: var(--acre-yellow);
+}
+
+.hero .eyebrow-line {
+  background: var(--acre-yellow);
+}
