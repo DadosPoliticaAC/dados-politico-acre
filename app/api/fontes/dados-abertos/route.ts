@@ -59,6 +59,9 @@ export async function POST(request: Request) {
       }
     );
 
+    // Compatibilidade com as tabelas do banco Supabase.
+    const db = supabase as any;
+
     const { data: authData, error: authError } =
       await supabase.auth.getUser(token);
 
@@ -70,13 +73,13 @@ export async function POST(request: Request) {
     }
 
     const { data: profileData, error: profileError } =
-      await supabase
+      await db
         .from("profiles")
         .select("role, active")
         .eq("id", authData.user.id)
         .single();
 
-    const profile = profileData as unknown as ProfileData | null;
+    const profile = profileData as ProfileData | null;
 
     if (
       profileError ||
@@ -93,15 +96,12 @@ export async function POST(request: Request) {
     const registeredUrl =
       "https://www.dados.ac.gov.br/api/3/action/package_search";
 
-    const { data: sourceData, error: sourceError } =
-      await supabase
-        .from("data_sources")
-        .select("id")
-        .eq("source_url", registeredUrl)
-        .limit(1)
-        .single();
-
-    const source = sourceData as unknown as { id: string } | null;
+    const { data: source, error: sourceError } = await db
+      .from("data_sources")
+      .select("id")
+      .eq("source_url", registeredUrl)
+      .limit(1)
+      .single();
 
     if (sourceError || !source) {
       return NextResponse.json(
@@ -114,17 +114,14 @@ export async function POST(request: Request) {
 
     sourceId = source.id;
 
-    const { data: runData, error: runError } =
-      await supabase
-        .from("data_import_runs")
-        .insert({
-          source_id: source.id,
-          status: "running",
-        })
-        .select("id")
-        .single();
-
-    const run = runData as unknown as { id: string } | null;
+    const { data: run, error: runError } = await db
+      .from("data_import_runs")
+      .insert({
+        source_id: source.id,
+        status: "running",
+      })
+      .select("id")
+      .single();
 
     if (runError || !run) {
       throw new Error(
@@ -202,7 +199,10 @@ export async function POST(request: Request) {
     );
 
     const catalog = detailResults
-      .filter((dataset): dataset is CkanDataset => dataset !== null)
+      .filter(
+        (dataset): dataset is CkanDataset =>
+          dataset !== null
+      )
       .map((dataset) => ({
         id: dataset.id,
         name: dataset.name,
@@ -218,7 +218,7 @@ export async function POST(request: Request) {
         })),
       }));
 
-    const { error: updateRunError } = await supabase
+    const { error: updateRunError } = await db
       .from("data_import_runs")
       .update({
         status: "success",
@@ -234,7 +234,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { error: updateSourceError } = await supabase
+    const { error: updateSourceError } = await db
       .from("data_sources")
       .update({
         last_sync_at: new Date().toISOString(),
@@ -265,7 +265,7 @@ export async function POST(request: Request) {
         : "Erro desconhecido na integração.";
 
     if (supabase && runId) {
-      await supabase
+      await (supabase as any)
         .from("data_import_runs")
         .update({
           status: "failed",
@@ -276,7 +276,7 @@ export async function POST(request: Request) {
     }
 
     if (supabase && sourceId) {
-      await supabase
+      await (supabase as any)
         .from("data_sources")
         .update({
           sync_status: "failed",
