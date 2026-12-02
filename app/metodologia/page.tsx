@@ -21,11 +21,54 @@ const principles = [
   },
   {
     title: "Dados de pessoal e gastos",
-    body: "Informações sobre cargos em comissão, gabinetes e custos devem ser apresentadas de forma agregada, com período de referência e fonte pública. Dados ausentes não são tratados como zero."
+    body: "Informações sobre cargos em comissão, gabinetes e custos devem ser apresentadas de forma agregada, com período de referência e fonte pública. Dados ausentes não são tratados como zero. Remuneração individual publicada pelo órgão não será replicada como cadastro nominal nesta plataforma."
   },
   {
     title: "Correções e atualização",
     body: "Informações podem ser corrigidas quando houver documentação idônea. O registro deve preservar a indicação de fonte e a situação de conferência, evitando alterações sem justificativa."
+  }
+];
+
+const sources = [
+  {
+    title: "Governo do Estado do Acre — remuneração mensal de servidores",
+    detail: "Portal estadual, sistema Turmalina. Permite filtrar por período, órgão, situação e tipo de contrato e exportar CSV/JSON. A página indicava atualização em 28/11/2026.",
+    url: "https://transparencia.ac.gov.br/servidores"
+  },
+  {
+    title: "Governo do Estado do Acre — tabelas salariais",
+    detail: "Estrutura remuneratória do Poder Executivo estadual para o exercício de 2026, incluindo cargos em comissão e carreiras.",
+    url: "https://transparencia.ac.gov.br/conteudo/tabelas-salariais-do-poder-executivo"
+  },
+  {
+    title: "ALEAC — gestão de pessoas",
+    detail: "Relação de servidores com exportação CSV/Excel, remuneração, padrão remuneratório e terceirizados. As páginas indicavam revisões entre 01/11 e 01/12/2026.",
+    url: "https://app.al.ac.leg.br/gestao-pessoas/servidores"
+  },
+  {
+    title: "ALEAC — documentação de dados abertos",
+    detail: "Documenta endpoints para despesas, funcionários, terceirizados, estagiários e gestores/fiscais de contratos, além da API SAPL.",
+    url: "https://app.al.ac.leg.br/dados-abertos"
+  },
+  {
+    title: "Prefeitura de Rio Branco — Portal da Transparência",
+    detail: "Área municipal com consulta de pessoal, despesas, contratações, obras e emendas.",
+    url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/"
+  },
+  {
+    title: "Prefeitura de Cruzeiro do Sul — Portal do Servidor",
+    detail: "Reúne informações e atalhos oficiais sobre servidores, diárias, pessoal e folha de pagamento.",
+    url: "https://www.cruzeirodosul.ac.gov.br/paginas/portal-do-servidor"
+  },
+  {
+    title: "TRE-AC — resultados das eleições municipais de 2024",
+    detail: "Referência oficial para os resultados eleitorais municipais.",
+    url: "https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024"
+  },
+  {
+    title: "Câmara Municipal de Cruzeiro do Sul — vereadores",
+    detail: "Diretório institucional usado para conferência da composição legislativa municipal.",
+    url: "https://www.cruzeirodosul.ac.leg.br/institucional/mesa-diretora"
   }
 ];
 
@@ -35,11 +78,11 @@ export default function MetodologiaPage() {
       <div className="wrap directory-wrap">
         <Link href="/" className="directory-back">← Página inicial</Link>
         <span className="section-kicker">TRANSPARÊNCIA METODOLÓGICA</span>
-        <h1>Como o Observatório funciona</h1>
+        <h1>Metodologia e fontes</h1>
         <p className="directory-intro">
-          O Observatório Político do Acre organiza informações públicas sobre mandatos,
+          O Banco de Dados Políticos AC organiza informações públicas sobre mandatos,
           atividade institucional, estrutura administrativa e avaliações cidadãs.
-          Esta página explica os critérios usados para apresentar esses dados.
+          Esta página explica os critérios de publicação e identifica as fontes consultadas.
         </p>
 
         <div className="profile-section">
@@ -54,20 +97,42 @@ export default function MetodologiaPage() {
           ))}
         </div>
 
-        <p className="directory-note">Consulte também os módulos públicos: <Link href="/vereadores">vereadores dos 22 municípios</Link>, <Link href="/fiscalizacao">fiscalização de despesas, contratos e cargos comissionados</Link> e <Link href="/pessoal">estrutura de pessoal vinculada aos mandatos</Link>.</p>
+        <section className="profile-section">
+          <h2>Fontes oficiais consultadas</h2>
+          <p className="directory-intro">
+            Relação de portais e sistemas identificados para coleta e conferência.
+            A inclusão de uma fonte nesta lista não significa que todos os seus dados já
+            tenham sido importados ou validados na base.
+          </p>
+          {sources.map((source) => (
+            <article className="profile-record" key={source.url}>
+              <div>
+                <strong><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></strong>
+                <p>{source.detail}</p>
+              </div>
+            </article>
+          ))}
+          <p className="directory-note">Fontes verificadas em 02/12/2026. A data de atualização de cada sistema oficial pode ser diferente e é indicada na respectiva página de origem.</p>
+        </section>
+
+        <p className="directory-note">
+          Consulte também: <Link href="/vereadores">vereadores dos municípios</Link>,{" "}
+          <Link href="/fiscalizacao">fiscalização de despesas, contratos e cargos comissionados</Link>{" "}
+          e <Link href="/pessoal">estrutura de pessoal vinculada aos mandatos</Link>.
+        </p>
 
         <div className="directory-empty">
           <strong>Limites atuais da base</strong>
           <p>
-            A base contém registros de mandatos com links de referência, mas os registros
-            ainda dependem de conferência documental individual. A cobertura de vereadores,
-            despesas e cargos comissionados está em desenvolvimento. Nenhum dado ausente
-            deve ser interpretado como zero, inexistência ou regularidade.
+            A base contém registros de mandatos, ações legislativas e fontes documentais,
+            mas a cobertura municipal, a importação de folhas de pagamento e a conferência
+            de estruturas administrativas ainda estão em desenvolvimento. Nenhum dado
+            ausente deve ser interpretado como zero, inexistência ou regularidade.
           </p>
         </div>
 
         <p className="directory-note">
-          O Observatório é uma iniciativa independente, sem vínculo partidário.
+          O Banco de Dados Políticos AC é uma iniciativa independente, sem vínculo partidário.
           Não substitui os portais oficiais, os órgãos de controle ou os meios legais
           de contestação e acesso à informação.
         </p>
