@@ -110,10 +110,9 @@ export default function InteractiveMaps() {
         if (!response.ok) throw new Error("Não foi possível carregar o limite estadual do IBGE.");
         return response.json();
       }),
-      fetch(FLAGS_MANIFEST_URL).then((response) => {
-        if (!response.ok) throw new Error("Não foi possível carregar o catálogo de bandeiras.");
-        return response.json();
-      }),
+      fetch(FLAGS_MANIFEST_URL)
+        .then((response) => response.ok ? response.json() : [])
+        .catch(() => []),
     ]).then(([municipal, state, flags]) => {
       if (!active) return;
       setMunicipalData(municipal);
