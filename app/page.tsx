@@ -41,6 +41,7 @@ export default function Home() {
         </a>
         <nav className="nav">
           <a href="#consulta">Consultar</a>
+          <a href="/ranking">Ranking</a>
         </nav>
       </header>
 
