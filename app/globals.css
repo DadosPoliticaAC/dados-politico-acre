@@ -971,3 +971,23 @@ footer {
 .politician-card-body b { display: block; color: var(--green); font-size: 10px; margin-top: 12px; }
 .directory-note { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 30px; line-height: 1.7; }
 @media (max-width: 650px) { .directory-filters, .politician-grid { grid-template-columns: 1fr; } .politician-card { padding: 14px; } }
+
+
+.profile-hero { display: flex; align-items: center; gap: 24px; background: var(--navy); color: white; padding: 30px; margin: 20px 0 30px; }
+.profile-photo { width: 112px; height: 132px; flex: 0 0 112px; display: grid; place-items: center; overflow: hidden; background: #e7f2ee; color: var(--green); font-size: 28px; font-weight: 800; }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.profile-hero h1 { color: white; font-size: clamp(26px, 4vw, 40px); margin: 9px 0; }
+.profile-hero p { color: #c2cdd5; font-size: 12px; }
+.profile-section { background: white; border: 1px solid var(--line); padding: 22px; margin: 16px 0; }
+.profile-section h2 { color: var(--navy); font-size: 19px; margin-bottom: 16px; }
+.profile-record { display: flex; justify-content: space-between; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); }
+.profile-record > div:first-child { min-width: 0; }
+.profile-record strong { display: block; color: var(--navy); font-size: 13px; }
+.profile-record p, .profile-record small, .profile-muted, .profile-description { color: var(--muted); font-size: 11px; line-height: 1.8; margin-top: 5px; }
+.profile-description { font-size: 12px; }
+.record-status { align-self: flex-start; flex: 0 0 auto; padding: 6px 9px; background: var(--green-light); color: var(--green); font-size: 9px; font-weight: 800; }
+.profile-source { display: inline-block; color: var(--green); font-size: 10px; font-weight: 700; margin: 8px 12px 0 0; }
+.staff-values { text-align: right; flex: 0 0 auto; }
+.staff-values strong, .staff-values b { display: block; color: var(--navy); font-size: 12px; margin-bottom: 7px; }
+.profile-note { color: var(--muted); font-size: 10px; line-height: 1.7; margin-top: 16px; }
+@media (max-width: 600px) { .profile-hero { padding: 18px; gap: 14px; } .profile-photo { width: 76px; height: 92px; flex-basis: 76px; font-size: 20px; } .profile-section { padding: 16px; } .profile-record { flex-direction: column; } .staff-values { text-align: left; } }
