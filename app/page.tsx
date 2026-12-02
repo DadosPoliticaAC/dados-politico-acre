@@ -23,7 +23,22 @@ const stateInstitutions = [
   { title: "Senado Federal", detail: "Senadores representantes do Acre", href: "#senado" },
 ];
 
-export default function Home() {
+
+function BananaBunch({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Cacho de bananas" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#173F2A" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M48 18 C45 31 29 48 19 58 C12 65 17 77 28 78 C46 80 65 57 70 34 C72 25 65 19 57 18" fill="#F4D447"/>
+        <path d="M50 18 C49 34 39 52 32 64 C27 75 36 84 47 80 C65 73 76 48 73 27 C72 20 63 16 56 17" fill="#F8DC58"/>
+        <path d="M55 17 C58 34 57 53 54 67 C52 79 64 85 73 77 C87 64 87 37 75 20 C70 14 61 13 55 17" fill="#EFCB35"/>
+        <path d="M43 19 C35 35 20 44 13 55 C7 66 15 76 25 73 C42 67 55 43 55 23" fill="#F7D94B"/>
+        <path d="M48 18 L47 11 L54 7 L61 12 L58 19" fill="#5B8B3C"/>
+        <path d="M20 59 C29 64 38 64 46 59 M32 65 C42 69 52 67 59 61 M55 67 C64 70 73 66 79 58" fill="none" stroke="#D5A91D" strokeWidth="2"/>
+      </g>
+    </svg>
+  );
+}
+\nexport default function Home() {
   const [scope, setScope] = useState<"municipio" | "estado" | "">("");
   const [municipality, setMunicipality] = useState("");
 
@@ -34,13 +49,13 @@ export default function Home() {
       <div className="topline">
         <div className="wrap topline-inner">
           <span>PORTAL INDEPENDENTE DE ACOMPANHAMENTO POLÍTICO</span>
-          <span className="topline-right">ACRE · BRASIL <i className="live-dot" /> PROJETO EM CONSTRUÇÃO</span>
+          
         </div>
       </div>
 
       <header className="header wrap">
         <a className="brand" href="#inicio" aria-label="Banco de Dados Políticos AC - início">
-          <span className="brand-mark"><span>BD</span></span>
+          <span className="brand-mark"><BananaBunch /></span>
           <span className="brand-copy">
             <strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong>
             <small>TRANSPARÊNCIA E CONTROLE CIDADÃO</small>
@@ -51,13 +66,13 @@ export default function Home() {
           <a href="#metodologia">Metodologia</a>
           <a href="#sobre">Sobre o projeto</a>
         </nav>
-        <a className="header-cta" href="#consulta">Explorar dados <span>↗</span></a>
+        
       </header>
 
       <section className="hero" id="inicio">
         <div className="hero-grid" />
         <div className="wrap hero-content">
-          <div className="eyebrow"><span className="eyebrow-line" /> INFORMAÇÃO PÚBLICA. CONTROLE CIDADÃO.</div>
+          
           <h1>Conheça. Compare.<br /><em>Fiscalize.</em></h1>
           <p className="hero-lead">
             Consulte os representantes eleitos do Acre, acompanhe seus mandatos e compare informações por município, cargo e esfera de governo.
@@ -185,7 +200,7 @@ export default function Home() {
 
       <section className="about" id="sobre">
         <div className="wrap about-inner">
-          <div className="about-symbol">BD<span>.</span></div>
+          <div className="about-symbol"><BananaBunch /></div>
           <div>
             <span className="section-kicker light">SOBRE O PROJETO</span>
             <h2>Independente de partidos.<br /><em>Comprometido com o Acre.</em></h2>
