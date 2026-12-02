@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import InteractiveMaps from "@/components/InteractiveMaps";
 
@@ -42,6 +44,7 @@ export default function Home() {
         <nav className="nav">
           <a href="#consulta">Consultar</a>
           <a href="/ranking">Ranking</a>
+          <a href="/metodologia">Metodologia</a>
           <a href="/pessoal">Pessoal</a>
         </nav>
       </header>
@@ -119,6 +122,7 @@ export default function Home() {
             <span className="brand-copy"><strong>OBSERVATÓRIO <b>POLÍTICO DO ACRE</b></strong><small>BASE PÚBLICA DE MANDATOS E FISCALIZAÇÃO</small></span>
           </a>
           <p>Projeto independente · Acre, Brasil</p>
+          <Link href="/metodologia">Metodologia e critérios</Link>
           <span className="copyright">© 2026 Observatório Político do Acre</span>
         </div>
         <div className="wrap footer-disclaimer">Dados sujeitos à disponibilidade das fontes oficiais. A plataforma não substitui os canais oficiais de transparência.</div>
