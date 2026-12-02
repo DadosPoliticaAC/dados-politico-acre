@@ -42,12 +42,10 @@ export default function Home() {
           </span>
         </a>
         <nav className="nav">
-          <a href="#consulta">Consultar</a>
+          <a href="#consulta">Consultar políticos</a>
           <a href="/ranking">Ranking</a>
           <a href="/vereadores">Vereadores</a>
-          <a href="/fiscalizacao">Fiscalização</a>
           <a href="/metodologia">Metodologia</a>
-          <a href="/pessoal">Pessoal</a>
         </nav>
       </header>
 
@@ -57,7 +55,7 @@ export default function Home() {
           <span className="section-kicker">PORTAL INDEPENDENTE · ACRE</span>
           <h1>Informação pública.<br /><em>Fiscalização cidadã.</em></h1>
           <p className="hero-lead">
-            Consulte representantes, mandatos e informações públicas por município, cargo e esfera de governo.
+            Consulte o histórico de cada político, sua remuneração, atuação legislativa e estrutura de gabinete, com fontes identificadas.
           </p>
 
           <div className="search-panel" id="consulta">
@@ -102,7 +100,7 @@ export default function Home() {
               </div>
             )}
           </div>
-          <p className="hero-note">Independente de partidos. Fontes identificadas e registros em conferência.</p>
+          <p className="hero-note">Independente de partidos. Cada informação deve estar vinculada ao político, ao mandato e à sua fonte documental.</p>
         </div>
       </section>
 
