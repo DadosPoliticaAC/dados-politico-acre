@@ -1114,3 +1114,34 @@ select:focus-visible, textarea:focus-visible {
 .hero .eyebrow-line {
   background: var(--acre-yellow);
 }
+
+/* Bandeiras na navegação territorial */
+.map-flag-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 10px 0 12px;
+}
+.map-flag-heading h3 {
+  margin: 0;
+}
+.map-flag {
+  display: block;
+  width: 92px;
+  height: 62px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(11,51,34,.08);
+}
+.map-flag.state-flag {
+  width: 104px;
+  height: 73px;
+}
+@media (max-width: 600px) {
+  .map-flag { width: 82px; height: 56px; }
+  .map-flag.state-flag { width: 92px; height: 64px; }
+}
