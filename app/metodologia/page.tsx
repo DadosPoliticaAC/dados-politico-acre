@@ -77,7 +77,7 @@ const sources = [
   },
   {
     title: "ALEAC — Lei Estadual nº 4.820/2026 (PCCR e cargos em comissão)",
-    detail: "Institui o novo PCCR da ALEAC. O Anexo I prevê 280 vagas no quadro efetivo; o Anexo III define vencimentos básicos das carreiras e do quadro em extinção; o Anexo IV define valores das simbologias CNE, DAS, SP e FG. Os quantitativos ocupados e a folha efetivamente paga não são presumidos a partir da lei.",
+    detail: "Institui o novo PCCR da ALEAC. O Anexo I prevê 280 vagas no quadro efetivo; o Anexo II discrimina 61 cargos atuais no quadro em extinção; o Anexo III define vencimentos básicos das carreiras e do quadro em extinção; o Anexo IV define valores das simbologias CNE, DAS, SP e FG. Os quantitativos ocupados e a folha efetivamente paga não são presumidos a partir da lei.",
     url: "https://app.al.ac.leg.br/legisla-e/legislacao/visualizar/9829"
   },
   {
