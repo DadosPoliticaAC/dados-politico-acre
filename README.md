@@ -30,7 +30,7 @@ Plataforma independente para organizar, consultar e fiscalizar informações pú
 
 ## Situação atual da coleta pública
 
-- Retrato do banco em 02/12/2026: 109 fontes ativas, das quais 56 estão documentadas, cobrindo os 22 municípios. O registro de fonte não significa integração automática nem importação completa de seus dados.
+- Retrato do banco em 02/12/2026: 112 fontes ativas, das quais 57 estão documentadas, cobrindo os 22 municípios. O registro de fonte não significa integração automática nem importação completa de seus dados.
 - O módulo de fiscalização contém 17 contratos: 11 com fonte conferida e 6 pendentes de conferência complementar. Há 17 registros de despesas e 12 atos agregados de movimentação de pessoal conferidos. Ainda não há snapshots mensais de quantitativos de pessoal nem cargos comissionados efetivamente ocupados importados.
 - O portal de publicações oficiais de Santa Rosa do Purus foi utilizado para cadastrar seis contratos municipais de 2026 (nº 050 e nº 052 a 056) no módulo de fiscalização.
 - Em Cruzeiro do Sul, foram importados e conferidos dez registros contratuais: nº 262 (transparência pública, R$ 84.000,00), nº 263 (Escola Nise Varela, R$ 1.728.848,00), nº 308 (manutenção de climatização da Saúde, R$ 340.070,00), nº 309 (obra de abastecimento de água, R$ 571.890,00), nº 347 (reprografia, R$ 449.099,94), nº 420 (plataforma fiscal, R$ 65.000,00), nº 425 (dois veículos, R$ 221.174,00), nº 557 (gêneros alimentícios, R$ 434.985,00), nº 586 (manutenção da frota da Saúde, R$ 351.619,60) e nº 149/2026, com valor global atualizado para R$ 622.190,00 após acréscimo de R$ 123.236,00 (24,70%). Os valores publicados são contratuais e não comprovam pagamentos ou execução financeira.
