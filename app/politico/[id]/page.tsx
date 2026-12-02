@@ -59,6 +59,16 @@ export default function PoliticianProfilePage() {
     return () => { active = false; };
   },[id]);
 
+
+  const latestStaff = staff.length ? staff[0] : null;
+  const staffCount = latestStaff ? staff.filter(x => x.reference_month === latestStaff.reference_month).reduce((sum,x) => sum + (x.staff_count ?? 0), 0) : null;
+  const staffCost = latestStaff ? staff.filter(x => x.reference_month === latestStaff.reference_month).reduce((sum,x) => sum + (x.monthly_cost ?? 0), 0) : null;
+  const approvedProjects = actions.filter(x => x.action_type === "bill" && /aprovad|sancionad|promulgad/i.test(x.status || "")).length;
+  const ongoingProjects = actions.filter(x => x.action_type === "bill" && /andamento|tramita|comiss|pendente/i.test(x.status || "")).length;
+  const decidedProjects = actions.filter(x => x.action_type === "bill" && /aprovad|sancionad|promulgad|rejeitad|arquivad/i.test(x.status || "")).length;
+  const performanceRate = decidedProjects ? Math.round(approvedProjects / decidedProjects * 100) : null;
+  const chartMax = Math.max(approvedProjects, ongoingProjects, 1);
+
   if (loading) return <main className="directory-page"><div className="wrap">Carregando perfil...</div></main>;
   if (error || !person) return <main className="directory-page"><div className="wrap"><Link href="/consulta" className="directory-back">← Voltar à consulta</Link><p className="directory-error">{error || "Perfil indisponível."}</p></div></main>;
 
@@ -67,7 +77,27 @@ export default function PoliticianProfilePage() {
       <Link href="/consulta" className="directory-back">← Voltar à consulta</Link>
       <section className="profile-hero">
         <div className="profile-photo">{politicianPhoto(person.name, person.photo_url) ? <img src={politicianPhoto(person.name, person.photo_url)!} alt={"Foto oficial de " + person.name}/> : <span>{person.name.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>}</div>
-        <div><span className="section-kicker">PERFIL POLÍTICO</span><h1>{person.name}</h1><p>{mandates[0]?.position || "Cargo não cadastrado"} {mandates[0]?.parties?.acronym ? " · " + mandates[0].parties.acronym : ""}</p></div>
+        <div><span className="section-kicker">PERFIL DO GESTOR</span><h1>{person.name}</h1><p>{mandates[0]?.position || "Cargo não cadastrado"} {mandates[0]?.parties?.acronym ? " · " + mandates[0].parties.acronym : ""}</p><p className="profile-bio-facts">Idade: ainda não cadastrada · Naturalidade: ainda não cadastrada</p></div>
+      </section>
+
+
+      <section className="profile-section">
+        <h2>Painel de desempenho e gestão</h2>
+        <p className="profile-muted">Indicadores calculados a partir dos registros cadastrados nesta plataforma. Dados ausentes não são tratados como zero.</p>
+        <div className="profile-metric-grid">
+          <article className="profile-metric"><span>Pessoal no último mês informado</span><strong>{staffCount === null ? "—" : staffCount.toLocaleString("pt-BR")}</strong><small>{latestStaff ? latestStaff.reference_month : "Sem dados cadastrados"}</small></article>
+          <article className="profile-metric"><span>Custo mensal agregado de pessoal</span><strong>{staffCost === null ? "—" : money(staffCost)}</strong><small>{latestStaff ? latestStaff.reference_month : "Sem dados cadastrados"}</small></article>
+          <article className="profile-metric"><span>Projetos aprovados</span><strong>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</strong><small>Com situação registrada como aprovada, sancionada ou promulgada</small></article>
+          <article className="profile-metric"><span>Projetos em curso</span><strong>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</strong><small>Com situação registrada como em andamento, tramitação, comissão ou pendente</small></article>
+          <article className="profile-metric"><span>Taxa de aprovação registrada</span><strong>{performanceRate === null ? "—" : performanceRate + "%"}</strong><small>{decidedProjects ? "Aprovados ÷ projetos com desfecho registrado" : "Sem projetos com desfecho suficiente"}</small></article>
+          <article className="profile-metric"><span>Remuneração do cargo</span><strong>—</strong><small>Valor oficial ainda não cadastrado para este mandato</small></article>
+        </div>
+        <div className="profile-chart">
+          <h3>Projetos legislativos registrados</h3>
+          <div className="profile-chart-row"><span>Aprovados</span><div className="profile-chart-track"><i style={{width: (approvedProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</b></div>
+          <div className="profile-chart-row"><span>Em curso</span><div className="profile-chart-track"><i className="ongoing" style={{width: (ongoingProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</b></div>
+          <p className="profile-note">A classificação depende do texto de situação registrado em cada proposição. A taxa não mede qualidade, impacto ou relevância das propostas e não substitui análise qualitativa.</p>
+        </div>
       </section>
 
       <section className="profile-section"><h2>Histórico de mandatos</h2>
