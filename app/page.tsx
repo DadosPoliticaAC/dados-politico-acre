@@ -26,15 +26,14 @@ const stateInstitutions = [
 
 function BananaBunch({ className = "" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Cacho estilizado de bananas" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="#173F2A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M46 19 C40 31 29 43 20 53 C13 61 17 70 25 71 C39 72 54 54 62 34 C65 27 61 21 55 19" fill="#F5D84A"/>
-        <path d="M50 18 C47 32 40 46 34 57 C29 67 34 75 43 74 C57 72 69 51 72 31 C73 24 67 19 59 18" fill="#FFE36A"/>
-        <path d="M56 18 C59 32 60 47 58 59 C57 69 65 75 73 70 C85 61 84 39 74 22 C70 16 62 15 56 18" fill="#F2CF3D"/>
-        <path d="M42 21 C32 31 22 39 15 49 C9 58 13 66 21 65 C33 63 45 47 51 29" fill="#F9DE59"/>
-        <path d="M45 20 L45 13 L51 9 L58 13 L57 20" fill="#5B8B3C"/>
-        <path d="M20 53 C27 57 34 57 40 53 M34 57 C42 61 50 60 57 54 M58 59 C65 62 72 59 77 53" fill="none" stroke="#D2A91E" strokeWidth="1.5"/>
-        <path d="M18 59 Q17 64 22 65 M67 69 Q72 73 77 68" fill="none" stroke="#D2A91E" strokeWidth="1.5"/>
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Cacho estilizado de três bananas curvas" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#173F2A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M27 25 C17 35 12 48 15 61 C18 74 29 82 42 79 C51 77 59 68 64 57 C54 67 44 71 35 67 C25 63 23 52 27 42 C30 35 35 29 41 24 Z" fill="#F5D84A"/>
+        <path d="M38 20 C29 33 27 48 33 62 C39 76 52 82 65 75 C74 70 80 59 81 47 C75 58 66 65 57 64 C47 63 41 54 41 44 C41 35 45 27 51 20 Z" fill="#FFE36A"/>
+        <path d="M49 18 C43 32 44 47 52 59 C60 72 74 75 84 65 C91 58 93 46 90 35 C88 47 82 55 73 57 C63 59 56 51 54 41 C52 32 55 24 60 17 Z" fill="#F2CF3D"/>
+        <path d="M28 25 L25 18 L32 12 L43 14 L49 20" fill="#5B8B3C"/>
+        <path d="M35 67 Q42 72 51 68 M57 64 Q66 67 75 59" fill="none" stroke="#D2A91E" strokeWidth="1.5"/>
+        <path d="M15 61 L12 64 M84 65 L89 68 M49 20 L52 15" fill="none"/>
       </g>
     </svg>
   );
@@ -224,7 +223,7 @@ export default function Home() {
       <footer>
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href="#inicio">
-            <span className="brand-mark"><span>BD</span></span>
+            <span className="brand-mark"><BananaBunch /></span>
             <span className="brand-copy"><strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong><small>TRANSPARÊNCIA E CONTROLE CIDADÃO</small></span>
           </a>
           <p>Projeto independente · Acre, Brasil</p>
