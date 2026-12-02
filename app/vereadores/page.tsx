@@ -126,7 +126,7 @@ export default function VereadoresPage() {
                   <strong><Link href={row.politicians ? `/politico/${row.politicians.id}` : "#"}>{row.politicians?.name || "Nome não identificado"}</Link></strong>
                   <p>{row.parties?.acronym || "Partido não informado"} · {fmtDate(row.start_date)} a {fmtDate(row.end_date)}</p>
                   <small>{row.source_name || "Fonte não informada"} · {row.verified ? "Fonte conferida" : "Conferência pendente"}</small>
-                  {row.source_url && <p><a className="profile-source-note" href={row.source_url} target="_blank" rel="noreferrer">Consultar fonte ↗</a></p>}
+                  {row.source_url && <p></p>}
                 </div>
                 <span className="directory-status">{statusLabel[row.status] || row.status}</span>
               </article>)}
