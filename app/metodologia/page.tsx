@@ -211,6 +211,36 @@ const sources = [
     url: "https://www.senadorguiomard.ac.gov.br/paginas/transparencia"
   },
   {
+    title: "Prefeitura de Manoel Urbano — Portal da Transparência",
+    detail: "Portal oficial com áreas de orçamento, contas públicas, licitações, contratos, pessoal e publicações oficiais. A fonte foi catalogada; os dados ainda não foram importados para a base.",
+    url: "https://www.manoelurbano.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Marechal Thaumaturgo — Portal da Transparência",
+    detail: "Portal oficial municipal com consultas de transparência, dados abertos, contratos, licitações e relatórios fiscais. A fonte foi catalogada; os dados ainda não foram importados para a base.",
+    url: "https://www.marechalthaumaturgo.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Plácido de Castro — acesso ao Portal da Transparência",
+    detail: "Página oficial de perguntas frequentes que orienta o acesso ao portal municipal, onde são disponibilizadas informações de receitas, despesas, licitações e contas públicas. A fonte de navegação foi catalogada; os dados ainda não foram importados.",
+    url: "https://www.placidodecastro.ac.gov.br/paginas/faq-transparencia"
+  },
+  {
+    title: "Prefeitura de Porto Walter — Portal da Transparência",
+    detail: "Portal oficial municipal com consultas de transparência e arquivos exportáveis em formatos abertos. A fonte foi catalogada; os dados ainda não foram importados para a base.",
+    url: "https://www.portowalter.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Santa Rosa do Purus — Dados Abertos e API JSON",
+    detail: "O município informa que as consultas do portal podem ser acessadas por API em formato JSON, com documentação e opções de exportação. A integração ainda não foi realizada.",
+    url: "https://www.santarosadopurus.ac.gov.br/paginas/dados-abertos"
+  },
+  {
+    title: "Prefeitura de Santa Rosa do Purus — Publicações oficiais",
+    detail: "Portal de publicações com documentos de licitações, contratos, legislação e contas públicas, com exportação CSV e JSON. A consulta apresenta milhares de documentos, mas eles ainda não foram importados para a base.",
+    url: "https://www.santarosadopurus.ac.gov.br/bdpublicacoes"
+  },
+  {
     title: "TRE-AC — resultados das eleições municipais de 2024",
     detail: "Referência oficial para os resultados eleitorais municipais.",
     url: "https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024"
