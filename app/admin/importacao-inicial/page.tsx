@@ -61,7 +61,7 @@ export default function ImportacaoInicialPage() {
       ]);
       if (peopleError) throw peopleError;
       if (partiesError) throw partiesError;
-      const known = new Map((people || []).map((p: any) => [norm(p.name), p.id]));
+      const known = new Map<string, string>((people || []).map((p: { id: string; name: string }) => [norm(p.name), p.id] as [string, string]));
       for (const entry of entries) {
         let politicianId = known.get(norm(entry.name)) as string | undefined;
         if (!politicianId) {
@@ -73,7 +73,7 @@ export default function ImportacaoInicialPage() {
           politicianId = data.id;
           known.set(norm(entry.name), politicianId);
         }
-        const party = entry.party ? (parties || []).find((p: any) => norm(p.acronym || p.name) === norm(entry.party)) : null;
+        const party = entry.party ? (parties || []).find((p: { id: number; name: string; acronym: string | null }) => norm(p.acronym || p.name) === norm(entry.party as string)) : null;
         const { data: existing, error: mandateError } = await supabase.from("mandates").select("id")
           .eq("politician_id", politicianId).eq("position", entry.position).eq("sphere", entry.sphere)
           .eq("start_date", entry.start).limit(1);
@@ -94,8 +94,9 @@ export default function ImportacaoInicialPage() {
       }
       setDetails(log);
       setMessage("Importação concluída. Confira os avisos abaixo e a consulta pública.");
-    } catch (error: any) {
-      setMessage("A importação foi interrompida: " + (error?.message || "erro desconhecido"));
+    } catch (error: unknown) {
+      const reason = error instanceof Error ? error.message : "erro desconhecido";
+      setMessage("A importação foi interrompida: " + reason);
       setDetails(log);
     } finally {
       setRunning(false);
