@@ -31,9 +31,10 @@ Plataforma independente para organizar, consultar e fiscalizar informações pú
 ## Situação atual da coleta pública
 
 - Há fontes oficiais catalogadas para os 22 municípios do Acre. Cadastro de fonte não significa integração automática nem importação completa de seus dados.
-- O portal de publicações oficiais de Santa Rosa do Purus foi utilizado para cadastrar cinco extratos de contratos municipais de 2026 (nº 052 a 056) no módulo de fiscalização.
-- Esses cinco registros permanecem pendentes de conferência complementar. Valores de extratos são valores contratuais publicados e não devem ser interpretados como pagamentos efetivamente realizados.
-- O contrato nº 053/2026 contém divergências internas no texto publicado; o nº 056/2026 está sem valor global confirmado no registro.
+- O portal de publicações oficiais de Santa Rosa do Purus foi utilizado para cadastrar seis contratos municipais de 2026 (nº 050 e nº 052 a 056) no módulo de fiscalização.
+- Os seis registros permanecem pendentes de conferência complementar. Valores de extratos são valores contratuais publicados e não devem ser interpretados como pagamentos efetivamente realizados.
+- O contrato nº 050/2026 foi corrigido com base em termo de retificação que atribui a contratação à Secretaria Municipal de Educação.
+- O contrato nº 053/2026 contém divergência interna entre prazo de seis meses e referência a cinco anos; o nº 056/2026 tem subtotal visível de R$ 4.013,50, mas o valor global completo não foi confirmado.
 - A importação de folhas e a apuração de quantitativos efetivamente ocupados de cargos comissionados ainda dependem de validação e agregação de bases oficiais. O portal não replica fichas nominais de servidores.
 
 ## Execução local
