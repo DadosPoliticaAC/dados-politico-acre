@@ -26,6 +26,34 @@ const municipalities = [
   "Sena Madureira", "Senador Guiomard", "Tarauacá", "Xapuri"
 ];
 
+
+type InitialMayor = { municipality: string; name: string; party: string };
+
+const initialMayors: InitialMayor[] = [
+  { municipality: "Acrelândia", name: "Olavinho Boiadeiro", party: "REPUBLICANOS" },
+  { municipality: "Assis Brasil", name: "Jerry Correia", party: "PP" },
+  { municipality: "Brasiléia", name: "Carlinhos do Pelado", party: "PP" },
+  { municipality: "Bujari", name: "Padeiro", party: "PDT" },
+  { municipality: "Capixaba", name: "Manoel Maia", party: "UNIÃO" },
+  { municipality: "Cruzeiro do Sul", name: "Zequinha Lima", party: "PP" },
+  { municipality: "Epitaciolândia", name: "Delegado Sérgio Lopes", party: "PL" },
+  { municipality: "Feijó", name: "Delegado Railson", party: "REPUBLICANOS" },
+  { municipality: "Jordão", name: "Naudo Ribeiro", party: "PP" },
+  { municipality: "Mâncio Lima", name: "Zé Luiz", party: "PP" },
+  { municipality: "Manoel Urbano", name: "Toscano Velozo", party: "PP" },
+  { municipality: "Marechal Thaumaturgo", name: "Valdélio Furtado", party: "PP" },
+  { municipality: "Plácido de Castro", name: "Camilo da Silva", party: "PP" },
+  { municipality: "Porto Acre", name: "Máximo", party: "PP" },
+  { municipality: "Porto Walter", name: "César Andrade", party: "PP" },
+  { municipality: "Rio Branco", name: "Tião Bocalom", party: "PL" },
+  { municipality: "Rodrigues Alves", name: "Salatiel Magalhães", party: "PSD" },
+  { municipality: "Santa Rosa do Purus", name: "Tamir Sá", party: "MDB" },
+  { municipality: "Sena Madureira", name: "Gerlen Diniz", party: "PP" },
+  { municipality: "Senador Guiomard", name: "Rosana Gomes", party: "PP" },
+  { municipality: "Tarauacá", name: "Rodrigo Damasceno", party: "PP" },
+  { municipality: "Xapuri", name: "Maxsuel Maia", party: "PP" },
+];
+
 const labels: Record<string, string> = {
   municipal: "Municipal", state: "Estadual", federal: "Federal",
 };
@@ -118,7 +146,23 @@ export default function ConsultaPage() {
 
         {loading && <p className="directory-state">Carregando registros...</p>}
         {error && <p className="directory-error">{error}</p>}
-        {!loading && !error && filtered.length === 0 && <div className="directory-empty">
+        {!loading && !error && filtered.length === 0 && scope === "municipio" && (!office || office === "prefeito") && initialMayors.some((item) => normalize(item.municipality) === normalize(municipality)) ? (
+          <div className="politician-grid">
+            {initialMayors.filter((item) => normalize(item.municipality) === normalize(municipality)).map((item) => (
+              <article className="politician-card" key={item.municipality}>
+                <div className="politician-avatar"><span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span></div>
+                <div className="politician-card-body">
+                  <span className="politician-office">Prefeito · Municipal</span>
+                  <h2>{item.name}</h2>
+                  <p>{item.party} · {item.municipality}</p>
+                  <small>Eleição municipal de 2024 · mandato previsto 2025–2028</small>
+                  <b>Resultado eleitoral inicial — exercício atual não confirmado</b>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : null}
+        {!loading && !error && filtered.length === 0 && (scope !== "municipio" || (office && office !== "prefeito")) && <div className="directory-empty">
           <strong>Nenhum mandato cadastrado para este filtro.</strong>
           <p>Isso não significa que o cargo esteja vago ou que não existam representantes. Significa apenas que ainda não há registro correspondente na base desta plataforma.</p>
         </div>}
@@ -139,7 +183,7 @@ export default function ConsultaPage() {
             </Link>)}
           </div>
         </>}
-        <p className="directory-note">Dados ausentes são apresentados como não informados. A plataforma não presume valores nem substitui as fontes oficiais.</p>
+        <p className="directory-note">A relação inicial de prefeitos é resultado eleitoral de 2024, não confirmação de quem exerce atualmente o cargo. Houve renúncias e sucessões posteriores. Fonte de referência: <a href="https://www.tse.jus.br/eleicoes/resultados-eleicoes" target="_blank" rel="noreferrer">TSE — Resultados das Eleições</a>. Dados ausentes não são presumidos nem tratados como zero.</p>
       </div>
     </main>
   );
