@@ -262,8 +262,13 @@ const sources = [
   },
   {
     title: "Santa Rosa do Purus — Extrato do Contrato nº 053/2026",
-    detail: "Contratação de software e serviços de implantação, migração de dados, treinamento e suporte. O extrato informa valor global de R$ 282.199,00, mas contém divergências de prazo e referência a outro município no texto do objeto; registro mantido pendente de confirmação.",
+    detail: "Contratação de software e serviços de implantação, migração de dados, treinamento e suporte, com valor global publicado de R$ 282.199,00. O quadro de preços indica seis meses, mas a cláusula 14.2 menciona cinco anos; o objeto contém referência textual a Plácido de Castro. A Portaria nº 420/2026 designa gestor e fiscais, mas sua data interna (16/06/2026) diverge da publicação no DOE (17/11/2026). Registro pendente de conferência com contrato assinado, ata e empenhos.",
     url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA0532026-paulo-freitas-da-silva-pp-srp-n%C2%BA0362025-loca%C3%A7%C3%A3o-de-softwares-web-doeac-n%C2%BA14388"
+  },
+  {
+    title: "Santa Rosa do Purus — Portaria nº 420/2026, gestor e fiscais do Contrato nº 053/2026",
+    detail: "Ato de designação do gestor e dos fiscais do contrato de software. O texto informa data interna de 16/06/2026, enquanto a publicação no Diário Oficial consta em 17/11/2026; também reproduz referência textual a Plácido de Castro. Mantido como fonte pendente de conferência cruzada.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/portaria-n%C2%BA4202026-fiscal-e-gestor-do-contrato-n%C2%BA0532026-pp-srp-n%C2%BA0362026"
   },
   {
     title: "Santa Rosa do Purus — Extrato do Contrato nº 054/2026",
