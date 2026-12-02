@@ -142,7 +142,7 @@ export default function ConsultaPage() {
                 <p>{row.parties?.acronym || "Partido não informado"}{row.municipalities?.name ? " · " + row.municipalities.name : ""}</p>
                 <small>{row.start_date ? new Date(row.start_date + "T12:00:00").toLocaleDateString("pt-BR") : "Início não informado"} – {row.end_date ? new Date(row.end_date + "T12:00:00").toLocaleDateString("pt-BR") : "Fim não informado"}</small>
                 <b><Link href={`/politico/${row.politicians.id}`}>Ver perfil completo →</Link></b>
-                <small>{row.status === "elected" ? "Eleita · posse prevista para o início do mandato" : row.status === "finished" ? "Mandato encerrado" : row.status === "interrupted" ? "Mandato interrompido" : "Em exercício"}</small>
+                <small>{row.status === "elected" ? "Eleito(a) · posse pendente" : row.status === "finished" ? "Mandato encerrado" : row.status === "interrupted" ? "Mandato interrompido" : "Em exercício"}</small>
                 <small>{row.verified ? "Fonte conferida" : "Fonte cadastrada · conferência pendente"}</small>
                 {row.source_url && <small className="profile-source-note"><a href={row.source_url} target="_blank" rel="noreferrer">Fonte: {row.source_name || "documento de referência"} ↗</a></small>}
               </div>
