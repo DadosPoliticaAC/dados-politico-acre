@@ -194,6 +194,7 @@ export default function PublicStaffPage() {
               setSphere(event.target.value);
               setMunicipality("all");
               setPosition("all");
+              setMonth("latest");
             }}>
               <option value="all">Todas as esferas</option>
               <option value="municipal">Municipal</option>
@@ -208,6 +209,7 @@ export default function PublicStaffPage() {
               <select value={municipality} onChange={(event) => {
                 setMunicipality(event.target.value);
                 setPosition("all");
+                setMonth("latest");
               }}>
                 <option value="all">Todos os municípios</option>
                 {municipalityOptions.map((name) => <option key={name} value={name}>{name}</option>)}
@@ -217,7 +219,10 @@ export default function PublicStaffPage() {
 
           <label>
             CARGO
-            <select value={position} onChange={(event) => setPosition(event.target.value)}>
+            <select value={position} onChange={(event) => {
+              setPosition(event.target.value);
+              setMonth("latest");
+            }}>
               <option value="all">Todos os cargos</option>
               {positionOptions.map((name) => <option key={name} value={name}>{name}</option>)}
             </select>
@@ -225,7 +230,10 @@ export default function PublicStaffPage() {
 
           <label>
             TIPO DE ESTRUTURA
-            <select value={staffType} onChange={(event) => setStaffType(event.target.value)}>
+            <select value={staffType} onChange={(event) => {
+              setStaffType(event.target.value);
+              setMonth("latest");
+            }}>
               <option value="all">Todos os tipos</option>
               {Object.entries(staffTypeNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
