@@ -9,6 +9,7 @@ type Expense = { id: string; description: string; sphere: string; municipality_i
 type Contract = { id: string; sphere: string; municipality_id: number | null; agency: string; contract_number: string | null; object: string; supplier: string | null; contract_value: number | null; signed_at: string | null; end_date: string | null; status: string | null; source_name: string | null; source_url: string | null; verified: boolean };
 type Appointed = { id: string; agency: string; position_title: string; sphere: string; municipality_id: number | null; quantity: number; monthly_cost: number; reference_month: string; source_name: string | null; source_url: string | null; notes: string | null };
 type SalaryScale = { id: string; agency: string; sphere: string; job_group: string; symbol: string; monthly_base_salary: number; effective_from: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
+type PositionFramework = { id: string; position_title: string; position_type: string; authorized_quantity: number; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
 
 const spheres: Record<string,string> = { municipal: "Municipal", state: "Estadual", federal: "Federal" };
 const money = (v: number | null) => v === null ? "Não informado" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -20,6 +21,7 @@ export default function FiscalizacaoPage() {
   const [contracts,setContracts] = useState<Contract[]>([]);
   const [appointed,setAppointed] = useState<Appointed[]>([]);
   const [salaryScales,setSalaryScales] = useState<SalaryScale[]>([]);
+  const [framework,setFramework] = useState<PositionFramework[]>([]);
   const [sphere,setSphere] = useState("all");
   const [municipality,setMunicipality] = useState("all");
   const [loading,setLoading] = useState(true);
@@ -28,15 +30,16 @@ export default function FiscalizacaoPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [m,e,c,a,s] = await Promise.all([
+      const [m,e,c,a,s,p] = await Promise.all([
         supabase.from("municipalities").select("id,name").order("name"),
         supabase.from("public_expenses").select("id,description,sphere,municipality_id,amount,reference_date,source_name,source_url,verified,notes").order("reference_date",{ascending:false}).limit(1500),
         supabase.from("public_contracts").select("id,sphere,municipality_id,agency,contract_number,object,supplier,contract_value,signed_at,end_date,status,source_name,source_url,verified").order("signed_at",{ascending:false}).limit(1500),
         supabase.from("appointed_positions").select("id,agency,position_title,sphere,municipality_id,quantity,monthly_cost,reference_month,source_name,source_url,notes").order("reference_month",{ascending:false}).limit(1500),
         supabase.from("public_salary_scales").select("id,agency,sphere,job_group,symbol,monthly_base_salary,effective_from,source_name,source_url,notes,verified").order("job_group").order("symbol"),
+        supabase.from("public_position_frameworks").select("id,position_title,position_type,authorized_quantity,reference_date,source_name,source_url,notes,verified").order("position_title"),
       ]);
       if (!active) return;
-      const failed = [m.error,e.error,c.error,a.error,s.error].find(Boolean);
+      const failed = [m.error,e.error,c.error,a.error,s.error,p.error].find(Boolean);
       if (failed) setError("Não foi possível carregar todos os módulos de fiscalização. "+failed.message);
       else {
         setMunicipalities((m.data || []) as Municipality[]);
@@ -44,6 +47,7 @@ export default function FiscalizacaoPage() {
         setContracts((c.data || []) as Contract[]);
         setAppointed((a.data || []) as Appointed[]);
         setSalaryScales((s.data || []) as SalaryScale[]);
+        setFramework((p.data || []) as PositionFramework[]);
       }
       setLoading(false);
     }
@@ -96,6 +100,25 @@ export default function FiscalizacaoPage() {
         {filteredContracts.length===0 ? <div className="directory-empty"><strong>Nenhum contrato cadastrado neste recorte.</strong><p>A ausência de registro nesta plataforma não significa que o órgão não tenha contratos vigentes.</p></div> :
           filteredContracts.map(x=><article className="profile-record" key={x.id}><div><strong>{x.object}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>{x.contract_number ? "Contrato "+x.contract_number+" · " : ""}{x.supplier||"Fornecedor não informado"} · Assinatura: {date(x.signed_at)} · Término: {date(x.end_date)}</small><small>{x.status||"Situação não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Abrir documento de origem</a>}</div><div className="staff-values"><b>{money(x.contract_value)}</b></div></article>)
         }
+      </div>
+
+      <div className="profile-section">
+        <h2>Quadro efetivo previsto em lei</h2>
+        <p className="directory-intro">A Lei Estadual nº 4.820/2026 prevê 280 vagas no quadro efetivo da ALEAC. O número abaixo representa vagas legalmente previstas, não servidores atualmente em exercício.</p>
+        {framework.length === 0 ? <div className="directory-empty"><strong>Quadro legal ainda não carregado.</strong></div> :
+          <div className="directory-list">
+            {framework.map(x => <article className="profile-record" key={x.id}>
+              <div>
+                <strong>{x.position_title}</strong>
+                <p>{x.source_name} · Referência: {date(x.reference_date)}</p>
+                <small>{x.notes}</small>
+                <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei oficial ↗</a>
+              </div>
+              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} vagas</b></div>
+            </article>)}
+          </div>
+        }
+        <p className="directory-note">O quadro efetivo é distinto dos cargos em comissão e funções gratificadas. A Lei nº 4.820/2026 determina que a distribuição e os quantitativos dos cargos em comissão observem resoluções específicas e limites financeiros próprios.</p>
       </div>
 
       <div className="profile-section">
