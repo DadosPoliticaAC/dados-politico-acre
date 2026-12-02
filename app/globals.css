@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap');
 
 :root {
   --navy: #14243a;
@@ -1027,4 +1027,63 @@ footer {
   .map-canvas { min-height: 330px; padding: 8px; }
   .map-sidebar { border-left: 0; border-top: 1px solid var(--line); padding: 18px; }
   .map-canvas svg { max-height: 390px; }
+}
+
+
+/* Identidade visual oficial: cores inspiradas na bandeira do Acre */
+:root {
+  --navy: #12472F;
+  --navy-dark: #0B3322;
+  --green: #087A3E;
+  --green-light: #E7F3EA;
+  --paper: #F6F8F5;
+  --white: #FFFFFF;
+  --text: #24352B;
+  --muted: #68776D;
+  --line: #DDE6DE;
+  --acre-yellow: #FFDF00;
+  --acre-red: #C8102E;
+}
+
+html, body, button, input, select, textarea {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, .brand-copy strong, .numbers-intro strong {
+  font-family: 'Montserrat', sans-serif;
+}
+
+*, *::before, *::after {
+  font-style: normal !important;
+}
+
+.hero h1 em, .section-heading h2 em,
+.method h2 em, .preview-inner h2 em,
+.about h2 em {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--acre-yellow);
+  font-weight: 700;
+}
+
+.eyebrow { color: var(--acre-yellow); }
+.eyebrow-line { background: var(--acre-yellow); }
+.brand-mark { border-bottom-color: var(--acre-yellow); }
+.brand-copy strong b { color: var(--acre-yellow); }
+.header-cta, .search-row button { background: var(--green); }
+.live-dot { background: var(--acre-yellow); }
+.hero-note .shield, .hero-index span { color: var(--acre-yellow); }
+.number-item strong span { color: var(--green); }
+.area-icon { background: var(--green-light); color: var(--green); }
+.status-pill { color: #765D00; background: #FFF5BF; }
+.about-symbol span { color: var(--acre-yellow); }
+.map-tabs button.active { background: var(--navy); border-color: var(--navy); }
+.acre-state-shape, .acre-municipality-shape { fill: #A9D2B5; stroke: #286344; }
+.acre-municipality-shape:hover, .acre-municipality-shape:focus { fill: #70B58A; stroke: #12472F; }
+.acre-municipality-shape.chosen { fill: #087A3E; stroke: #FFFFFF; }
+.record-status { background: var(--green-light); color: var(--green); }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--acre-yellow);
+  outline-offset: 3px;
 }
