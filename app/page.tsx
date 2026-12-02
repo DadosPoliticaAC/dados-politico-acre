@@ -94,7 +94,7 @@ export default function Home() {
                     <strong>{item.title}</strong>
                     <span>{item.detail}</span>
                     {scope === "municipio" && <small>{municipality}</small>}
-                    <span className="consult-label">Consultar</span>
+                    <span aria-label="Consultar">Consultar</span>
                   </a>
                 ))}
               </div>
