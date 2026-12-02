@@ -144,7 +144,7 @@ export default function ConsultaPage() {
                 <b><Link href={`/politico/${row.politicians.id}`}>Ver perfil completo →</Link></b>
                 <small>{row.status === "elected" ? "Eleito(a) · posse pendente" : row.status === "finished" ? "Mandato encerrado" : row.status === "interrupted" ? "Mandato interrompido" : "Em exercício"}</small>
                 <small>{row.verified ? "Fonte conferida" : "Fonte cadastrada · conferência pendente"}</small>
-                {row.source_url && <small className="profile-source-note"><a href={row.source_url} target="_blank" rel="noreferrer">Fonte: {row.source_name || "documento de referência"} ↗</a></small>}
+                {row.source_url && <small className="profile-source-note"></small>}
               </div>
             </article>)}
           </div>
