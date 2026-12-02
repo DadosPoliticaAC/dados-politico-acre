@@ -266,6 +266,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2024/lei-1-007-de-2024/view"
   },
   {
+    title: "Cruzeiro do Sul — Lei nº 1.027/2025, subsídios do Prefeito, Vice-Prefeito e Secretários",
+    detail: "Lei que fixa, para 2025–2028, o subsídio mensal do Prefeito em R$ 30.949,47, do Vice-Prefeito em R$ 29.450,28 e dos Secretários Municipais em R$ 15.474,73. Esses valores são bases legais usadas para calcular as referências remuneratórias do Anexo I da Lei nº 1.045/2025; não representam a folha mensal efetivamente paga.",
+    url: "https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2025/lei-1-027-de-2024/view"
+  },
+  {
     title: "Cruzeiro do Sul — Lei nº 1.045/2025, Anexo I de agentes políticos e cargos não codificados",
     detail: "Lei municipal que altera o Anexo I da Lei nº 1.025/2024 e fixa quantitativos legais de 12 Secretários Municipais e outras 60 posições distribuídas em 12 categorias. O conjunto totaliza 72 posições legais em 13 categorias. A lei informa subsídio de R$ 15.474,73 para Secretário Municipal e percentuais remuneratórios para várias funções. O número representa autorização legal, não ocupação efetiva nem despesa mensal paga.",
     url: "https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2025/lei-no-1-045-de-2025#page=5"
