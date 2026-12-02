@@ -203,7 +203,7 @@ export default function FiscalizacaoPage() {
                 <small>{x.notes}</small>
                 <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei municipal ↗</a>
               </div>
-              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} posições legais</b><small>{x.legal_monthly_reference_amount===null?"Referência mensal não calculada":money(x.legal_monthly_reference_amount)+" por posição/mês (valor legal)"}</small></div>
+              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} posições legais</b><small>{x.legal_monthly_reference_amount===null?"Referência mensal não calculada":money(x.legal_monthly_reference_amount)+" por posição/mês ("+(x.position_title==="Chefe do Gabinete Militar"?"gratificação legal":"referência legal")+")"}</small></div>
             </article>)}
           </div>
         }
