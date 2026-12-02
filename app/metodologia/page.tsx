@@ -122,7 +122,7 @@ const sources = [
   },
   {
     title: "Rio Branco — RGF do 2º quadrimestre de 2025, Anexo 6",
-    detail: "O demonstrativo simplificado do RGF do Poder Executivo informa DTP de R$ 808.631.025,60 no período móvel de 12 meses encerrado em 31/08/2025, equivalente a 49,94% da RCL ajustada. O limite máximo era R$ 874.365.185,02 (54%), o prudencial R$ 830.646.925,77 (51,30%) e o de alerta R$ 786.928.666,52 (48,60%). Não é folha de um único mês; os limites não são despesas realizadas.",
+    detail: "O demonstrativo simplificado do RGF do Poder Executivo informa DTP de R$ 808.631.025,60 no período móvel de 12 meses encerrado em 31/08/2025, equivalente a 49,94% da RCL ajustada. O limite máximo era R$ 874.365.185,02 (54%), o prudencial R$ 830.646.925,77 (51,30%) e o de alerta R$ 786.928.666,52 (48,60%). A DTP superava o limite de alerta, mas permanecia abaixo do prudencial e do máximo. Não é folha de um único mês; os limites não são despesas realizadas.",
     url: "https://portalcgm.riobranco.ac.gov.br/portal/wp-content/uploads/2010/05/LRF-SICONFI-RGF-2%C2%BAQUADRIMESTRE-2025.pdf"
   },
   {
