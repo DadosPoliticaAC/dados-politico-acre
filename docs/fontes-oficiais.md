@@ -32,7 +32,7 @@ Este registro orienta a coleta de dados. A existência de um portal oficial não
 
 ## Estado técnico conhecido e limites atuais
 
-- A base de mandatos contém 58 registros iniciais: 22 municipais, 25 estaduais (24 deputados e 1 governadora) e 11 federais (8 deputados e 3 senadores). Todos possuem URL de referência cadastrada, mas nenhum foi marcado como verificado até a última conferência técnica.
+- A base contém 59 registros de mandatos: 22 municipais (prefeitos), 26 estaduais (24 deputados e dois períodos da mesma governadora) e 11 federais (8 deputados e 3 senadores). Todos possuem URL de referência cadastrada, mas nenhum foi marcado como verificado até a última conferência técnica. O mandato futuro de Mailza Assis foi separado do exercício atual: início previsto em 06/01/2027, conforme art. 28 da Constituição Federal e EC 111/2021.
 - Os 3 registros de sucessão municipal (Acrelândia, Epitaciolândia e Rio Branco) usam, por enquanto, uma referência secundária e exigem conferência em atos oficiais municipais.
 - Não há vereadores cadastrados na base; os 22 registros municipais atuais são prefeitos. Portanto, a cobertura municipal está incompleta.
 - A composição da ALEAC e as filiações partidárias dos deputados estaduais ainda exigem conferência individual em fonte oficial.
