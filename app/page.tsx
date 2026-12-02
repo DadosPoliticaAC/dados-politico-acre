@@ -1,38 +1,56 @@
-
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-const areas = [
-  { icon: "♙", title: "Políticos", desc: "Consulte perfis, cargos e mandatos a partir de 2024.", href: "#politicos" },
-  { icon: "▤", title: "Rankings", desc: "Compare por município, cargo e esfera de governo.", href: "#rankings" },
-  { icon: "R$", title: "Gastos públicos", desc: "Acompanhe despesas, verbas e remunerações.", href: "#gastos" },
-  { icon: "▦", title: "Cargos comissionados", desc: "Veja quantitativos e impacto financeiro no setor público.", href: "#comissionados" },
-  { icon: "↗", title: "Avaliação", desc: "Indicadores transparentes para analisar cada mandato.", href: "#avaliacao" },
-  { icon: "⌕", title: "Fiscalização", desc: "Consulte documentos, fontes e dados oficiais.", href: "#fiscalizacao" },
+const municipalities = [
+  "Acrelândia", "Assis Brasil", "Brasiléia", "Bujari", "Capixaba",
+  "Cruzeiro do Sul", "Epitaciolândia", "Feijó", "Jordão", "Mâncio Lima",
+  "Manoel Urbano", "Marechal Thaumaturgo", " Plácido de Castro", "Porto Acre",
+  "Porto Walter", "Rio Branco", "Rodrigues Alves", "Santa Rosa do Purus",
+  "Sena Madureira", "Senador Guiomard", "Tarauacá", "Xapuri"
+];
+
+const municipalInstitutions = [
+  { title: "Prefeitura Municipal", detail: "Prefeito e administração municipal", href: "#prefeitura" },
+  { title: "Câmara Municipal", detail: "Vereadores e atividade legislativa", href: "#camara" },
+];
+
+const stateInstitutions = [
+  { title: "Governo do Estado", detail: "Governador e administração estadual", href: "#governo" },
+  { title: "Assembleia Legislativa", detail: "Deputados estaduais e atividade parlamentar", href: "#aleac" },
+  { title: "Câmara dos Deputados", detail: "Deputados federais eleitos pelo Acre", href: "#camara-federal" },
+  { title: "Senado Federal", detail: "Senadores representantes do Acre", href: "#senado" },
 ];
 
 export default function Home() {
-  const [term, setTerm] = useState("");
-  const [scope, setScope] = useState("Todos os cargos");
-  const [submitted, setSubmitted] = useState(false);
-  const normalized = useMemo(() => term.trim(), [term]);
+  const [scope, setScope] = useState<"municipio" | "estado" | "">("");
+  const [municipality, setMunicipality] = useState("");
 
-  function search(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitted(true);
-  }
+  const institutions = scope === "municipio" ? municipalInstitutions : stateInstitutions;
 
   return (
     <main>
-      <div className="topline"><div className="wrap topline-inner"><span>PORTAL INDEPENDENTE DE ACOMPANHAMENTO POLÍTICO</span><span className="topline-right">ACRE · BRASIL <i className="live-dot" /> PROJETO EM CONSTRUÇÃO</span></div></div>
+      <div className="topline">
+        <div className="wrap topline-inner">
+          <span>PORTAL INDEPENDENTE DE ACOMPANHAMENTO POLÍTICO</span>
+          <span className="topline-right">ACRE · BRASIL <i className="live-dot" /> PROJETO EM CONSTRUÇÃO</span>
+        </div>
+      </div>
+
       <header className="header wrap">
-        <a className="brand" href="#inicio" aria-label="Meu Político Favorito - início">
-          <span className="brand-mark"><span>MP</span></span>
-          <span className="brand-copy"><strong>MEU POLÍTICO <b>FAVORITO</b></strong><small>TRANSPARÊNCIA QUE APROXIMA</small></span>
+        <a className="brand" href="#inicio" aria-label="Banco de Dados Políticos AC - início">
+          <span className="brand-mark"><span>BD</span></span>
+          <span className="brand-copy">
+            <strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong>
+            <small>TRANSPARÊNCIA E CONTROLE CIDADÃO</small>
+          </span>
         </a>
-        <nav className="nav"><a href="#politicos">Políticos</a><a href="#rankings">Rankings</a><a href="#gastos">Gastos públicos</a><a href="#sobre">Sobre o projeto</a></nav>
-        <a className="header-cta" href="#fiscalizacao">Explorar dados <span>↗</span></a>
+        <nav className="nav">
+          <a href="#consulta">Consultar políticos</a>
+          <a href="#metodologia">Metodologia</a>
+          <a href="#sobre">Sobre o projeto</a>
+        </nav>
+        <a className="header-cta" href="#consulta">Explorar dados <span>↗</span></a>
       </header>
 
       <section className="hero" id="inicio">
@@ -40,49 +58,160 @@ export default function Home() {
         <div className="wrap hero-content">
           <div className="eyebrow"><span className="eyebrow-line" /> INFORMAÇÃO PÚBLICA. CONTROLE CIDADÃO.</div>
           <h1>Conheça. Compare.<br /><em>Fiscalize.</em></h1>
-          <p className="hero-lead">Acompanhe quem exerce o poder público no Acre. Dados organizados, critérios transparentes e informação acessível para todos.</p>
-          <form className="search-panel" onSubmit={search}>
-            <label htmlFor="search-politician">ENCONTRE UM REPRESENTANTE</label>
-            <div className="search-row">
-              <div className="search-input-wrap"><span className="search-icon">⌕</span><input id="search-politician" value={term} onChange={(e) => { setTerm(e.target.value); setSubmitted(false); }} placeholder="Digite o nome do político ou município" /></div>
-              <select aria-label="Filtrar por cargo" value={scope} onChange={(e) => setScope(e.target.value)}><option>Todos os cargos</option><option>Prefeito(a)</option><option>Vereador(a)</option><option>Deputado(a) estadual</option><option>Deputado(a) federal</option><option>Senador(a)</option><option>Governador(a)</option></select>
-              <button type="submit">Pesquisar <span>→</span></button>
+          <p className="hero-lead">
+            Consulte os representantes eleitos do Acre, acompanhe seus mandatos e compare informações por município, cargo e esfera de governo.
+          </p>
+
+          <div className="search-panel" id="consulta">
+            <label>COMECE SUA CONSULTA</label>
+            <div className="scope-picker">
+              <button type="button" className={`scope-option ${scope === "municipio" ? "selected" : ""}`} onClick={() => { setScope("municipio"); setMunicipality(""); }}>
+                <strong>Município</strong>
+                <span>Prefeito e vereadores</span>
+              </button>
+              <button type="button" className={`scope-option ${scope === "estado" ? "selected" : ""}`} onClick={() => { setScope("estado"); setMunicipality(""); }}>
+                <strong>Estado do Acre</strong>
+                <span>Governador, deputados e senadores</span>
+              </button>
             </div>
-            {submitted && <p className="search-feedback">A busca por “{normalized || "todos os representantes"}” em “{scope}” estará disponível quando cadastrarmos a base de dados.</p>}
-          </form>
+
+            {scope === "municipio" && (
+              <div className="selection-panel">
+                <label htmlFor="municipality">SELECIONE O MUNICÍPIO</label>
+                <select id="municipality" value={municipality} onChange={(e) => setMunicipality(e.target.value)}>
+                  <option value="">Escolha um município</option>
+                  {municipalities.map((item) => <option key={item} value={item.trim()}>{item.trim()}</option>)}
+                </select>
+              </div>
+            )}
+
+            {scope === "estado" && (
+              <div className="selection-panel">
+                <p>Selecione a instituição para consultar os representantes estaduais e federais eleitos pelo Acre.</p>
+              </div>
+            )}
+
+            {scope !== "" && (scope === "estado" || municipality !== "") && (
+              <div className="institution-grid">
+                {institutions.map((item) => (
+                  <a className="institution-card" href={item.href} key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{item.detail}</span>
+                    {scope === "municipio" && <small>{municipality}</small>}
+                    <b>Consultar representantes ↗</b>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
           <div className="hero-note"><span className="shield">◇</span> Independente de partidos. Comprometido com a transparência.</div>
         </div>
-        <div className="hero-index">01 <span>/</span> 06</div>
+        <div className="hero-index">01 <span>/</span> 04</div>
       </section>
 
-      <section className="numbers wrap" aria-label="Escopo do portal">
-        <div className="numbers-intro"><span className="section-kicker">NOSSO ALCANCE</span><strong>Um panorama do<br />poder público acreano.</strong></div>
-        <div className="number-item"><strong>2024<span>+</span></strong><small>INÍCIO DO RECORTE<br />DE MANDATOS</small></div>
+      <section className="numbers wrap" aria-label="Abrangência do portal">
+        <div className="numbers-intro">
+          <span className="section-kicker">NOSSO ALCANCE</span>
+          <strong>Mandatos acompanhados<br />a partir de 2024.</strong>
+        </div>
+        <div className="number-item"><strong>2024<span>+</span></strong><small>RECORTE INICIAL<br />DOS MANDATOS</small></div>
         <div className="number-item"><strong>22</strong><small>MUNICÍPIOS<br />DO ACRE</small></div>
         <div className="number-item"><strong>03</strong><small>ESFERAS<br />DE GOVERNO</small></div>
-        <div className="number-item"><strong>—</strong><small>DADOS EM<br />CADASTRAMENTO</small></div>
+        <div className="number-item"><strong>0–10</strong><small>ESCALA DE<br />AVALIAÇÃO POPULAR</small></div>
       </section>
 
-      <section className="explore section-pad" id="politicos">
+      <section className="explore section-pad" id="metodologia">
         <div className="wrap">
-          <div className="section-heading"><div><span className="section-kicker">NAVEGUE PELO PORTAL</span><h2>Informação pública,<br /><em>sem complicação.</em></h2></div><p>Encontre informações sobre representantes, acompanhe recursos públicos e entenda como cada mandato atua.</p></div>
-          <div className="area-grid">{areas.map((area, i) => <a className="area-card" href={area.href} key={area.title}><div className="area-top"><span className="area-icon">{area.icon}</span><span className="area-number">0{i + 1}</span></div><h3>{area.title}</h3><p>{area.desc}</p><span className="area-link">ACESSAR ÁREA <b>↗</b></span></a>)}</div>
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">COMO OS DADOS SERÃO ORGANIZADOS</span>
+              <h2>Informação pública,<br /><em>com contexto e critério.</em></h2>
+            </div>
+            <p>O perfil de cada político reunirá informações do mandato, atividade institucional, histórico político e fontes para conferência.</p>
+          </div>
+          <div className="area-grid">
+            <article className="area-card">
+              <div className="area-top"><span className="area-icon">01</span><span className="area-number">MANDATO</span></div>
+              <h3>Atuação institucional</h3>
+              <p>Projetos apresentados, tramitação, aprovações, leis sancionadas, votações, presença e requerimentos, conforme o cargo.</p>
+            </article>
+            <article className="area-card">
+              <div className="area-top"><span className="area-icon">02</span><span className="area-number">RECURSOS</span></div>
+              <h3>Estrutura e custos</h3>
+              <p>Quantitativos e custos agregados de cargos comissionados e estruturas de gabinete ou secretaria, sem exposição individual de servidores.</p>
+            </article>
+            <article className="area-card">
+              <div className="area-top"><span className="area-icon">03</span><span className="area-number">CONTROLE</span></div>
+              <h3>Fontes e verificação</h3>
+              <p>Agência responsável, período, link da fonte, data de consulta e situação de verificação de cada informação.</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section className="method" id="rankings">
-        <div className="wrap method-inner"><div><span className="section-kicker light">NOSSO COMPROMISSO</span><h2>Transparência exige<br /><em>critério e responsabilidade.</em></h2></div><div className="method-copy"><p>O portal utilizará informações públicas e fontes identificadas. Cada indicador terá metodologia explicada, data de atualização e possibilidade de conferência na origem.</p><a href="#sobre">Entenda nossa metodologia <span>→</span></a></div></div>
+      <section className="method">
+        <div className="wrap method-inner">
+          <div>
+            <span className="section-kicker light">CRITÉRIOS DE TRANSPARÊNCIA</span>
+            <h2>Dados oficiais e avaliação<br /><em>não são a mesma coisa.</em></h2>
+          </div>
+          <div className="method-copy">
+            <p>O portal distinguirá propostas apresentadas, projetos aprovados e leis efetivamente sancionadas. Indicadores oficiais serão separados da avaliação editorial e da opinião dos cidadãos.</p>
+            <p>Informação ausente será identificada como não disponível, nunca apresentada como zero. Rankings por município, cargo e esfera terão metodologia pública.</p>
+          </div>
+        </div>
       </section>
 
-      <section className="data-preview section-pad" id="gastos">
-        <div className="wrap preview-inner"><div><span className="section-kicker">DADOS EM CONSTRUÇÃO</span><h2>O acompanhamento<br />começa com <em>informação confiável.</em></h2><p>Estamos preparando a estrutura para reunir dados de mandatos, despesas, remunerações e cargos comissionados, sempre com referência às fontes oficiais.</p></div><div className="source-card"><div className="source-card-head"><span>PAINEL DE TRANSPARÊNCIA</span><span className="status-pill">EM PREPARAÇÃO</span></div><div className="source-row"><span>Mandatos cadastrados</span><b>—</b></div><div className="source-row"><span>Despesas consolidadas</span><b>—</b></div><div className="source-row"><span>Cargos comissionados</span><b>—</b></div><div className="source-row"><span>Fontes verificadas</span><b>—</b></div><div className="source-foot">Os indicadores serão exibidos após validação e integração das bases.</div></div></div>
+      <section className="data-preview section-pad">
+        <div className="wrap preview-inner">
+          <div>
+            <span className="section-kicker">RECORTE TEMPORAL</span>
+            <h2>Mandatos a partir<br />de <em>2024.</em></h2>
+            <p>A plataforma organizará os mandatos e seus históricos, permitindo acompanhar mudanças de partido, sucessões, interrupções e encerramentos, com referência às fontes consultadas.</p>
+          </div>
+          <div className="source-card">
+            <div className="source-card-head"><span>PADRÃO DE PUBLICAÇÃO</span><span className="status-pill">METODOLOGIA</span></div>
+            <div className="source-row"><span>Fonte identificada</span><b>Obrigatória</b></div>
+            <div className="source-row"><span>Período de referência</span><b>Informado</b></div>
+            <div className="source-row"><span>Data de atualização</span><b>Informada</b></div>
+            <div className="source-row"><span>Verificação</span><b>Identificada</b></div>
+            <div className="source-foot">Os dados serão publicados após conferência da origem e do contexto.</div>
+          </div>
+        </div>
       </section>
 
-      <section className="about" id="sobre"><div className="wrap about-inner"><div className="about-symbol">MP<span>.</span></div><div><span className="section-kicker light">SOBRE O PROJETO</span><h2>Um portal cidadão.<br /><em>Uma visão independente.</em></h2><p>O Meu Político Favorito é uma iniciativa independente de acompanhamento político. Não representa partido, candidatura ou órgão público. Seu propósito é facilitar o acesso a informações e estimular o controle social.</p></div></div></section>
+      <section className="about" id="sobre">
+        <div className="wrap about-inner">
+          <div className="about-symbol">BD<span>.</span></div>
+          <div>
+            <span className="section-kicker light">SOBRE O PROJETO</span>
+            <h2>Independente de partidos.<br /><em>Comprometido com o Acre.</em></h2>
+            <p>O Banco de Dados Políticos AC é uma iniciativa independente de transparência e acompanhamento dos mandatos políticos no Acre. Não possui vínculo partidário ou institucional. Seu objetivo é organizar informações públicas, facilitar comparações e fortalecer o controle social.</p>
+          </div>
+        </div>
+      </section>
 
-      <section className="final-cta" id="fiscalizacao"><div className="wrap final-inner"><div><span className="section-kicker">ACOMPANHE A CONSTRUÇÃO</span><h2>Mais transparência<br />começa com acesso.</h2></div><p>Estamos estruturando a plataforma. Em breve, você poderá consultar e comparar informações sobre a atuação pública no Acre.</p></div></section>
+      <section className="final-cta">
+        <div className="wrap final-inner">
+          <div>
+            <span className="section-kicker">BANCO DE DADOS POLÍTICOS AC</span>
+            <h2>Conhecimento público<br />para fiscalização cidadã.</h2>
+          </div>
+          <p>Consulte os representantes por município, cargo e esfera de governo. A base será ampliada progressivamente, com fontes e critérios disponíveis para conferência.</p>
+        </div>
+      </section>
 
-      <footer><div className="wrap footer-inner"><a className="brand footer-brand" href="#inicio"><span className="brand-mark"><span>MP</span></span><span className="brand-copy"><strong>MEU POLÍTICO <b>FAVORITO</b></strong><small>TRANSPARÊNCIA QUE APROXIMA</small></span></a><p>Projeto independente · Acre, Brasil</p><span className="copyright">© 2026 Meu Político Favorito</span></div><div className="wrap footer-disclaimer">As informações e avaliações serão acompanhadas de fontes, critérios e datas de atualização. A plataforma não substitui os canais oficiais de transparência.</div></footer>
+      <footer>
+        <div className="wrap footer-inner">
+          <a className="brand footer-brand" href="#inicio">
+            <span className="brand-mark"><span>BD</span></span>
+            <span className="brand-copy"><strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong><small>TRANSPARÊNCIA E CONTROLE CIDADÃO</small></span>
+          </a>
+          <p>Projeto independente · Acre, Brasil</p>
+          <span className="copyright">© 2026 Banco de Dados Políticos AC</span>
+        </div>
+        <div className="wrap footer-disclaimer">As informações serão acompanhadas de fontes, critérios, períodos e datas de atualização. A plataforma não substitui os canais oficiais de transparência.</div>
+      </footer>
     </main>
   );
 }
