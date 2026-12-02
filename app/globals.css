@@ -1316,7 +1316,21 @@ select:focus-visible, textarea:focus-visible {
 @media(max-width:650px) { .profile-data-charts { grid-template-columns:1fr; } }
 
 
-/* Consulta inicial: rótulo sem seta ou ícone decorativo. */
+
+
+/* O rótulo Consultar deve exibir somente texto, sem ícones ou setas. */
+.institution-card .consult-label,
 .institution-card .consult-label::before,
-.institution-card .consult-label::after { content: none !important; display: none !important; }
-.institution-card .consult-label { display: inline-block; margin-top: 14px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .8px; }
+.institution-card .consult-label::after {
+  content: none !important;
+  display: none !important;
+}
+.institution-card .consult-label {
+  display: inline-block !important;
+  content: "Consultar" !important;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  margin-top: 14px;
+}
