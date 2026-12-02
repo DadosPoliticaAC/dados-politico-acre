@@ -110,9 +110,9 @@ export default function FiscalizacaoPage() {
 
       <div className="profile-section">
         <h2>Contratos públicos</h2>
-        <p className="directory-intro">Contratos registrados: {filteredContracts.length}. Com fonte marcada como conferida: {verifiedContracts.length}.</p>
+        <p className="directory-intro">Contratos registrados: {filteredContracts.length}. Com fonte marcada como conferida: {verifiedContracts.length}. Os valores exibidos são valores publicados nos extratos contratuais; não representam necessariamente pagamentos realizados. Em contratos sob demanda, a compra pode ser parcial ou não ocorrer integralmente.</p>
         {filteredContracts.length===0 ? <div className="directory-empty"><strong>Nenhum contrato cadastrado neste recorte.</strong><p>A ausência de registro nesta plataforma não significa que o órgão não tenha contratos vigentes.</p></div> :
-          filteredContracts.map(x=><article className="profile-record" key={x.id}><div><strong>{x.object}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>{x.contract_number ? "Contrato "+x.contract_number+" · " : ""}{x.supplier||"Fornecedor não informado"} · Assinatura: {date(x.signed_at)} · Término: {date(x.end_date)}</small><small>{x.status||"Situação não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Abrir documento de origem</a>}</div><div className="staff-values"><b>{money(x.contract_value)}</b></div></article>)
+          filteredContracts.map(x=><article className="profile-record" key={x.id}><div><strong>{x.object}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>{x.contract_number ? "Contrato "+x.contract_number+" · " : ""}{x.supplier||"Fornecedor não informado"} · Assinatura: {date(x.signed_at)} · Término: {date(x.end_date)}</small><small>{x.status||"Situação não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Abrir documento de origem</a>}</div><div className="staff-values"><b>{money(x.contract_value)}</b><small>Valor contratual publicado</small></div></article>)
         }
       </div>
 
