@@ -202,8 +202,18 @@ const sources = [
   },
   {
     title: "Cruzeiro do Sul — Decreto nº 371/2026, exoneração geral e revogação de funções gratificadas",
-    detail: "Decreto de 30/11/2026, publicado no DOEAC em 01/12/2026, que determinou a exoneração de todos os ocupantes de cargos em comissão da Administração Direta e Indireta e revogou funções gratificadas, funções de confiança e gratificações transitórias, com efeitos em 01/12/2026. O ato não informa o número de pessoas atingidas nem a economia financeira; a apuração exige comparar folhas anteriores e posteriores e acompanhar novas nomeações.",
+    detail: "Decreto de 30/11/2026, publicado no DOEAC em 01/12/2026, que determinou a exoneração de todos os ocupantes de cargos em comissão da Administração Direta e Indireta e revogou funções gratificadas, funções de confiança e gratificações transitórias. O comunicado municipal afirma que equipes técnicas e serviços essenciais serão reconduzidos de imediato. O ato não informa o número de pessoas atingidas nem a economia financeira; a apuração exige comparar folhas anteriores e posteriores e acompanhar novas nomeações.",
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA3712026-exonera%C3%A7%C3%A3o-dos-ocupantes-de-cargos-em-comiss%C3%A3o-e-revoga%C3%A7%C3%A3o-das-fun%C3%A7%C3%B5es-gratificadas"
+  },
+  {
+    title: "TCE-AC — Notificação fiscal sobre despesas com pessoal de Cruzeiro do Sul",
+    detail: "Resumo público da notificação do Tribunal de Contas relativa ao 1º quadrimestre de 2026, processo nº 150.069. A cobertura da decisão reporta DTP de 60,72% da RCL ajustada, com possibilidade de revisão para 61,86%, frente ao limite de 54%. O inteiro teor do processo e a memória de cálculo ainda precisam ser conferidos antes de tratar o percentual como definitivo.",
+    url: "https://tjac.ia.br/noticias/tce-dec2865-gastos-pessoal-quatro-municipios/"
+  },
+  {
+    title: "Prefeitura de Cruzeiro do Sul — Comunicado sobre reorganização administrativa",
+    detail: "Comunicado municipal de 01/12/2026 que associa o Decreto nº 371/2026 à notificação do TCE e informa que profissionais de áreas técnicas e serviços essenciais serão reconduzidos de imediato. É manifestação da Administração, não comprovação independente de quantitativos, renomeações ou economia financeira.",
+    url: "https://www.cruzeirodosul.ac.gov.br/post/ap%C3%B3s-notifica%C3%A7%C3%A3o-do-tce-prefeitura-de-cruzeiro-do-sul-promove-reorganiza%C3%A7%C3%A3o-administrativa-para-red"
   },
   {
     title: "Prefeitura de Cruzeiro do Sul — Designação de gestores e fiscais de contratos",
