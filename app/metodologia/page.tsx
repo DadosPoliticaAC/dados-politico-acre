@@ -161,6 +161,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-de-contrato-administrativo-n%C2%BA3472026-presta%C3%A7%C3%A3o-de-servi%C3%A7os-de-reprografia"
   },
   {
+    title: "Cruzeiro do Sul — 1º Termo Aditivo ao Contrato nº 149/2026, aquisição de madeiras",
+    detail: "O termo aditivo registra acréscimo de R$ 123.236,00, equivalente a 24,70% do valor original de R$ 498.954,00, elevando o valor global atualizado para R$ 622.190,00. O dado foi importado como valor atualizado do contrato, não como pagamento realizado.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-1%C2%BA-termo-aditivo-contrato-n%C2%BA1492026-pe-srp-n%C2%BA0282025-1-acr%C3%A9scimo-quantitativo-de-madeiras-diversas-doeac-n%C2%BA14363"
+  },
+  {
     title: "Cruzeiro do Sul — Contrato nº 420/2026, plataforma de acompanhamento fiscal",
     detail: "Licenciamento de plataforma para centralização de dados contábeis e geração de relatórios e indicadores fiscais. Valor global publicado de R$ 65.000,00, sendo R$ 60.000,00 pelo licenciamento por 12 meses e R$ 5.000,00 pela implantação. Valor contratual não equivale a pagamento realizado.",
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA4202026-falcon-tech-ltda-dl-n%C2%BA0062026-doeac-n%C2%BA14363"
