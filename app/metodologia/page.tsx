@@ -127,8 +127,13 @@ const sources = [
   },
   {
     title: "Rio Branco — índice oficial dos Relatórios de Gestão Fiscal",
-    detail: "Página da Controladoria-Geral que lista o RGF do 1º quadrimestre de 2026, o relatório consolidado de 2025 e exercícios anteriores. Os anexos de 2026 ainda aguardam extração dos valores para conferência.",
+    detail: "Página da Controladoria-Geral que lista os RGF do 1º e 2º quadrimestres de 2026, o relatório consolidado de 2025 e exercícios anteriores. Os valores exatos dos anexos de 2026 ainda aguardam extração e conferência direta.",
     url: "https://portalcgm.riobranco.ac.gov.br/portal/responsabilidade-fiscal/relatorio-de-gestao-fiscal/"
+  },
+  {
+    title: "Rio Branco — série histórica da DTP em 2026 (SICONFI, valores arredondados)",
+    detail: "Série histórica secundária que identifica, com base no SICONFI/RGF Anexo 01, DTP aproximada de R$ 852,0 milhões e 48,72% da RCL no 1º quadrimestre de 2026; e R$ 898,9 milhões e 49,70% no 2º quadrimestre de 2026. Os valores monetários estão arredondados a R$ 0,1 milhão e foram cadastrados apenas como provisórios, sem conferência documental direta. Não representam folha de um único mês. Para publicação como valor exato, conferir o Anexo I oficial.",
+    url: "https://dailyjournal.news/contas-estaduais/ac"
   },
   {
     title: "Rio Branco — legislação de pessoal e PCCRs municipais",
