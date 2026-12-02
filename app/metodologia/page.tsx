@@ -237,8 +237,18 @@ const sources = [
   },
   {
     title: "Prefeitura de Santa Rosa do Purus — Publicações oficiais",
-    detail: "Portal de publicações com documentos de licitações, contratos, legislação e contas públicas, com exportação CSV e JSON. Cinco extratos de contratos de 2026 (nº 052 a 056) foram cadastrados no módulo de fiscalização. Todos permanecem pendentes de conferência documental complementar. Valores contratuais não são tratados como pagamentos realizados; o contrato nº 053 apresenta inconsistências no próprio texto oficial e o nº 056 ainda não tem valor global confirmado.",
+    detail: "Portal de publicações com documentos de licitações, contratos, legislação e contas públicas, com exportação CSV e JSON. Seis contratos de 2026 (nº 050 e nº 052 a 056) foram cadastrados no módulo de fiscalização. Os registros permanecem pendentes de conferência complementar. Valores contratuais não são pagamentos realizados; o contrato nº 053 contém divergência entre prazo de 6 meses e referência a 5 anos, e o nº 056 tem subtotal visível de R$ 4.013,50, sem confirmação do valor global completo.",
     url: "https://www.santarosadopurus.ac.gov.br/bdpublicacoes"
+  },
+  {
+    title: "Santa Rosa do Purus — Termo de Retificação do Contrato nº 050/2026",
+    detail: "Retificação oficial publicada em 29/09/2026 que corrige o órgão contratante do Contrato nº 050/2026: de Assistência Social para Secretaria Municipal de Educação. O contrato tem valor estimado de R$ 2.320,00 e fornecimento sob demanda.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/termo-de-retifica%C3%A7%C3%A3o-extrato-do-contrato-n%C2%BA0502026"
+  },
+  {
+    title: "Santa Rosa do Purus — Portaria nº 417/2026, gestor e fiscal do Contrato nº 052/2026",
+    detail: "Ato oficial de designação de gestor e fiscal para o Contrato nº 052/2026, relativo ao fornecimento de material permanente.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/portaria-n%C2%BA4172026-fiscal-e-gestor-do-contrato-n%C2%BA0522026-pp-srp-n%C2%BA0042025"
   },
   {
     title: "Santa Rosa do Purus — Extrato do Contrato nº 052/2026",
