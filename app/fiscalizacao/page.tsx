@@ -10,7 +10,7 @@ type Contract = { id: string; sphere: string; municipality_id: number | null; ag
 type Appointed = { id: string; agency: string; position_title: string; sphere: string; municipality_id: number | null; quantity: number; monthly_cost: number; reference_month: string; source_name: string | null; source_url: string | null; notes: string | null };
 type PersonnelMovement = { id: string; sphere: string; municipality_id: number | null; agency: string; movement_type: string; movement_date: string; quantity: number; estimated_monthly_impact: number | null; source_name: string | null; source_url: string | null; verified: boolean };
 type SalaryScale = { id: string; agency: string; sphere: string; job_group: string; symbol: string; monthly_base_salary: number; effective_from: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
-type PositionFramework = { id: string; position_title: string; position_type: string; authorized_quantity: number; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
+type PositionFramework = { id: string; position_title: string; position_type: string; authorized_quantity: number; legal_monthly_reference_amount: number | null; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
 type SalaryRule = { id: string; rule_code: string; rule_name: string; calculation_base: string; rate_percent: number | null; fixed_amount: number | null; effective_from: string; legal_basis: string; source_url: string; description: string; verified: boolean };
 
 const spheres: Record<string,string> = { municipal: "Municipal", state: "Estadual", federal: "Federal" };
@@ -40,7 +40,7 @@ export default function FiscalizacaoPage() {
         supabase.from("public_contracts").select("id,sphere,municipality_id,agency,contract_number,object,supplier,contract_value,signed_at,end_date,status,source_name,source_url,verified").order("signed_at",{ascending:false}).limit(1500),
         supabase.from("appointed_positions").select("id,agency,position_title,sphere,municipality_id,quantity,monthly_cost,reference_month,source_name,source_url,notes").order("reference_month",{ascending:false}).limit(1500),
         supabase.from("public_salary_scales").select("id,agency,sphere,job_group,symbol,monthly_base_salary,effective_from,source_name,source_url,notes,verified").order("job_group").order("symbol"),
-        supabase.from("public_position_frameworks").select("id,position_title,position_type,authorized_quantity,reference_date,source_name,source_url,notes,verified").order("position_title"),
+        supabase.from("public_position_frameworks").select("id,position_title,position_type,authorized_quantity,legal_monthly_reference_amount,reference_date,source_name,source_url,notes,verified").order("position_title"),
         supabase.from("public_salary_rules").select("id,rule_code,rule_name,calculation_base,rate_percent,fixed_amount,effective_from,legal_basis,source_url,description,verified").order("rule_name"),
         supabase.from("personnel_movements").select("id,sphere,municipality_id,agency,movement_type,movement_date,quantity,estimated_monthly_impact,source_name,source_url,verified").order("movement_date",{ascending:false}).limit(1000),
       ]);
@@ -74,6 +74,7 @@ export default function FiscalizacaoPage() {
   const stateFramework = framework.filter(x=>x.sphere === "state");
   const municipalFramework = framework.filter(x=>x.sphere === "municipal");
   const municipalFrameworkTotal = municipalFramework.reduce((total,x)=>total+x.authorized_quantity,0);
+  const municipalFrameworkMonthlyCost = municipalFramework.reduce((total,x)=>total+x.authorized_quantity*Number(x.legal_monthly_reference_amount||0),0);
   const verifiedExpenses = filteredExpenses.filter(x=>x.verified);
   const verifiedContracts = filteredContracts.filter(x=>x.verified);
   const verifiedConcessions = verifiedContracts.filter(x=>(x.status||"").toLowerCase().includes("cessão onerosa"));
@@ -192,7 +193,7 @@ export default function FiscalizacaoPage() {
 
       {(sphere === "all" || sphere === "municipal") && (municipality === "all" || municipality === "6") && <div className="profile-section">
         <h2>Quadro legal de agentes políticos e cargos em comissão — Cruzeiro do Sul</h2>
-        <p className="directory-intro">A Lei Municipal nº 1.045/2025 atualizou o Anexo I da Lei nº 1.025/2024 e prevê <strong>{municipalFrameworkTotal} posições legais em {municipalFramework.length} categorias</strong>: 12 cargos de Secretário Municipal e 60 posições entre cargos comissionados não codificados e demais funções listadas no anexo. São quantitativos autorizados, não prova de ocupação atual.</p>
+        <p className="directory-intro">A Lei Municipal nº 1.045/2025 atualizou o Anexo I da Lei nº 1.025/2024 e prevê <strong>{municipalFrameworkTotal} posições legais em {municipalFramework.length} categorias</strong>: 12 cargos de Secretário Municipal e 60 outras posições do anexo. Se todas estivessem ocupadas, a soma das referências legais seria de <strong>{money(municipalFrameworkMonthlyCost)} por mês</strong>, antes de encargos patronais, 13º, férias e demais vantagens. É uma simulação de ocupação integral do Anexo I, não a folha atual nem despesa comprovadamente realizada. Base dos subsídios: <a href="https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2025/lei-1-027-de-2024/view" target="_blank" rel="noreferrer">Lei nº 1.027/2025 ↗</a>.</p>
         {municipalFramework.length === 0 ? <div className="directory-empty">Quadro legal municipal ainda não carregado.</div> :
           <div className="directory-list">
             {municipalFramework.map(x=><article className="profile-record" key={x.id}>
@@ -202,11 +203,11 @@ export default function FiscalizacaoPage() {
                 <small>{x.notes}</small>
                 <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei municipal ↗</a>
               </div>
-              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} posições legais</b></div>
+              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} posições legais</b><small>{x.legal_monthly_reference_amount===null?"Referência mensal não calculada":money(x.legal_monthly_reference_amount)+" por posição/mês (valor legal)"}</small></div>
             </article>)}
           </div>
         }
-        <p className="directory-note">O Anexo I reúne agentes políticos e cargos em comissão não codificados. O quantitativo não inclui necessariamente todos os cargos codificados da estrutura, nem informa quantos estão ocupados. A remuneração efetivamente paga deve ser apurada pela folha mensal.</p>
+        <p className="directory-note">O Anexo I reúne agentes políticos e cargos em comissão não codificados; não inclui necessariamente todos os cargos codificados da estrutura. A simulação usa os subsídios legais do Prefeito e Vice-Prefeito (Lei nº 1.027/2025) e as proporções do Anexo I (Lei nº 1.045/2025). O Chefe do Gabinete Militar recebe gratificação de 60%, não remuneração integral do posto. A simulação não comprova ocupação nem pagamento efetivo; a folha real deve ser apurada por competência.</p>
       </div>}
       <div className="profile-section">
         <h2>Cargos em comissão e estrutura administrativa</h2>
