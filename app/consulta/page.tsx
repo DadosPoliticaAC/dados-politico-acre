@@ -28,50 +28,6 @@ const municipalities = [
 ];
 
 
-type InitialMayor = { municipality: string; name: string; party: string };
-
-const initialMayors: InitialMayor[] = [
-  { municipality: "Acrelândia", name: "Olavinho Boiadeiro", party: "REPUBLICANOS" },
-  { municipality: "Assis Brasil", name: "Jerry Correia", party: "PP" },
-  { municipality: "Brasiléia", name: "Carlinhos do Pelado", party: "PP" },
-  { municipality: "Bujari", name: "Padeiro", party: "PDT" },
-  { municipality: "Capixaba", name: "Manoel Maia", party: "UNIÃO" },
-  { municipality: "Cruzeiro do Sul", name: "Zequinha Lima", party: "PP" },
-  { municipality: "Epitaciolândia", name: "Delegado Sérgio Lopes", party: "PL" },
-  { municipality: "Feijó", name: "Delegado Railson", party: "REPUBLICANOS" },
-  { municipality: "Jordão", name: "Naudo Ribeiro", party: "PP" },
-  { municipality: "Mâncio Lima", name: "Zé Luiz", party: "PP" },
-  { municipality: "Manoel Urbano", name: "Toscano Velozo", party: "PP" },
-  { municipality: "Marechal Thaumaturgo", name: "Valdélio Furtado", party: "PP" },
-  { municipality: "Plácido de Castro", name: "Camilo da Silva", party: "PP" },
-  { municipality: "Porto Acre", name: "Máximo", party: "PP" },
-  { municipality: "Porto Walter", name: "César Andrade", party: "PP" },
-  { municipality: "Rio Branco", name: "Tião Bocalom", party: "PL" },
-  { municipality: "Rodrigues Alves", name: "Salatiel Magalhães", party: "PSD" },
-  { municipality: "Santa Rosa do Purus", name: "Tamir Sá", party: "MDB" },
-  { municipality: "Sena Madureira", name: "Gerlen Diniz", party: "PP" },
-  { municipality: "Senador Guiomard", name: "Rosana Gomes", party: "PP" },
-  { municipality: "Tarauacá", name: "Rodrigo Damasceno", party: "PP" },
-  { municipality: "Xapuri", name: "Maxsuel Maia", party: "PP" },
-];
-
-
-type InitialStateEntry = { name: string; position: string; party: string; period: string; source: string; sourceLabel: string };
-
-const initialStateEntries: InitialStateEntry[] = [
-  { name: "Mailza Assis Cameli", position: "governador", party: "Partido não informado nesta fonte", period: "Exercício atual informado pelo Governo do Acre", source: "https://estado.ac.gov.br/orgao-entidades/governadoria/", sourceLabel: "Governo do Estado do Acre" },
-  { name: "Alan Rick", position: "senador", party: "REPUBLICANOS", period: "2023–2031", source: "https://www25.senado.leg.br/web/senadores/por-uf/-/uf/ac", sourceLabel: "Senado Federal" },
-  { name: "Marcio Bittar", position: "senador", party: "PL", period: "2019–2027", source: "https://www25.senado.leg.br/web/senadores/por-uf/-/uf/ac", sourceLabel: "Senado Federal" },
-  { name: "Sérgio Petecão", position: "senador", party: "PSD", period: "2019–2027", source: "https://www25.senado.leg.br/web/senadores/por-uf/-/uf/ac", sourceLabel: "Senado Federal" },
-  { name: "Antônia Lúcia", position: "deputado federal", party: "MDB", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-  { name: "Coronel Ulysses", position: "deputado federal", party: "UNIÃO", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-  { name: "Eduardo Velloso", position: "deputado federal", party: "SOLIDARIEDADE", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-  { name: "Meire Serafim", position: "deputado federal", party: "UNIÃO", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-  { name: "Roberto Duarte", position: "deputado federal", party: "REPUBLICANOS", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-  { name: "Socorro Neri", position: "deputado federal", party: "PP", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-  { name: "Zé Adriano", position: "deputado federal", party: "PP", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-  { name: "Zezinho Barbary", position: "deputado federal", party: "PP", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
-];
 
 const labels: Record<string, string> = {
   municipal: "Municipal", state: "Estadual", federal: "Federal",
@@ -165,39 +121,7 @@ export default function ConsultaPage() {
 
         {loading && <p className="directory-state">Carregando registros...</p>}
         {error && <p className="directory-error">{error}</p>}
-        {!loading && !error && filtered.length === 0 && scope === "municipio" && (!office || office === "prefeito") && initialMayors.some((item) => normalize(item.municipality) === normalize(municipality)) ? (
-          <div className="politician-grid">
-            {initialMayors.filter((item) => normalize(item.municipality) === normalize(municipality)).map((item) => (
-              <article className="politician-card" key={item.municipality}>
-                <div className="politician-avatar">{politicianPhoto(item.name) ? <img src={politicianPhoto(item.name)!} alt={"Foto oficial de " + item.name} /> : <span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}</div>
-                <div className="politician-card-body">
-                  <span className="politician-office">Prefeito · Municipal</span>
-                  <h2>{item.name}</h2>
-                  <p>{item.party} · {item.municipality}</p>
-                  <small>Eleição municipal de 2024 · mandato previsto 2025–2028</small>
-                  <b>Resultado eleitoral inicial — exercício atual não confirmado</b>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : null}
-        {!loading && !error && filtered.length === 0 && scope === "estado" && initialStateEntries.some((item) => !office || item.position === office) && (
-          <div className="politician-grid">
-            {initialStateEntries.filter((item) => !office || item.position === office).map((item) => (
-              <article className="politician-card" key={item.position + item.name}>
-                <div className="politician-avatar">{politicianPhoto(item.name) ? <img src={politicianPhoto(item.name)!} alt={"Foto oficial de " + item.name} /> : <span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}</div>
-                <div className="politician-card-body">
-                  <span className="politician-office">{item.position === "governador" ? "Governadora · Estadual" : item.position === "senador" ? "Senador · Federal" : "Deputado federal · Federal"}</span>
-                  <h2>{item.name}</h2>
-                  <p>{item.party}</p>
-                  <small>{item.period}</small>
-                  <b>Fonte de referência: {item.sourceLabel}</b>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-        {!loading && !error && filtered.length === 0 && (scope !== "municipio" || (office && office !== "prefeito")) && <div className="directory-empty">
+        {!loading && !error && filtered.length === 0 && <div className="directory-empty">
           <strong>Nenhum mandato cadastrado para este filtro.</strong>
           <p>Isso não significa que o cargo esteja vago ou que não existam representantes. Significa apenas que ainda não há registro correspondente na base desta plataforma.</p>
         </div>}
@@ -218,7 +142,7 @@ export default function ConsultaPage() {
             </Link>)}
           </div>
         </>}
-        <p className="directory-note">Os cartões exibidos quando ainda não há cadastro no banco são uma camada inicial de consulta baseada em fontes oficiais: resultado eleitoral do TSE, Governo do Acre, Senado Federal e Diário da Câmara. Eles não substituem o cadastro completo nem confirmam sucessões não documentadas pela fonte indicada. TSE — Resultados das Eleições, Governo do Acre, Senado Federal e Diário da Câmara são referências documentais da base, sem redirecionamento do visitante. Dados ausentes não são presumidos nem tratados como zero.</p>
+        <p className="directory-note">A consulta exibe exclusivamente mandatos cadastrados na base de dados. A ausência de um registro não significa que o cargo esteja vago ou que não exista representante. Dados ausentes não são presumidos nem tratados como zero.</p>
       </div>
     </main>
   );
