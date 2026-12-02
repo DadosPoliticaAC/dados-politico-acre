@@ -8,6 +8,7 @@ type Municipality = { id: number; name: string };
 type Expense = { id: string; description: string; sphere: string; municipality_id: number | null; amount: number; reference_date: string; source_name: string | null; source_url: string | null; verified: boolean; notes: string | null };
 type Contract = { id: string; sphere: string; municipality_id: number | null; agency: string; contract_number: string | null; object: string; supplier: string | null; contract_value: number | null; signed_at: string | null; end_date: string | null; status: string | null; source_name: string | null; source_url: string | null; verified: boolean };
 type Appointed = { id: string; agency: string; position_title: string; sphere: string; municipality_id: number | null; quantity: number; monthly_cost: number; reference_month: string; source_name: string | null; source_url: string | null; notes: string | null };
+type PersonnelMovement = { id: string; sphere: string; municipality_id: number | null; agency: string; movement_type: string; movement_date: string; quantity: number; estimated_monthly_impact: number | null; source_name: string | null; source_url: string | null; verified: boolean };
 type SalaryScale = { id: string; agency: string; sphere: string; job_group: string; symbol: string; monthly_base_salary: number; effective_from: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
 type PositionFramework = { id: string; position_title: string; position_type: string; authorized_quantity: number; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
 type SalaryRule = { id: string; rule_code: string; rule_name: string; calculation_base: string; rate_percent: number | null; fixed_amount: number | null; effective_from: string; legal_basis: string; source_url: string; description: string; verified: boolean };
@@ -21,6 +22,7 @@ export default function FiscalizacaoPage() {
   const [expenses,setExpenses] = useState<Expense[]>([]);
   const [contracts,setContracts] = useState<Contract[]>([]);
   const [appointed,setAppointed] = useState<Appointed[]>([]);
+  const [personnelMovements,setPersonnelMovements] = useState<PersonnelMovement[]>([]);
   const [salaryScales,setSalaryScales] = useState<SalaryScale[]>([]);
   const [framework,setFramework] = useState<PositionFramework[]>([]);
   const [salaryRules,setSalaryRules] = useState<SalaryRule[]>([]);
@@ -32,7 +34,7 @@ export default function FiscalizacaoPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [m,e,c,a,s,p,r] = await Promise.all([
+      const [m,e,c,a,s,p,r,pm] = await Promise.all([
         supabase.from("municipalities").select("id,name").order("name"),
         supabase.from("public_expenses").select("id,description,sphere,municipality_id,amount,reference_date,source_name,source_url,verified,notes").order("reference_date",{ascending:false}).limit(1500),
         supabase.from("public_contracts").select("id,sphere,municipality_id,agency,contract_number,object,supplier,contract_value,signed_at,end_date,status,source_name,source_url,verified").order("signed_at",{ascending:false}).limit(1500),
@@ -40,15 +42,17 @@ export default function FiscalizacaoPage() {
         supabase.from("public_salary_scales").select("id,agency,sphere,job_group,symbol,monthly_base_salary,effective_from,source_name,source_url,notes,verified").order("job_group").order("symbol"),
         supabase.from("public_position_frameworks").select("id,position_title,position_type,authorized_quantity,reference_date,source_name,source_url,notes,verified").order("position_title"),
         supabase.from("public_salary_rules").select("id,rule_code,rule_name,calculation_base,rate_percent,fixed_amount,effective_from,legal_basis,source_url,description,verified").order("rule_name"),
+        supabase.from("personnel_movements").select("id,sphere,municipality_id,agency,movement_type,movement_date,quantity,estimated_monthly_impact,source_name,source_url,verified").order("movement_date",{ascending:false}).limit(1000),
       ]);
       if (!active) return;
-      const failed = [m.error,e.error,c.error,a.error,s.error,p.error,r.error].find(Boolean);
+      const failed = [m.error,e.error,c.error,a.error,s.error,p.error,r.error,pm.error].find(Boolean);
       if (failed) setError("Não foi possível carregar todos os módulos de fiscalização. "+failed.message);
       else {
         setMunicipalities((m.data || []) as Municipality[]);
         setExpenses((e.data || []) as Expense[]);
         setContracts((c.data || []) as Contract[]);
         setAppointed((a.data || []) as Appointed[]);
+        setPersonnelMovements((pm.data || []) as PersonnelMovement[]);
         setSalaryScales((s.data || []) as SalaryScale[]);
         setFramework((p.data || []) as PositionFramework[]);
         setSalaryRules((r.data || []) as SalaryRule[]);
@@ -66,6 +70,7 @@ export default function FiscalizacaoPage() {
   const filteredExpenses = useMemo(()=>expenses.filter(allowed),[expenses,sphere,municipality]);
   const filteredContracts = useMemo(()=>contracts.filter(allowed),[contracts,sphere,municipality]);
   const filteredAppointed = useMemo(()=>appointed.filter(allowed),[appointed,sphere,municipality]);
+  const filteredPersonnelMovements = useMemo(()=>personnelMovements.filter(allowed),[personnelMovements,sphere,municipality]);
   const verifiedExpenses = filteredExpenses.filter(x=>x.verified);
   const verifiedContracts = filteredContracts.filter(x=>x.verified);
   const verifiedContractValue = verifiedContracts.reduce((total,x)=>total + Number(x.contract_value || 0),0);
@@ -182,6 +187,20 @@ export default function FiscalizacaoPage() {
       <div className="profile-section">
         <h2>Cargos em comissão e estrutura administrativa</h2>
         {(municipality === "all" || municipality === "6") && <p className="directory-note">Cruzeiro do Sul publicou o Decreto nº 371/2026, com efeitos em 01/12/2026, determinando exoneração geral dos cargos em comissão e revogação das FGs e funções de confiança. O resumo da notificação do TCE no processo nº 150.069 informa que o limite de 54% foi superado, mas ressalva que o percentual exato depende de revisão. Separadamente, o ac24horas reportou 60,72% da RCL ajustada, com possível revisão para 61,86%; esses números são informação jornalística secundária, não índice final confirmado no inteiro teor. Juruá Online atribuiu ao secretário municipal a informação de que mais de 300 comissionados foram exonerados e que a maioria do corpo técnico seria renomeada; o decreto oficial não apresenta quantitativo. A Prefeitura também informou que equipes técnicas e serviços essenciais seriam reconduzidos. Portanto, não se presume redução permanente do quadro ou economia efetiva. A apuração exige comparar folhas anteriores e posteriores, pagamentos e novos atos de nomeação. <a href="https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA3712026-exonera%C3%A7%C3%A3o-dos-ocupantes-de-cargos-em-comiss%C3%A3o-e-revoga%C3%A7%C3%A3o-das-fun%C3%A7%C3%B5es-gratificadas" target="_blank" rel="noreferrer">Decreto oficial ↗</a> · <a href="https://tjac.ia.br/noticias/tce-dec2865-gastos-pessoal-quatro-municipios/" target="_blank" rel="noreferrer">Resumo TJAC IA do DEC 2.865 ↗</a> · <a href="https://ac24horas.com/2026/11/26/tce-determina-que-prefeitura-de-cruzeiro-do-sul-reduza-gastos-com-pessoal-que-ultrapassam-limite-legal/" target="_blank" rel="noreferrer">Números reportados pelo ac24horas ↗</a> · <a href="https://juruaonline.com.br/prefeitura-de-cruzeiro-do-sul-exonera-mais-de-300-comissionados-e-exigira-certidao-criminal-para-renomeacoes/" target="_blank" rel="noreferrer">Declaração reportada pelo Juruá Online ↗</a> · <a href="https://www.cruzeirodosul.ac.gov.br/post/ap%C3%B3s-notifica%C3%A7%C3%A3o-do-tce-prefeitura-de-cruzeiro-do-sul-promove-reorganiza%C3%A7%C3%A3o-administrativa-para-red" target="_blank" rel="noreferrer">Comunicado da Prefeitura ↗</a></p>}
+        <h3>Movimentações de pessoal documentadas</h3>
+        <p className="directory-intro">Atos oficiais de nomeação, exoneração e alteração remuneratória, registrados de forma agregada.</p>
+        {filteredPersonnelMovements.length === 0 ? <div className="directory-empty">Não há movimentações agregadas cadastradas neste recorte.</div> :
+          filteredPersonnelMovements.map(x=><article className="profile-record" key={x.id}>
+            <div>
+              <strong>{x.movement_type === "salary_adjustment" ? "Redução de referência remuneratória" : x.movement_type === "dismissal" ? "Exoneração" : "Nomeação"}</strong>
+              <p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p>
+              <small>Data de efeito: {date(x.movement_date)} · {x.verified ? "Fonte oficial conferida" : "Conferência pendente"} · {x.source_name||"Fonte não informada"}</small>
+              {x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar ato oficial ↗</a>}
+            </div>
+            <div className="staff-values"><strong>{x.quantity.toLocaleString("pt-BR")} pessoas alcançadas</strong><b>{x.estimated_monthly_impact === null ? "Impacto financeiro não calculado" : money(x.estimated_monthly_impact)+" / mês"}</b></div>
+          </article>)
+        }
+        <p className="directory-note">As quantidades representam pessoas alcançadas pelo ato, não o total de cargos existentes. Impactos financeiros só são publicados quando há base documental suficiente para o cálculo.</p>
         <p className="directory-intro">Registros agregados: {filteredAppointed.length}. Registros com link documental: {sourcedAppointed.length}.</p>
         {filteredAppointed.length===0 ? <div className="directory-empty"><strong>Não há quantitativos cadastrados neste recorte.</strong><p>Os cargos em comissão e seu impacto financeiro ainda dependem da coleta e conferência das folhas, tabelas remuneratórias e estruturas oficiais.</p></div> :
           filteredAppointed.map(x=><article className="profile-record" key={x.id}><div><strong>{x.position_title}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>Referência: {date(x.reference_month)} · {x.source_name||"Fonte não informada"}</small>{x.notes&&<small>{x.notes}</small>}{x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Abrir documento de origem</a>}</div><div className="staff-values"><strong>{x.quantity.toLocaleString("pt-BR")} cargos</strong><b>{money(x.monthly_cost)} / mês</b></div></article>)
