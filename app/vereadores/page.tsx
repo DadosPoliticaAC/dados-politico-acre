@@ -1,20 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type Municipality = { id: number; name: string };
-type Mandate = { id: string; politician_id: string; municipality_id: number | null; position: string; status: string; verified: boolean; source_name: string | null; source_url: string | null; politicians: { name: string } | null };
+type Mandate = {
+  id: string;
+  politician_id: string;
+  municipality_id: number | null;
+  position: string;
+  status: string;
+  start_date: string | null;
+  end_date: string | null;
+  verified: boolean;
+  source_name: string | null;
+  source_url: string | null;
+  politicians: { id: string; name: string } | null;
+  parties: { acronym: string | null } | null;
+};
 
-const TSE_URL = "https://dadosabertos.tse.jus.br/dataset/resultados-2024";
-const TSE_RESULTS_URL = "https://www.tse.jus.br/eleicoes/resultados-eleicoes";
+const statusLabel: Record<string, string> = {
+  active: "Em exercício",
+  interrupted: "Afastado / mandato interrompido",
+  finished: "Mandato encerrado",
+  elected: "Eleito — posse pendente",
+};
+const fmtDate = (value: string | null) =>
+  value ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR") : "Não informado";
 
 export default function VereadoresPage() {
   const [municipalities, setMunicipalities] = useState<Municipality[]>([]);
   const [mandates, setMandates] = useState<Mandate[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [municipalityFilter, setMunicipalityFilter] = useState("all");
+  const [showHistory, setShowHistory] = useState(true);
 
   useEffect(() => {
     let alive = true;
@@ -22,13 +43,15 @@ export default function VereadoresPage() {
       const [municipalityResult, mandateResult] = await Promise.all([
         supabase.from("municipalities").select("id,name").order("name"),
         supabase.from("mandates")
-          .select("id,politician_id,municipality_id,position,status,verified,source_name,source_url,politicians(name)")
-          .ilike("position", "%vereador%"),
+          .select("id,politician_id,municipality_id,position,status,start_date,end_date,verified,source_name,source_url,politicians(id,name),parties(acronym)")
+          .eq("sphere", "municipal")
+          .ilike("position", "%vereador%")
+          .order("start_date", { ascending: false }),
       ]);
       if (!alive) return;
-      if (municipalityResult.error || mandateResult.error) {
-        setError(municipalityResult.error?.message || mandateResult.error?.message || "Falha ao consultar a base.");
-      } else {
+      const failed = municipalityResult.error || mandateResult.error;
+      if (failed) setError(failed.message);
+      else {
         setMunicipalities((municipalityResult.data || []) as Municipality[]);
         setMandates((mandateResult.data || []) as unknown as Mandate[]);
       }
@@ -38,52 +61,84 @@ export default function VereadoresPage() {
     return () => { alive = false; };
   }, []);
 
-  const verified = mandates.filter((m) => m.verified);
-  const active = mandates.filter((m) => m.status === "active");
-  const grouped = municipalities.map((municipality) => {
-    const rows = mandates.filter((m) => {
-      return m.municipality_id === municipality.id;
-    });
-    return { ...municipality, rows };
-  });
+  const visibleMandates = useMemo(() => mandates.filter((row) =>
+    (showHistory || row.status === "active" || row.status === "elected") &&
+    (municipalityFilter === "all" || row.municipality_id === Number(municipalityFilter))
+  ), [mandates, showHistory, municipalityFilter]);
+
+  const activeCount = mandates.filter((row) => row.status === "active").length;
+  const verifiedCount = mandates.filter((row) => row.verified).length;
+  const municipalityGroups = municipalities
+    .filter((municipality) => municipalityFilter === "all" || municipality.id === Number(municipalityFilter))
+    .map((municipality) => ({
+      ...municipality,
+      rows: visibleMandates
+        .filter((row) => row.municipality_id === municipality.id)
+        .sort((a, b) => {
+          const activeDiff = Number(b.status === "active") - Number(a.status === "active");
+          return activeDiff || (a.politicians?.name || "").localeCompare(b.politicians?.name || "", "pt-BR");
+        }),
+    }))
+    .filter((municipality) => municipality.rows.length > 0 || municipalityFilter !== "all");
 
   return <main className="directory-page"><div className="wrap directory-wrap">
     <Link href="/" className="directory-back">← Página inicial</Link>
     <span className="section-kicker">LEGISLATIVO MUNICIPAL · ACRE</span>
-    <h1>Vereadores dos 22 municípios</h1>
-    <p className="directory-intro">A apuração será feita em duas etapas: resultado eleitoral oficial do TSE e confirmação do exercício atual do mandato nos registros oficiais de cada Câmara Municipal.</p>
+    <h1>Vereadores dos municípios acreanos</h1>
+    <p className="directory-intro">A base separa o resultado das eleições de 2024 do exercício efetivo do mandato. Suplentes, licenças e substituições são registrados como períodos próprios, sem apagar o histórico eleitoral.</p>
 
-    <div className="profile-section">
-      <h2>Critério de conferência</h2>
-      <article className="profile-record"><div><strong>1. Resultado eleitoral — TSE</strong><p>Identifica eleitos em 2024, votação nominal, partido e município. O resultado eleitoral não comprova, sozinho, que a pessoa continua exercendo o mandato.</p><a className="profile-source-note" href={TSE_URL} target="_blank" rel="noreferrer">Abrir conjunto oficial de resultados 2024</a> · <a className="profile-source-note" href={TSE_RESULTS_URL} target="_blank" rel="noreferrer">Portal de resultados do TSE</a></div></article>
-      <article className="profile-record"><div><strong>2. Exercício atual — Câmara Municipal</strong><p>Confirmação por composição legislativa, termo de posse, atos de convocação de suplente, licenças, afastamentos e substituições. Remuneração, diárias e despesas legislativas também serão coletadas da transparência da Câmara.</p></div></article>
-      <article className="profile-record"><div><strong>3. Prefeitura — dados do Executivo</strong><p>Usada para dados de orçamento, transferências, estrutura administrativa e cargos comissionados do Executivo. Não substitui a fonte da Câmara para confirmar o exercício do mandato de vereador.</p></div></article>
-    </div>
+    {loading && <p className="directory-state">Consultando os registros cadastrados…</p>}
+    {error && <p className="directory-error" role="alert">Não foi possível consultar a base: {error}</p>}
+    {!loading && !error && <>
+      <div className="profile-metrics">
+        <div className="profile-metric"><span>Registros de mandatos</span><strong>{mandates.length}</strong></div>
+        <div className="profile-metric"><span>Mandatos ativos cadastrados</span><strong>{activeCount}</strong></div>
+        <div className="profile-metric"><span>Fontes verificadas</span><strong>{verifiedCount}</strong></div>
+        <div className="profile-metric"><span>Municípios cobertos</span><strong>{new Set(mandates.map((row) => row.municipality_id)).size}</strong></div>
+      </div>
 
-    <div className="profile-section">
-      <h2>Andamento da base</h2>
-      {loading && <p className="directory-state">Consultando os 22 municípios…</p>}
-      {error && <p className="directory-error" role="alert">Não foi possível consultar a base: {error}</p>}
-      {!loading && !error && <>
-        <div className="profile-metrics">
-          <div className="profile-metric"><span>Municípios cadastrados</span><strong>{municipalities.length}</strong></div>
-          <div className="profile-metric"><span>Registros de vereadores</span><strong>{mandates.length}</strong></div>
-          <div className="profile-metric"><span>Mandatos marcados ativos</span><strong>{active.length}</strong></div>
-          <div className="profile-metric"><span>Registros verificados</span><strong>{verified.length}</strong></div>
-        </div>
-        <p className="directory-note">A consulta atual encontrou {mandates.length} registros de vereadores na base. Município sem registro significa que a importação ainda não foi concluída; não significa que não existam vereadores.</p>
-        <div className="directory-list">
-          {grouped.map((municipality) => <article className="profile-record" key={municipality.id}>
-            <div><strong>{municipality.name}</strong><p>{municipality.rows.length ? municipality.rows.length + " registro(s) na base" : "Importação e conferência pendentes"}</p></div>
-            <span className="directory-status">{municipality.rows.filter((m) => m.verified).length} verificado(s)</span>
-          </article>)}
-        </div>
-      </>}
-    </div>
+      <div className="directory-filters">
+        <label>MUNICÍPIO
+          <select value={municipalityFilter} onChange={(event) => setMunicipalityFilter(event.target.value)}>
+            <option value="all">Todos os municípios</option>
+            {municipalities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select>
+        </label>
+        <label>HISTÓRICO
+          <select value={showHistory ? "all" : "current"} onChange={(event) => setShowHistory(event.target.value === "all")}>
+            <option value="all">Exibir histórico e suplentes</option>
+            <option value="current">Somente mandatos ativos/eleitos</option>
+          </select>
+        </label>
+      </div>
 
-    <div className="directory-empty">
-      <strong>Integridade dos dados</strong>
-      <p>Os nomes e situações atuais não serão preenchidos por estimativa ou por listas secundárias. Cada registro precisa estar ligado a uma fonte oficial. Quando a Câmara não disponibilizar informação acessível, isso será indicado como limitação de cobertura.</p>
-    </div>
+      {municipalityGroups.length === 0 && <div className="directory-empty"><strong>Nenhum registro encontrado.</strong><p>A ausência de registros não significa inexistência de vereadores ou vacância de cadeiras.</p></div>}
+
+      <div className="profile-section">
+        {municipalityGroups.map((municipality) => <section key={municipality.id} style={{ marginBottom: 28 }}>
+          <h2>{municipality.name}</h2>
+          <p className="directory-intro">{municipality.rows.filter((row) => row.status === "active").length} mandato(s) ativo(s) cadastrado(s) · {municipality.rows.length} registro(s) exibido(s).</p>
+          {municipality.rows.length === 0
+            ? <div className="directory-empty"><strong>Importação pendente.</strong><p>Não há registros de vereadores cadastrados para este município.</p></div>
+            : <div className="directory-list">
+              {municipality.rows.map((row) => <article className="profile-record" key={row.id}>
+                <div>
+                  <strong><Link href={row.politicians ? `/politico/${row.politicians.id}` : "#"}>{row.politicians?.name || "Nome não identificado"}</Link></strong>
+                  <p>{row.parties?.acronym || "Partido não informado"} · {fmtDate(row.start_date)} a {fmtDate(row.end_date)}</p>
+                  <small>{row.source_name || "Fonte não informada"} · {row.verified ? "Fonte conferida" : "Conferência pendente"}</small>
+                  {row.source_url && <p><a className="profile-source-note" href={row.source_url} target="_blank" rel="noreferrer">Consultar fonte ↗</a></p>}
+                </div>
+                <span className="directory-status">{statusLabel[row.status] || row.status}</span>
+              </article>)}
+            </div>}
+        </section>)}
+      </div>
+
+      <div className="directory-empty">
+        <strong>Critérios de transparência</strong>
+        <p>Resultado eleitoral e exercício atual são informações diferentes. A lista de eleitos identifica quem conquistou a cadeira em 2024; o SAPL e os atos oficiais da Câmara confirmam posse, licenças e substituições. Registros sem conferência documental permanecem sinalizados como pendentes.</p>
+        <p><a className="profile-source-note" href="https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024" target="_blank" rel="noreferrer">Resultados oficiais das Eleições 2024 — TRE-AC ↗</a></p>
+      </div>
+    </>}
   </div></main>;
 }
