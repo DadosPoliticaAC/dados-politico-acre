@@ -86,6 +86,16 @@ const sources = [
     url: "https://app.al.ac.leg.br/relatorios/54/download"
   },
   {
+    title: "ALEAC — Relatório de Gestão Fiscal do 3º quadrimestre de 2025",
+    detail: "Demonstrativo oficial do exercício de 2025, com DTP de R$ 191.764.474,84 (1,71% da RCL ajustada) e os limites máximo, prudencial e de alerta. Período de janeiro a dezembro de 2025.",
+    url: "https://app.al.ac.leg.br/relatorios/51/download"
+  },
+  {
+    title: "ALEAC — Relatório de Gestão Fiscal do 1º quadrimestre de 2024 (série histórica)",
+    detail: "Demonstrativo histórico preservado para consulta e comparação, sem substituir os relatórios mais recentes.",
+    url: "https://app.al.ac.leg.br/relatorios/28/download"
+  },
+  {
     title: "Prefeitura de Rio Branco — Portal da Transparência",
     detail: "Área municipal com consulta de pessoal, despesas, contratações, obras e emendas.",
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/"
