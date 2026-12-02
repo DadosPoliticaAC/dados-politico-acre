@@ -191,7 +191,7 @@ export default function ConsultaPage() {
                   <h2>{item.name}</h2>
                   <p>{item.party}</p>
                   <small>{item.period}</small>
-                  <b><a href={item.source} target="_blank" rel="noreferrer">Conferir fonte: {item.sourceLabel} ↗</a></b>
+                  <b>Fonte de referência: {item.sourceLabel}</b>
                 </div>
               </article>
             ))}
@@ -218,7 +218,7 @@ export default function ConsultaPage() {
             </Link>)}
           </div>
         </>}
-        <p className="directory-note">Os cartões exibidos quando ainda não há cadastro no banco são uma camada inicial de consulta baseada em fontes oficiais: resultado eleitoral do TSE, Governo do Acre, Senado Federal e Diário da Câmara. Eles não substituem o cadastro completo nem confirmam sucessões não documentadas pela fonte indicada. <a href="https://www.tse.jus.br/eleicoes/resultados-eleicoes" target="_blank" rel="noreferrer">TSE — Resultados das Eleições</a>. Dados ausentes não são presumidos nem tratados como zero.</p>
+        <p className="directory-note">Os cartões exibidos quando ainda não há cadastro no banco são uma camada inicial de consulta baseada em fontes oficiais: resultado eleitoral do TSE, Governo do Acre, Senado Federal e Diário da Câmara. Eles não substituem o cadastro completo nem confirmam sucessões não documentadas pela fonte indicada. TSE — Resultados das Eleições, Governo do Acre, Senado Federal e Diário da Câmara são referências documentais da base, sem redirecionamento do visitante. Dados ausentes não são presumidos nem tratados como zero.</p>
       </div>
     </main>
   );
