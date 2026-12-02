@@ -5,7 +5,7 @@ import { useState } from "react";
 const municipalities = [
   "Acrelândia", "Assis Brasil", "Brasiléia", "Bujari", "Capixaba",
   "Cruzeiro do Sul", "Epitaciolândia", "Feijó", "Jordão", "Mâncio Lima",
-  "Manoel Urbano", "Marechal Thaumaturgo", " Plácido de Castro", "Porto Acre",
+  "Manoel Urbano", "Marechal Thaumaturgo", "Plácido de Castro", "Porto Acre",
   "Porto Walter", "Rio Branco", "Rodrigues Alves", "Santa Rosa do Purus",
   "Sena Madureira", "Senador Guiomard", "Tarauacá", "Xapuri"
 ];
@@ -94,7 +94,7 @@ export default function Home() {
             {scope !== "" && (scope === "estado" || municipality !== "") && (
               <div className="institution-grid">
                 {institutions.map((item) => (
-                  <a className="institution-card" href={item.href} key={item.title}>
+                  <a className="institution-card" href={scope === "municipio" ? `/consulta?scope=municipio&municipio=${encodeURIComponent(municipality)}&office=${encodeURIComponent(item.title === "Prefeitura Municipal" ? "prefeito" : "vereador")}` : `/consulta?scope=estado&office=${encodeURIComponent(item.title === "Governo do Estado" ? "governador" : item.title === "Assembleia Legislativa" ? "deputado estadual" : item.title === "Câmara dos Deputados" ? "deputado federal" : "senador")}`} key={item.title}>
                     <strong>{item.title}</strong>
                     <span>{item.detail}</span>
                     {scope === "municipio" && <small>{municipality}</small>}
