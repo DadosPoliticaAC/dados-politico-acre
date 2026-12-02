@@ -12,11 +12,15 @@ type Feature = {
 };
 
 type FeatureCollection = { type: string; features: Feature[] };
+type FlagRecord = { codigo: string; nome: string; uf: string; arquivo: string | null; fonte?: { autor?: string; licenca?: string; pagina?: string } };
 
 const IBGE_MUNICIPALITIES_URL =
   "https://servicodados.ibge.gov.br/api/v3/malhas/estados/12?formato=application/vnd.geo+json&qualidade=intermediaria&intrarregiao=municipio";
 const IBGE_STATE_URL =
   "https://servicodados.ibge.gov.br/api/v3/malhas/estados/12?formato=application/vnd.geo+json&qualidade=intermediaria";
+const FLAGS_BASE_URL = "https://strategicprojects.github.io/flags-brasil/";
+const FLAGS_MANIFEST_URL = `${FLAGS_BASE_URL}dados/bandeiras.json`;
+const STATE_FLAG_URL = `${FLAGS_BASE_URL}flags/uf/ac.svg`;
 
 const names = [
   "Acrelândia", "Assis Brasil", "Brasiléia", "Bujari", "Capixaba",
@@ -72,6 +76,7 @@ export default function InteractiveMaps() {
   const [mode, setMode] = useState<"state" | "municipalities">("state");
   const [municipalData, setMunicipalData] = useState<FeatureCollection | null>(null);
   const [stateData, setStateData] = useState<FeatureCollection | null>(null);
+  const [municipalFlags, setMunicipalFlags] = useState<FlagRecord[]>([]);
   const [selected, setSelected] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -87,10 +92,15 @@ export default function InteractiveMaps() {
         if (!response.ok) throw new Error("Não foi possível carregar o limite estadual do IBGE.");
         return response.json();
       }),
+      fetch(FLAGS_MANIFEST_URL).then((response) => {
+        if (!response.ok) throw new Error("Não foi possível carregar o catálogo de bandeiras.");
+        return response.json();
+      }),
     ]).then(([municipal, state]) => {
       if (!active) return;
       setMunicipalData(municipal);
       setStateData(state);
+      setMunicipalFlags(Array.isArray(flags) ? flags.filter((flag: FlagRecord) => flag.uf === "AC" && flag.arquivo) : []);
       setLoading(false);
     }).catch((reason) => {
       if (!active) return;
@@ -124,6 +134,8 @@ export default function InteractiveMaps() {
   };
 
   const selectedMunicipality = selected || "";
+  const selectedFlag = municipalFlags.find((flag) => flag.nome.toLocaleLowerCase("pt-BR") === selectedMunicipality.toLocaleLowerCase("pt-BR"));
+  const selectedFlagUrl = selectedFlag?.arquivo ? `${FLAGS_BASE_URL}${selectedFlag.arquivo}` : null;
   const openMunicipality = (name: string) => {
     if (!names.includes(name)) return;
     window.location.href = `/consulta?scope=municipio&municipio=${encodeURIComponent(name)}&office=prefeito`;
@@ -169,7 +181,7 @@ export default function InteractiveMaps() {
             {mode === "state" ? (
               <>
                 <span className="map-side-kicker">ACRE · BRASIL</span>
-                <h3>Visão estadual</h3>
+                <div className="map-flag-heading"><img className="map-flag state-flag" src={STATE_FLAG_URL} alt="Bandeira oficial do Estado do Acre" /><h3>Visão estadual</h3></div>
                 <p>Selecione uma instituição para consultar os representantes eleitos pelo Acre.</p>
                 {institutions.map((item) => (
                   <a className="map-link-card" key={item.office} href={`/consulta?scope=estado&office=${encodeURIComponent(item.office)}`}>
@@ -181,8 +193,8 @@ export default function InteractiveMaps() {
             ) : (
               <>
                 <span className="map-side-kicker">ACRE · 22 MUNICÍPIOS</span>
-                <h3>{selectedMunicipality || "Selecione um município"}</h3>
-                <p>{selectedMunicipality ? "Município selecionado. Escolha a administração municipal ou a Câmara de Vereadores." : "Toque em uma área do mapa para abrir as opções daquele município."}</p>
+                <div className="map-flag-heading">{selectedFlagUrl && <img className="map-flag" src={selectedFlagUrl} alt={`Bandeira de ${selectedMunicipality}`} />}<h3>{selectedMunicipality || "Selecione um município"}</h3></div>
+                <p>{selectedMunicipality ? (selectedFlagUrl ? "Bandeira municipal identificada no catálogo de símbolos municipais. Escolha a administração municipal ou a Câmara de Vereadores." : "A bandeira deste município ainda não consta no catálogo consultado. Escolha a administração municipal ou a Câmara de Vereadores.") : "Toque em uma área do mapa para abrir as opções daquele município."}</p>
                 {selectedMunicipality ? (
                   <div className="map-selected-actions">
                     <a className="map-link-card" href={`/consulta?scope=municipio&municipio=${encodeURIComponent(selectedMunicipality)}&office=prefeito`}><strong>Prefeitura Municipal</strong><span>Prefeito e administração municipal</span><b>Consultar ↗</b></a>
