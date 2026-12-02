@@ -32,6 +32,7 @@ Plataforma independente para organizar, consultar e fiscalizar informações pú
 
 - Há fontes oficiais catalogadas para os 22 municípios do Acre. Cadastro de fonte não significa integração automática nem importação completa de seus dados.
 - O portal de publicações oficiais de Santa Rosa do Purus foi utilizado para cadastrar seis contratos municipais de 2026 (nº 050 e nº 052 a 056) no módulo de fiscalização.
+- Em Cruzeiro do Sul, foram importados e conferidos os extratos dos Contratos nº 309/2026 (obra do sistema de abastecimento de água no Ramal da Mariana I, R$ 571.890,00) e nº 347/2026 (serviços de reprografia, R$ 449.099,94). Os valores publicados são contratuais e não comprovam pagamentos ou execução financeira.
 - Os seis registros permanecem pendentes de conferência complementar. Valores de extratos são valores contratuais publicados e não devem ser interpretados como pagamentos efetivamente realizados.
 - O contrato nº 050/2026 foi corrigido com base em termo de retificação que atribui a contratação à Secretaria Municipal de Educação.
 - O contrato nº 053/2026 contém divergência interna entre prazo de seis meses e referência a cinco anos; o nº 056/2026 tem subtotal visível de R$ 4.013,50, mas o valor global completo não foi confirmado.
