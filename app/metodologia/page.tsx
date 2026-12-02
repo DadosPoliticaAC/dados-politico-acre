@@ -282,7 +282,7 @@ const sources = [
   },
   {
     title: "Santa Rosa do Purus — Extrato do Contrato nº 056/2026",
-    detail: "Fornecimento sob demanda de material permanente para a Secretaria Municipal de Assistência Social. Extrato publicado em 30/11/2026; valor global não confirmado no trecho consultado.",
+    detail: "Fornecimento sob demanda de material permanente para a Secretaria Municipal de Assistência Social. Extrato publicado em 30/11/2026; os itens visíveis somam R$ 4.013,50 (bebedouro e impressora), mas o portal não permite confirmar se o trecho contém todos os itens nem o valor global completo.",
     url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n-056-2026-n-c-pessoa-ltda-d-p-mx3p8912y38mfr18z7wbwzgxesnv"
   },
   {
