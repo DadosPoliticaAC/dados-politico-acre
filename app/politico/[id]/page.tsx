@@ -13,7 +13,7 @@ type Commitment = { id: string; title: string; description: string | null; statu
 type Staff = { id: string; reference_month: string; staff_type: string; category: string | null; staff_count: number | null; monthly_cost: number | null; source_agency: string | null; source_url: string | null; verified: boolean; collected_at: string | null };
 
 const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Lei", request:"Requerimento", indication:"Indicação", motion:"Moção", vote:"Votação", speech:"Pronunciamento", attendance:"Presença", other:"Outra atividade" };
-const statusNames: Record<string,string> = { active:"Em exercício", finished:"Encerrado", interrupted:"Interrompido", not_evaluated:"Não avaliado", in_progress:"Em andamento", completed:"Concluído", partially_completed:"Parcialmente concluído", not_completed:"Não concluído" };
+const statusNames: Record<string,string> = { active:"Em exercício", elected:"Eleita — posse futura", finished:"Encerrado", interrupted:"Interrompido", not_evaluated:"Não avaliado", in_progress:"Em andamento", completed:"Concluído", partially_completed:"Parcialmente concluído", not_completed:"Não concluído" };
 
 function date(value: string | null) { return value ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR") : "Não informado"; }
 function verification(value: string | null, verified: boolean) {
