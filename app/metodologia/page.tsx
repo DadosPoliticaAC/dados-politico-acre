@@ -32,13 +32,33 @@ const principles = [
 const sources = [
   {
     title: "Governo do Estado do Acre — remuneração mensal de servidores",
-    detail: "Portal estadual, sistema Turmalina. Permite filtrar por período, órgão, situação e tipo de contrato e exportar CSV/JSON. A página indicava atualização em 28/11/2026.",
+    detail: "Portal oficial do Poder Executivo estadual, sistema Turmalina. Permite filtrar por período, órgão, situação e tipo de contrato e exportar CSV/JSON. A página indicava atualização em 28/11/2026. A consulta nominal não é replicada; a coleta prioriza quantitativos e valores agregados. O portal não abrange automaticamente os demais Poderes.",
     url: "https://transparencia.ac.gov.br/servidores"
   },
   {
     title: "Governo do Estado do Acre — tabelas salariais",
     detail: "Estrutura remuneratória do Poder Executivo estadual para o exercício de 2026, incluindo cargos em comissão e carreiras.",
     url: "https://transparencia.ac.gov.br/conteudo/tabelas-salariais-do-poder-executivo"
+  },
+  {
+    title: "Governo do Estado do Acre — despesas e execução orçamentária",
+    detail: "Consulta de empenhos com filtros por exercício, órgão, fornecedor, elemento de despesa, fonte, valores empenhados, liquidados e pagos; disponibiliza exportação CSV e JSON. Escopo: Poder Executivo estadual.",
+    url: "https://transparencia.ac.gov.br/despesas"
+  },
+  {
+    title: "Governo do Estado do Acre — contratos",
+    detail: "Consulta oficial de contratos de bens e serviços do Poder Executivo estadual. A fonte está catalogada para importação e conferência; os valores contratuais devem ser separados de empenhos, liquidações e pagamentos.",
+    url: "https://transparencia.ac.gov.br/contratos"
+  },
+  {
+    title: "Governo do Estado do Acre — licitações",
+    detail: "Consulta oficial de licitações e processos de contratação do Poder Executivo estadual. Fonte catalogada; registros ainda dependem de importação e validação.",
+    url: "https://transparencia.ac.gov.br/licitacoes"
+  },
+  {
+    title: "Governo do Estado do Acre — obras públicas",
+    detail: "Consulta de obras e projetos do Poder Executivo estadual. Fonte catalogada; execução física e financeira deve ser conferida em documentos específicos.",
+    url: "https://transparencia.ac.gov.br/conteudo/obras"
   },
   {
     title: "ALEAC — gestão de pessoas",
