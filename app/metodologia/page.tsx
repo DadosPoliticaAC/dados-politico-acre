@@ -54,6 +54,8 @@ export default function MetodologiaPage() {
           ))}
         </div>
 
+        <p className="directory-note">Consulte também os módulos públicos: <Link href="/fiscalizacao">fiscalização de despesas, contratos e cargos comissionados</Link> e <Link href="/pessoal">estrutura de pessoal vinculada aos mandatos</Link>.</p>
+
         <div className="directory-empty">
           <strong>Limites atuais da base</strong>
           <p>
