@@ -102,7 +102,7 @@ button, input, select {
   border-bottom: 3px solid var(--green);
 }
 
-.brand-copy {
+.brand-mark svg {\n  width: 39px;\n  height: 39px;\n  display: block;\n}\n\n.brand-copy {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -604,7 +604,7 @@ button, input, select {
   font-weight: 800;
 }
 
-.about-symbol span {
+.about-symbol svg {\n  width: 125px;\n  height: 125px;\n  display: block;\n}\n\n.about-symbol span {
   color: #82c5ae;
 }
 
