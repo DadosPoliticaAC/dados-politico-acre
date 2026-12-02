@@ -106,6 +106,7 @@ export default function FiscalizacaoPage() {
         }
       </div>
 
+      {(sphere === "all" || sphere === "state") && <>
       <div className="profile-section">
         <h2>Quadro efetivo previsto em lei</h2>
         <p className="directory-intro">A Lei Estadual nº 4.820/2026 prevê 280 vagas no quadro efetivo da ALEAC. O número abaixo representa vagas legalmente previstas, não servidores atualmente em exercício.</p>
@@ -164,6 +165,8 @@ export default function FiscalizacaoPage() {
         }
         <p className="directory-note">A GAL, GAL-C, AQ e adicional de férias têm bases, requisitos e períodos de vigência próprios. A plataforma não calcula remuneração individual presumida nem soma vantagens sem conhecer o enquadramento funcional e os requisitos de cada servidor.</p>
       </div>
+
+      </>}
 
       <div className="profile-section">
         <h2>Cargos em comissão e estrutura administrativa</h2>
