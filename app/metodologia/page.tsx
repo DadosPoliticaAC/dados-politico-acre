@@ -272,7 +272,7 @@ const sources = [
   },
   {
     title: "Cruzeiro do Sul — Lei nº 1.045/2025, Anexo I de agentes políticos e cargos não codificados",
-    detail: "Lei municipal que altera o Anexo I da Lei nº 1.025/2024 e fixa quantitativos legais de 12 Secretários Municipais e outras 60 posições distribuídas em 12 categorias. O conjunto totaliza 72 posições legais em 13 categorias. A lei informa subsídio de R$ 15.474,73 para Secretário Municipal e percentuais remuneratórios para várias funções. O número representa autorização legal, não ocupação efetiva nem despesa mensal paga.",
+    detail: "Lei municipal que altera o Anexo I da Lei nº 1.025/2024 e fixa quantitativos legais de 12 Secretários Municipais e outras 60 posições distribuídas em 12 categorias. O conjunto totaliza 72 posições legais em 13 categorias. Com as bases da Lei nº 1.027/2025, a ocupação integral corresponderia a R$ 891.740,71 por mês em referências nominais, antes de encargos, 13º, férias e vantagens. Trata-se de simulação do quadro autorizado, não ocupação efetiva nem despesa paga.",
     url: "https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2025/lei-no-1-045-de-2025#page=5"
   },
   {
