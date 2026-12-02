@@ -59,7 +59,6 @@ export async function POST(request: Request) {
       }
     );
 
-    // Compatibilidade com as tabelas do banco Supabase.
     const db = supabase as any;
 
     const { data: authData, error: authError } =
@@ -218,18 +217,57 @@ export async function POST(request: Request) {
         })),
       }));
 
+    if (catalog.length === 0) {
+      throw new Error(
+        "Nenhum conjunto de dados foi recuperado. O catálogo não foi atualizado."
+      );
+    }
+
+    const collectedAt = new Date().toISOString();
+
+    const catalogRecords = catalog.map((dataset) => ({
+      source_id: sourceId,
+      ckan_id: dataset.id,
+      dataset_name: dataset.name,
+      title: dataset.title,
+      notes: dataset.notes,
+      organization: dataset.organization,
+      metadata_modified: dataset.metadata_modified,
+      resources: dataset.resources,
+      collected_at: collectedAt,
+      updated_at: collectedAt,
+    }));
+
+    const { data: savedCatalog, error: catalogError } = await db
+      .from("data_catalog_datasets")
+      .upsert(catalogRecords, {
+        onConflict: "ckan_id",
+      })
+      .select("ckan_id");
+
+    if (catalogError) {
+      throw new Error(
+        "Não foi possível salvar o catálogo no banco: " +
+          catalogError.message
+      );
+    }
+
+    const savedCount = savedCatalog?.length || 0;
+    const isPartial = catalog.length < packageNames.length;
+
     const { error: updateRunError } = await db
       .from("data_import_runs")
       .update({
-        status: "success",
+        status: isPartial ? "partial" : "success",
         finished_at: new Date().toISOString(),
-        records_read: catalog.length,
+        records_read: packageNames.length,
+        records_inserted: savedCount,
       })
       .eq("id", runId);
 
     if (updateRunError) {
       throw new Error(
-        "Consulta realizada, mas houve erro ao registrar o resultado: " +
+        "Catálogo salvo, mas houve erro ao registrar a consulta: " +
           updateRunError.message
       );
     }
@@ -238,23 +276,28 @@ export async function POST(request: Request) {
       .from("data_sources")
       .update({
         last_sync_at: new Date().toISOString(),
-        sync_status: "success",
-        last_error: null,
+        sync_status: isPartial ? "partial" : "success",
+        last_error: isPartial
+          ? `${packageNames.length - catalog.length} conjuntos não puderam ser consultados.`
+          : null,
       })
       .eq("id", sourceId);
 
     if (updateSourceError) {
       throw new Error(
-        "Consulta realizada, mas não foi possível atualizar a fonte: " +
+        "Catálogo salvo, mas não foi possível atualizar a fonte: " +
           updateSourceError.message
       );
     }
 
     return NextResponse.json({
       success: true,
-      message: "Catálogo consultado com sucesso.",
-      total: catalog.length,
+      message: isPartial
+        ? "Catálogo atualizado parcialmente."
+        : "Catálogo consultado e salvo com sucesso.",
       total_identificados: packageNames.length,
+      total_recuperados: catalog.length,
+      total_salvos: savedCount,
       datasets: catalog,
     });
 
