@@ -1,4 +1,5 @@
 const chamberIds: Record<string, string> = {
+  "alan rick": "178836",
   "antonia lucia": "123756",
   "coronel ulysses": "220590",
   "eduardo velloso": "220589",
