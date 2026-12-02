@@ -293,8 +293,7 @@ export default function SourcesPage() {
       <p><a href="/admin/monitoramento" style={{ color: "#1d4ed8", fontWeight: 700 }}>Abrir monitoramento político →</a></p>
 
       <p>
-        Gerenciamento das fontes oficiais utilizadas pelo Banco de Dados
-        Políticos AC.
+        Gerenciamento das fontes oficiais utilizadas pelo Observatório Político do Acre.
       </p>
 
       <button
