@@ -201,6 +201,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA5572026-a.-o.-santos-ltda-pp-srp-n%C2%BA0082026-doeac-n%C2%BA14440"
   },
   {
+    title: "Cruzeiro do Sul — Decreto nº 169/2026, redução de referências remuneratórias CAS",
+    detail: "Decreto de 01/04/2026 que readequou para níveis inferiores as referências remuneratórias CAS de 34 ocupantes de cargos comissionados, com efeitos financeiros desde 01/04/2026. O anexo oficial permite contar os servidores alcançados e comparar os níveis anteriores e atuais. O banco registra apenas a quantidade agregada; não importa nomes ou matrículas. O impacto financeiro mensal não foi calculado porque o ato não fornece, isoladamente, a série completa de valores efetivamente pagos.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA169%2F2026---readequa%C3%A7%C3%A3o-de-refer%C3%AAncias-de-remunera%C3%A7%C3%A3o-%28cas%29"
+  },
+  {
     title: "Cruzeiro do Sul — Decreto nº 371/2026, exoneração geral e revogação de funções gratificadas",
     detail: "Decreto de 30/11/2026, publicado no DOEAC em 01/12/2026, que determinou a exoneração de todos os ocupantes de cargos em comissão da Administração Direta e Indireta e revogou funções gratificadas, funções de confiança e gratificações transitórias. O comunicado municipal afirma que equipes técnicas e serviços essenciais serão reconduzidos de imediato. O ato não informa o número de pessoas atingidas nem a economia financeira; a apuração exige comparar folhas anteriores e posteriores e acompanhar novas nomeações.",
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA3712026-exonera%C3%A7%C3%A3o-dos-ocupantes-de-cargos-em-comiss%C3%A3o-e-revoga%C3%A7%C3%A3o-das-fun%C3%A7%C3%B5es-gratificadas"
