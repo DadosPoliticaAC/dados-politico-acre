@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { politicianPhoto } from "@/lib/politician-photos";
 
 type Politician = { id: string; name: string; photo_url: string | null; biography: string | null };
 type Mandate = { id: string; position: string; sphere: string; start_date: string | null; end_date: string | null; status: string; municipalities: { name: string } | null; parties: { acronym: string } | null };
@@ -65,7 +66,7 @@ export default function PoliticianProfilePage() {
     <div className="wrap directory-wrap">
       <Link href="/consulta" className="directory-back">← Voltar à consulta</Link>
       <section className="profile-hero">
-        <div className="profile-photo">{person.photo_url ? <img src={person.photo_url} alt={person.name}/> : <span>{person.name.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>}</div>
+        <div className="profile-photo">{politicianPhoto(person.name, person.photo_url) ? <img src={politicianPhoto(person.name, person.photo_url)!} alt={"Foto oficial de " + person.name}/> : <span>{person.name.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>}</div>
         <div><span className="section-kicker">PERFIL POLÍTICO</span><h1>{person.name}</h1><p>{mandates[0]?.position || "Cargo não cadastrado"} {mandates[0]?.parties?.acronym ? " · " + mandates[0].parties.acronym : ""}</p></div>
       </section>
 
