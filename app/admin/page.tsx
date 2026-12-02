@@ -289,6 +289,7 @@ export default function SourcesPage() {
     >
       <h1>Fontes e Integrações</h1>
 
+      <p><a href="/admin/importacao-inicial" style={{ color: "#166534", fontWeight: 700 }}>Importar representantes iniciais para o banco →</a></p>
       <p><a href="/admin/cadastros" style={{ color: "#1d4ed8", fontWeight: 700 }}>Abrir cadastro de políticos e mandatos →</a></p>\n      <p><a href="/admin/monitoramento" style={{ color: "#1d4ed8", fontWeight: 700 }}>Abrir monitoramento político →</a></p>
 
       <p>
