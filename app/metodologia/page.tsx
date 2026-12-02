@@ -121,6 +121,26 @@ const sources = [
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/servidor/"
   },
   {
+    title: "Rio Branco — legislação de pessoal e PCCRs municipais",
+    detail: "Portal oficial da Controladoria-Geral que reúne a legislação dos quadros de pessoal da Administração Direta, Educação, Saúde, SAERB e outros órgãos. A LC nº 290/2024 e alterações complementam o PCCR da Administração Direta. Os quantitativos legais e valores de cada carreira ainda dependem de extração por anexo e vigência.",
+    url: "https://portalcgm.riobranco.ac.gov.br/portal/servidores/legislacao/"
+  },
+  {
+    title: "Rio Branco — tabela oficial de vencimentos",
+    detail: "Repositório oficial das tabelas de vencimentos dos PCCRs municipais, incluindo Administração Direta, Educação, Saúde, SAERB e outros quadros. Os valores legais precisam ser vinculados à carreira, grupo, referência e vigência; não equivalem à folha paga.",
+    url: "https://portalcgm.riobranco.ac.gov.br/portal/servidores/tabela-de-vencimentos/"
+  },
+  {
+    title: "Rio Branco — Decreto nº 1.582/2024, exoneração geral",
+    detail: "O portal oficial relaciona decreto que determinou, com efeitos em 31/12/2024, a exoneração de Secretários e equiparados, Secretários Adjuntos e ocupantes de cargos comissionados da Administração Direta e Indireta, além de revogar funções gratificadas. O ato não informa o quantitativo atingido nem a economia; não é tratado como número de pessoas ou redução financeira comprovada.",
+    url: "https://portalcgm.riobranco.ac.gov.br/portal/servidores/legislacao/"
+  },
+  {
+    title: "Rio Branco — Lei Complementar nº 359/2026, dedicação exclusiva de contador",
+    detail: "Lei municipal que prevê gratificação mensal de R$ 5.000,00 para contador que opte por jornada de 40 horas em dedicação exclusiva, vedado o exercício de outras atividades profissionais. É regra remuneratória específica, não cargo comissionado nem prova de que haja ocupante recebendo a gratificação.",
+    url: "https://portalcgm.riobranco.ac.gov.br/portal/wp-content/uploads/2015/05/Lei-Complementar-n%C2%BA-359-2026-Altera-a-Lei-Complementar-36-2017-Gratifica%C3%A7%C3%A3o-Dedicacao-Exclusiva-Contador.pdf"
+  },
+  {
     title: "Prefeitura de Rio Branco — Execução orçamentária e despesas",
     detail: "Consulta de execução orçamentária com valores orçados, atualizados, empenhados, liquidados e pagos, além de exportação em formatos abertos.",
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/despesa/"
