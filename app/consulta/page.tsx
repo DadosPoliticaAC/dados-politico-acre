@@ -14,6 +14,10 @@ type MandateRow = {
   start_date: string | null;
   end_date: string | null;
   status: string;
+  source_name: string | null;
+  source_url: string | null;
+  source_checked_at: string | null;
+  verified: boolean;
   politicians: { id: string; name: string; photo_url: string | null; biography: string | null } | null;
   municipalities: { name: string } | null;
   parties: { acronym: string; name: string } | null;
@@ -62,7 +66,7 @@ export default function ConsultaPage() {
       setError("");
       let query = supabase
         .from("mandates")
-        .select("id, position, sphere, municipality_id, party_id, start_date, end_date, status, politicians(id, name, photo_url, biography), municipalities(name), parties(acronym, name)")
+        .select("id, position, sphere, municipality_id, party_id, start_date, end_date, status, source_name, source_url, source_checked_at, verified, politicians(id, name, photo_url, biography), municipalities(name), parties(acronym, name)")
         .or("start_date.gte.2024-01-01,end_date.gte.2024-01-01,end_date.is.null")
         .order("position", { ascending: true });
       if (scope === "municipio") query = query.eq("sphere", "municipal");
@@ -138,6 +142,8 @@ export default function ConsultaPage() {
                 <p>{row.parties?.acronym || "Partido não informado"}{row.municipalities?.name ? " · " + row.municipalities.name : ""}</p>
                 <small>{row.start_date ? new Date(row.start_date + "T12:00:00").toLocaleDateString("pt-BR") : "Início não informado"} – {row.end_date ? new Date(row.end_date + "T12:00:00").toLocaleDateString("pt-BR") : "Fim não informado"}</small>
                 <b>Ver perfil completo →</b>
+                <small>{row.verified ? "Fonte conferida" : "Fonte cadastrada · conferência pendente"}</small>
+                {row.source_url && <span className="profile-source-note" onClick={(event) => event.stopPropagation()}><a href={row.source_url} target="_blank" rel="noreferrer">Fonte: {row.source_name || "documento de referência"} ↗</a></span>}
               </div>
             </Link>)}
           </div>
