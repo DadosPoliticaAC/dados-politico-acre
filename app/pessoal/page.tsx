@@ -296,9 +296,7 @@ export default function PublicStaffPage() {
                           {" · "}{row.verified ? "Fonte conferida" : "Conferência pendente"}
                           {" · "}{row.source_agency || "Órgão não informado"}
                         </small>
-                        {row.source_url && (
-                          
-                        )}
+                        
                       </div>
                       <div className="staff-values">
                         <strong>{row.staff_count === null ? "Quantidade não informada" : row.staff_count.toLocaleString("pt-BR") + " pessoas"}</strong>
