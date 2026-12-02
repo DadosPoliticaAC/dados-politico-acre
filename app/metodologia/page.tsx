@@ -612,7 +612,7 @@ export default function MetodologiaPage() {
               </div>
             </article>
           ))}
-          <p className="directory-note">Fontes verificadas em 02/12/2026. A data de atualização de cada sistema oficial pode ser diferente e é indicada na respectiva página de origem.</p>
+          <p className="directory-note">Catálogo atualizado em 02/12/2026. A inclusão de uma fonte não significa que todos os seus dados tenham sido conferidos; a data de atualização de cada sistema pode ser diferente e é indicada na respectiva página de origem.</p>
         </section>
 
         <p className="directory-note">
