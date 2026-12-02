@@ -60,7 +60,7 @@ export default function ConsultaPage() {
       let query = supabase
         .from("mandates")
         .select("id, position, sphere, municipality_id, party_id, start_date, end_date, status, politicians(id, name, photo_url, biography), municipalities(name), parties(acronym, name)")
-        .gte("start_date", "2024-01-01")
+        .or("start_date.gte.2024-01-01,end_date.gte.2024-01-01,end_date.is.null")
         .order("position", { ascending: true });
       if (scope === "municipio") query = query.eq("sphere", "municipal");
       else query = query.in("sphere", ["state", "federal"]);
