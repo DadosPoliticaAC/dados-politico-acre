@@ -206,8 +206,8 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA3712026-exonera%C3%A7%C3%A3o-dos-ocupantes-de-cargos-em-comiss%C3%A3o-e-revoga%C3%A7%C3%A3o-das-fun%C3%A7%C3%B5es-gratificadas"
   },
   {
-    title: "TCE-AC — Notificação fiscal sobre despesas com pessoal de Cruzeiro do Sul",
-    detail: "Resumo público do Diário Eletrônico de Contas nº 2.865, páginas 7 a 10, relativo ao 1º quadrimestre de 2026, processo nº 150.069. O resumo informa que o limite de 54% foi superado em todos os cenários examinados, mas que o percentual exato depende de revisão. O inteiro teor do processo e a memória de cálculo devem ser conferidos antes de publicar índice definitivo.",
+    title: "TJAC IA — resumo do DEC 2.865/2026 sobre notificação fiscal do TCE-AC",
+    detail: "Portal TJAC IA que informa ter consultado o Diário Eletrônico de Contas nº 2.865, páginas 7 a 10, relativo ao 1º quadrimestre de 2026, processo nº 150.069. O resumo informa que o limite de 54% foi superado em todos os cenários examinados, mas que o percentual exato depende de revisão. O link não é o PDF original do DEC; o inteiro teor do processo e a memória de cálculo devem ser conferidos antes de publicar índice definitivo.",
     url: "https://tjac.ia.br/noticias/tce-dec2865-gastos-pessoal-quatro-municipios/"
   },
   {
