@@ -29,7 +29,7 @@ const entries: Entry[] = [
   { name: "Zezinho Barbary", position: "deputado federal", sphere: "federal", party: "PP", start: "2023-02-01", end: "2027-01-31", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceName: "Diário da Câmara dos Deputados, 23/10/2026" },
 ];
 
-const norm = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const norm = (value: string) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
 
 export default function ImportacaoInicialPage() {
   const [checking, setChecking] = useState(true);
@@ -63,17 +63,19 @@ export default function ImportacaoInicialPage() {
       if (partiesError) throw partiesError;
       const known = new Map<string, string>((people || []).map((p: { id: string; name: string }) => [norm(p.name), p.id] as [string, string]));
       for (const entry of entries) {
-        let politicianId = known.get(norm(entry.name)) as string | undefined;
+        let politicianId = known.get(norm(entry.name));
         if (!politicianId) {
           const { data, error } = await supabase.from("politicians").insert({
             name: entry.name,
             biography: "Registro inicial de representação pública. Fonte de conferência: " + entry.sourceName + " — " + entry.source
           }).select("id").single();
           if (error) { log.push(entry.name + ": erro ao criar pessoa — " + error.message); continue; }
-          politicianId = data.id;
-          known.set(norm(entry.name), politicianId);
+          const createdId: string | undefined = data?.id;
+          if (!createdId) { log.push(entry.name + ": pessoa criada sem retorno de identificador; mandato não importado."); continue; }
+          politicianId = createdId;
+          known.set(norm(entry.name), createdId);
         }
-        const party = entry.party ? (parties || []).find((p: { id: number; name: string; acronym: string | null }) => norm(p.acronym || p.name) === norm(entry.party as string)) : null;
+        const party = entry.party ? (parties || []).find((p: { id: string; name: string; acronym: string | null }) => norm(p.acronym || p.name) === norm(entry.party as string)) : null;
         const { data: existing, error: mandateError } = await supabase.from("mandates").select("id")
           .eq("politician_id", politicianId).eq("position", entry.position).eq("sphere", entry.sphere)
           .eq("start_date", entry.start).limit(1);
