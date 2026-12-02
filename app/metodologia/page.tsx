@@ -241,6 +241,21 @@ const sources = [
     url: "https://www.santarosadopurus.ac.gov.br/bdpublicacoes"
   },
   {
+    title: "Prefeitura de Jordão — Portal da Transparência",
+    detail: "Portal oficial com consultas de despesas, pessoal e folhas de pagamento, contratos, licitações, obras, receitas e dados abertos. A fonte foi catalogada; os dados ainda não foram importados para a base.",
+    url: "https://www.jordao.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Jordão — Dados Abertos e API JSON",
+    detail: "O município informa que as consultas do portal são disponibilizadas por API em formato JSON, com documentação e bases estruturadas. A integração ainda não foi realizada.",
+    url: "https://www.jordao.ac.gov.br/paginas/dados-abertos"
+  },
+  {
+    title: "Prefeitura de Jordão — Publicações oficiais",
+    detail: "Portal de publicações com milhares de documentos de licitações, contratos, legislação e contas públicas, com exportação CSV e JSON. Os documentos ainda não foram importados para a base.",
+    url: "https://www.jordao.ac.gov.br/bdpublicacoes"
+  },
+  {
     title: "TRE-AC — resultados das eleições municipais de 2024",
     detail: "Referência oficial para os resultados eleitorais municipais.",
     url: "https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024"
