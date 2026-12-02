@@ -26,14 +26,15 @@ const stateInstitutions = [
 
 function BananaBunch({ className = "" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Cacho de bananas" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="#173F2A" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M48 18 C45 31 29 48 19 58 C12 65 17 77 28 78 C46 80 65 57 70 34 C72 25 65 19 57 18" fill="#F4D447"/>
-        <path d="M50 18 C49 34 39 52 32 64 C27 75 36 84 47 80 C65 73 76 48 73 27 C72 20 63 16 56 17" fill="#F8DC58"/>
-        <path d="M55 17 C58 34 57 53 54 67 C52 79 64 85 73 77 C87 64 87 37 75 20 C70 14 61 13 55 17" fill="#EFCB35"/>
-        <path d="M43 19 C35 35 20 44 13 55 C7 66 15 76 25 73 C42 67 55 43 55 23" fill="#F7D94B"/>
-        <path d="M48 18 L47 11 L54 7 L61 12 L58 19" fill="#5B8B3C"/>
-        <path d="M20 59 C29 64 38 64 46 59 M32 65 C42 69 52 67 59 61 M55 67 C64 70 73 66 79 58" fill="none" stroke="#D5A91D" strokeWidth="2"/>
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Cacho estilizado de bananas" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#173F2A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M46 19 C40 31 29 43 20 53 C13 61 17 70 25 71 C39 72 54 54 62 34 C65 27 61 21 55 19" fill="#F5D84A"/>
+        <path d="M50 18 C47 32 40 46 34 57 C29 67 34 75 43 74 C57 72 69 51 72 31 C73 24 67 19 59 18" fill="#FFE36A"/>
+        <path d="M56 18 C59 32 60 47 58 59 C57 69 65 75 73 70 C85 61 84 39 74 22 C70 16 62 15 56 18" fill="#F2CF3D"/>
+        <path d="M42 21 C32 31 22 39 15 49 C9 58 13 66 21 65 C33 63 45 47 51 29" fill="#F9DE59"/>
+        <path d="M45 20 L45 13 L51 9 L58 13 L57 20" fill="#5B8B3C"/>
+        <path d="M20 53 C27 57 34 57 40 53 M34 57 C42 61 50 60 57 54 M58 59 C65 62 72 59 77 53" fill="none" stroke="#D2A91E" strokeWidth="1.5"/>
+        <path d="M18 59 Q17 64 22 65 M67 69 Q72 73 77 68" fill="none" stroke="#D2A91E" strokeWidth="1.5"/>
       </g>
     </svg>
   );
