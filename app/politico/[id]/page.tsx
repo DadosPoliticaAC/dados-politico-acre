@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+
+type Politician = { id: string; name: string; photo_url: string | null; biography: string | null };
+type Mandate = { id: string; position: string; sphere: string; start_date: string | null; end_date: string | null; status: string; municipalities: { name: string } | null; parties: { acronym: string } | null };
+type Action = { id: string; action_type: string; title: string; description: string | null; protocol_number: string | null; action_date: string | null; status: string | null; outcome_date: string | null; official_url: string | null; source_agency: string | null; verified: boolean };
+type Commitment = { id: string; title: string; description: string | null; status: string; campaign_source_url: string | null; evidence_url: string | null; evaluation_notes: string | null; verified: boolean };
+type Staff = { id: string; reference_month: string; staff_type: string; category: string | null; staff_count: number | null; monthly_cost: number | null; source_agency: string | null; source_url: string | null; verified: boolean };
+
+const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Lei", request:"Requerimento", indication:"Indicação", motion:"Moção", vote:"Votação", speech:"Pronunciamento", attendance:"Presença", other:"Outra atividade" };
+const statusNames: Record<string,string> = { active:"Em exercício", finished:"Encerrado", interrupted:"Interrompido", not_evaluated:"Não avaliado", in_progress:"Em andamento", completed:"Concluído", partially_completed:"Parcialmente concluído", not_completed:"Não concluído" };
+
+function date(value: string | null) { return value ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR") : "Não informado"; }
+function money(value: number | null) { return value === null ? "Não informado" : value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+
+export default function PoliticianProfilePage() {
+  const params = useParams();
+  const id = String(params.id || "");
+  const [person,setPerson] = useState<Politician|null>(null);
+  const [mandates,setMandates] = useState<Mandate[]>([]);
+  const [actions,setActions] = useState<Action[]>([]);
+  const [commitments,setCommitments] = useState<Commitment[]>([]);
+  const [staff,setStaff] = useState<Staff[]>([]);
+  const [loading,setLoading] = useState(true);
+  const [error,setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const [p,m,a,c,s] = await Promise.all([
+        supabase.from("politicians").select("id,name,photo_url,biography").eq("id",id).maybeSingle(),
+        supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
+        supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified").eq("politician_id",id).order("action_date",{ascending:false}),
+        supabase.from("politician_commitments").select("id,title,description,status,campaign_source_url,evidence_url,evaluation_notes,verified").eq("politician_id",id),
+        supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified").eq("politician_id",id).order("reference_month",{ascending:false})
+      ]);
+      if (!active) return;
+      if (p.error || !p.data) setError("Perfil não encontrado ou indisponível.");
+      else setPerson(p.data as Politician);
+      setMandates((m.data || []) as unknown as Mandate[]);
+      setActions((a.data || []) as Action[]);
+      setCommitments((c.data || []) as Commitment[]);
+      setStaff((s.data || []) as Staff[]);
+      setLoading(false);
+    }
+    if (id) load();
+    return () => { active = false; };
+  },[id]);
+
+  if (loading) return <main className="directory-page"><div className="wrap">Carregando perfil...</div></main>;
+  if (error || !person) return <main className="directory-page"><div className="wrap"><Link href="/consulta" className="directory-back">← Voltar à consulta</Link><p className="directory-error">{error || "Perfil indisponível."}</p></div></main>;
+
+  return <main className="directory-page">
+    <div className="wrap directory-wrap">
+      <Link href="/consulta" className="directory-back">← Voltar à consulta</Link>
+      <section className="profile-hero">
+        <div className="profile-photo">{person.photo_url ? <img src={person.photo_url} alt={person.name}/> : <span>{person.name.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>}</div>
+        <div><span className="section-kicker">PERFIL POLÍTICO</span><h1>{person.name}</h1><p>{mandates[0]?.position || "Cargo não cadastrado"} {mandates[0]?.parties?.acronym ? " · " + mandates[0].parties.acronym : ""}</p></div>
+      </section>
+
+      <section className="profile-section"><h2>Histórico de mandatos</h2>
+        {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small></div><span className="record-status">{statusNames[m.status] || m.status}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
+      </section>
+
+      <section className="profile-section"><h2>Biografia e histórico político</h2><p className="profile-description">{person.biography || "Biografia ainda não cadastrada."}</p></section>
+
+      <section className="profile-section"><h2>Atividade institucional</h2>
+        {actions.length ? actions.map(a=><article className="profile-record" key={a.id}><div><span className="section-kicker">{actionNames[a.action_type] || a.action_type}</span><strong>{a.title}</strong>{a.description && <p>{a.description}</p>}<small>{date(a.action_date)} · {a.protocol_number || "Protocolo não informado"} · {a.source_agency || "Órgão não informado"}</small>{a.official_url && <a className="profile-source" href={a.official_url} target="_blank" rel="noreferrer">Consultar fonte oficial ↗</a>}</div><span className="record-status">{a.verified ? "Verificado" : "Não verificado"}</span></article>) : <p className="profile-muted">Atividades e proposições ainda não cadastradas.</p>}
+      </section>
+
+      <section className="profile-section"><h2>Compromissos públicos</h2>
+        {commitments.length ? commitments.map(c=><article className="profile-record" key={c.id}><div><strong>{c.title}</strong>{c.description && <p>{c.description}</p>}<small>{c.evaluation_notes || "Sem observação de avaliação."}</small>{c.campaign_source_url && <a className="profile-source" href={c.campaign_source_url} target="_blank" rel="noreferrer">Origem do compromisso ↗</a>}{c.evidence_url && <a className="profile-source" href={c.evidence_url} target="_blank" rel="noreferrer">Evidência ↗</a>}</div><span className="record-status">{statusNames[c.status] || c.status}</span></article>) : <p className="profile-muted">Compromissos ainda não cadastrados. Ausência de registro não significa descumprimento.</p>}
+      </section>
+
+      <section className="profile-section"><h2>Estrutura de pessoal e custos agregados</h2>
+        {staff.length ? staff.map(s=><article className="profile-record" key={s.id}><div><strong>{s.category || s.staff_type}</strong><p>Referência: {s.reference_month} · Tipo: {s.staff_type}</p><small>{s.source_agency || "Órgão não informado"} · {s.verified ? "Verificado" : "Não verificado"}</small>{s.source_url && <a className="profile-source" href={s.source_url} target="_blank" rel="noreferrer">Consultar fonte ↗</a>}</div><div className="staff-values"><strong>{s.staff_count === null ? "Não informado" : s.staff_count + " pessoas"}</strong><b>{money(s.monthly_cost)}</b></div></article>) : <p className="profile-muted">Dados agregados de pessoal e custos ainda não cadastrados.</p>}
+        <p className="profile-note">Esta área apresenta somente quantitativos e valores agregados por categoria. Não publica nomes ou registros individuais de servidores.</p>
+      </section>
+
+      <p className="directory-note">As informações exibidas dependem dos registros existentes na plataforma. Confira sempre os documentos e fontes oficiais vinculados a cada registro.</p>
+    </div>
+  </main>;
+}
