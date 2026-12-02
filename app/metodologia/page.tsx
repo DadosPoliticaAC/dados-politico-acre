@@ -96,6 +96,36 @@ const sources = [
     url: "https://app.al.ac.leg.br/relatorios/28/download"
   },
   {
+    title: "Prefeitura de Rio Branco — Pessoal, folha e funções gratificadas",
+    detail: "Consulta oficial com filtros por exercício, mês, tipo de folha, modalidade de provimento, administração pública, lotação e cargo. Disponibiliza CSV, JSON e ODS. Na consulta realizada, o portal indicava 91.254 registros totais em 25/09/2026; esse número representa linhas de folha e não pessoas únicas ou cargos ocupados.",
+    url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/servidor/"
+  },
+  {
+    title: "Prefeitura de Rio Branco — Execução orçamentária e despesas",
+    detail: "Consulta de execução orçamentária com valores orçados, atualizados, empenhados, liquidados e pagos, além de exportação em formatos abertos.",
+    url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/despesa/"
+  },
+  {
+    title: "Prefeitura de Rio Branco — Gestores e fiscais de contratos",
+    detail: "Planilha consolidada de gestores e fiscais de contratos administrativos de 2024 a 2026, atualizada em 29/05/2026.",
+    url: "https://portalcgm.riobranco.ac.gov.br/portal/licitacoes-e-contratos/gestores-e-fiscais-de-contratos/"
+  },
+  {
+    title: "Prefeitura de Cruzeiro do Sul — Dados Abertos e API",
+    detail: "O município declara disponibilizar em API JSON as consultas do portal de transparência, sem restrições, além de documentação técnica e opção de exportação dos dados.",
+    url: "https://www.cruzeirodosul.ac.gov.br/paginas/dados-abertos"
+  },
+  {
+    title: "Prefeitura de Cruzeiro do Sul — Despesas com pessoal",
+    detail: "Consulta específica de despesas com pessoal, vinculada ao portal oficial de transparência municipal.",
+    url: "https://www.cruzeirodosul.ac.gov.br/paginas/despesas-com-pessoal"
+  },
+  {
+    title: "Prefeitura de Cruzeiro do Sul — Portal do Servidor",
+    detail: "Atalhos oficiais para contracheque, pagamentos, despesas com pessoal, planos de carreira e estatuto do servidor.",
+    url: "https://www.cruzeirodosul.ac.gov.br/paginas/portal-do-servidor"
+  },
+  {
     title: "Prefeitura de Rio Branco — Portal da Transparência",
     detail: "Área municipal com consulta de pessoal, despesas, contratações, obras e emendas.",
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/"
