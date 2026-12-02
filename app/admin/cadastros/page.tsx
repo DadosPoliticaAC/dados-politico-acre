@@ -32,7 +32,7 @@ export default function CadastrosPage() {
   const [mandate, setMandate] = useState({
     politician_id: "", position: "prefeito", sphere: "municipal",
     municipality_id: "", party_id: "", start_date: "2025-01-01",
-    end_date: "2028-12-31", status: "active"
+    end_date: "2028-12-31", status: "active", source_name: "", source_url: ""
   });
 
   useEffect(() => { initialize(); }, []);
@@ -102,7 +102,11 @@ export default function CadastrosPage() {
       party_id: mandate.party_id ? Number(mandate.party_id) : null,
       start_date: mandate.start_date || null,
       end_date: mandate.end_date || null,
-      status: mandate.status
+      status: mandate.status,
+      source_name: mandate.source_name.trim(),
+      source_url: mandate.source_url.trim(),
+      source_checked_at: null,
+      verified: false
     };
     const { error } = await supabase.from("mandates").insert(payload);
     if (error) setMessage("Não foi possível cadastrar o mandato: " + error.message);
@@ -174,6 +178,11 @@ export default function CadastrosPage() {
           <input style={input} type="date" required value={mandate.start_date} onChange={e => setMandate({ ...mandate, start_date: e.target.value })} />
           <label>Fim previsto do mandato</label>
           <input style={input} type="date" value={mandate.end_date} onChange={e => setMandate({ ...mandate, end_date: e.target.value })} />
+          <label>Nome da fonte oficial</label>
+          <input style={input} required value={mandate.source_name} onChange={e => setMandate({ ...mandate, source_name: e.target.value })} placeholder="Ex.: Tribunal Regional Eleitoral do Acre" />
+          <label>Link direto da fonte</label>
+          <input style={input} type="url" required value={mandate.source_url} onChange={e => setMandate({ ...mandate, source_url: e.target.value })} placeholder="https://..." />
+          <small style={{ display: "block", color: "#64748b", marginTop: -8, marginBottom: 14 }}>Todo mandato novo entra como não verificado. A conferência deve ser feita antes de marcar o registro como confirmado.</small>
           <label>Situação</label>
           <select style={input} value={mandate.status} onChange={e => setMandate({ ...mandate, status: e.target.value })}>
             <option value="active">Em exercício</option>
