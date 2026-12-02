@@ -109,7 +109,7 @@ export default function FiscalizacaoPage() {
       {(sphere === "all" || sphere === "state") && <>
       <div className="profile-section">
         <h2>Quadro efetivo previsto em lei</h2>
-        <p className="directory-intro">A Lei Estadual nº 4.820/2026 prevê 280 vagas no quadro efetivo da ALEAC. O número abaixo representa vagas legalmente previstas, não servidores atualmente em exercício.</p>
+        <p className="directory-intro">A Lei Estadual nº 4.820/2026 prevê 280 vagas no quadro efetivo. O Anexo II também discrimina separadamente 61 cargos atualmente providos que integram o quadro em extinção. Nenhum desses números deve ser confundido com o total atual de servidores ativos.</p>
         {framework.length === 0 ? <div className="directory-empty"><strong>Quadro legal ainda não carregado.</strong></div> :
           <div className="directory-list">
             {framework.map(x => <article className="profile-record" key={x.id}>
@@ -119,7 +119,7 @@ export default function FiscalizacaoPage() {
                 <small>{x.notes}</small>
                 <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei oficial ↗</a>
               </div>
-              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} vagas</b></div>
+              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} {x.position_type === "extinction_current" ? "cargos atuais" : "vagas previstas"}</b></div>
             </article>)}
           </div>
         }
