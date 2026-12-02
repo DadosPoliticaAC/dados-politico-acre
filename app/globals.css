@@ -855,3 +855,94 @@ footer {
     transition: none !important;
   }
 }
+
+
+/* Navegação por município e esfera de governo */
+.scope-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.scope-option {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 15px;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--navy);
+}
+.scope-option strong, .scope-option span {
+  display: block;
+}
+.scope-option strong {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+.scope-option span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.scope-option.selected {
+  border-color: var(--green);
+  background: var(--green-light);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.selection-panel {
+  margin-top: 17px;
+}
+.selection-panel select {
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  padding: 0 12px;
+  font-size: 12px;
+}
+.selection-panel p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.institution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+.institution-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 15px;
+  color: var(--navy);
+  transition: border-color .2s, transform .2s;
+}
+.institution-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+.institution-card strong {
+  font-size: 12px;
+}
+.institution-card span, .institution-card small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.institution-card b {
+  color: var(--green);
+  font-size: 9px;
+  margin-top: 5px;
+}
+.method-copy p + p {
+  margin-top: 14px;
+}
+@media (max-width: 600px) {
+  .scope-picker, .institution-grid {
+    grid-template-columns: 1fr;
+  }
+}
