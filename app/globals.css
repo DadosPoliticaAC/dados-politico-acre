@@ -945,6 +945,22 @@ footer {
   font-size: 10px;
   line-height: 1.5;
 }
+.institution-card .institution-link::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 9px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 160ms ease;
+}
+
+.institution-card:hover .institution-link::after {
+  transform: rotate(45deg) translate(2px, -3px);
+}
+
 .institution-card b {
   color: var(--green);
   font-size: 9px;
