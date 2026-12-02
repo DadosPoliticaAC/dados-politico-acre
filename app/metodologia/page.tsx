@@ -607,7 +607,7 @@ export default function MetodologiaPage() {
           {sources.map((source) => (
             <article className="profile-record" key={source.url}>
               <div>
-                <strong><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></strong>
+                <strong>{source.title}</strong>
                 <p>{source.detail}</p>
               </div>
             </article>
