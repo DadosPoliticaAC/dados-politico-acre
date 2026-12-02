@@ -207,8 +207,18 @@ const sources = [
   },
   {
     title: "TCE-AC — Notificação fiscal sobre despesas com pessoal de Cruzeiro do Sul",
-    detail: "Resumo público da notificação do Tribunal de Contas relativa ao 1º quadrimestre de 2026, processo nº 150.069. A cobertura da decisão reporta DTP de 60,72% da RCL ajustada, com possibilidade de revisão para 61,86%, frente ao limite de 54%. O inteiro teor do processo e a memória de cálculo ainda precisam ser conferidos antes de tratar o percentual como definitivo.",
+    detail: "Resumo público do Diário Eletrônico de Contas nº 2.865, páginas 7 a 10, relativo ao 1º quadrimestre de 2026, processo nº 150.069. O resumo informa que o limite de 54% foi superado em todos os cenários examinados, mas que o percentual exato depende de revisão. O inteiro teor do processo e a memória de cálculo devem ser conferidos antes de publicar índice definitivo.",
     url: "https://tjac.ia.br/noticias/tce-dec2865-gastos-pessoal-quatro-municipios/"
+  },
+  {
+    title: "ac24horas — cobertura dos percentuais de despesa com pessoal de Cruzeiro do Sul",
+    detail: "Reportagem de 26/11/2026 atribui à análise técnica do TCE DTP de R$ 243.198.046,97 e RCL ajustada de R$ 400.503.860,56, equivalentes a 60,72%, com possível revisão para 61,86%. Informação secundária; o resumo do DEC 2.865 ressalva que o percentual exato ainda depende de revisão.",
+    url: "https://ac24horas.com/2026/11/26/tce-determina-que-prefeitura-de-cruzeiro-do-sul-reduza-gastos-com-pessoal-que-ultrapassam-limite-legal/"
+  },
+  {
+    title: "Juruá Online — declaração sobre mais de 300 exonerações em Cruzeiro do Sul",
+    detail: "Reportagem de 01/12/2026 atribui ao secretário municipal a informação de que mais de 300 comissionados foram exonerados e que a maioria do corpo técnico seria renomeada. O número não consta no Decreto nº 371/2026 e permanece como declaração reportada, pendente de confronto com folha e atos de nomeação.",
+    url: "https://juruaonline.com.br/prefeitura-de-cruzeiro-do-sul-exonera-mais-de-300-comissionados-e-exigira-certidao-criminal-para-renomeacoes/"
   },
   {
     title: "Prefeitura de Cruzeiro do Sul — Comunicado sobre reorganização administrativa",
