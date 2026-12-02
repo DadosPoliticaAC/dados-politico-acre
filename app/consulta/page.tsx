@@ -76,7 +76,7 @@ export default function ConsultaPage() {
   }, [scope, office]);
 
   const filtered = useMemo(() => rows.filter((row) => {
-    if (scope === "municipio" && row.municipalities?.name && normalize(row.municipalities.name) !== normalize(municipality)) return false;
+    if (scope === "municipio" && (!row.municipalities?.name || normalize(row.municipalities.name) !== normalize(municipality))) return false;
     return true;
   }), [rows, scope, municipality]);
 
