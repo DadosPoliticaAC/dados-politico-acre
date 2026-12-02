@@ -541,6 +541,11 @@ const sources = [
     url: "https://www.portoacre.ac.gov.br/contabilidade?Tipo=RGF"
   },
   {
+    title: "Prefeitura de Porto Acre — publicações oficiais de contratos e licitações",
+    detail: "Portal municipal de publicações oficiais, com mais de sete mil documentos listados e exportação CSV/JSON. Foram conferidos e cadastrados seis extratos de contratos de novembro de 2026 (nº 201, 203, 205, 206, 207 e 208), com objetos e valores globais discriminados no módulo de fiscalização. A fonte é o próprio extrato municipal; não comprova execução financeira.",
+    url: "https://www.portoacre.ac.gov.br/bdpublicacoes"
+  },
+  {
     title: "Câmara Municipal de Porto Acre — Portal da Transparência do Legislativo",
     detail: "Portal oficial do Poder Legislativo municipal, com acesso a dados de execução orçamentária, receitas e despesas, contratos, licitações, folha de pagamento, atos e sessões legislativas. A página informa a disponibilização de exportações em formatos abertos.",
     url: "https://www.portoacre.ac.leg.br/paginas/transparencia"
