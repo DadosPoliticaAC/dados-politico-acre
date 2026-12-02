@@ -287,7 +287,7 @@ export default function SourcesPage() {
         fontFamily: "Arial, sans-serif",
       }}
     >
-      <h1>Fontes e Integrações</h1>
+      <h1>Fontes e Integrações</h1>\n\n      <p><a href="/admin/cadastros" style={{ color: "#1d4ed8", fontWeight: 700 }}>Abrir cadastro de políticos e mandatos →</a></p>
 
       <p>
         Gerenciamento das fontes oficiais utilizadas pelo Banco de Dados
