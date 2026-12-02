@@ -251,6 +251,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA287%2F2026---nomea%C3%A7%C3%A3o---julia-danielle-araujo-de-andrade"
   },
   {
+    title: "Cruzeiro do Sul — Lei nº 1.045/2025, Anexo I de agentes políticos e cargos não codificados",
+    detail: "Lei municipal que altera o Anexo I da Lei nº 1.025/2024 e fixa quantitativos legais de 12 Secretários Municipais e outras 60 posições distribuídas em 12 categorias. O conjunto totaliza 72 posições legais em 13 categorias. A lei informa subsídio de R$ 15.474,73 para Secretário Municipal e percentuais remuneratórios para várias funções. O número representa autorização legal, não ocupação efetiva nem despesa mensal paga.",
+    url: "https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2025/lei-no-1-045-de-2025#page=5"
+  },
+  {
     title: "Cruzeiro do Sul — Decreto nº 214/2026, exoneração de 25 comissionados",
     detail: "Decreto de 09/06/2026 que relaciona 25 ocupantes de cargos comissionados exonerados, com efeitos retroativos a 01/04/2026. O banco registra apenas a contagem agregada, sem nomes ou matrículas. O evento não é somado automaticamente à redução remuneratória do Decreto nº 169/2026 nem tratado como redução líquida permanente, pois pode haver sobreposição entre atos e nomeações posteriores.",
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA214%2F2026---exonera%C3%A7%C3%A3o-de-ocupantes-de-cargos-comissionados"
