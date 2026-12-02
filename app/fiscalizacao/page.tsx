@@ -122,7 +122,7 @@ export default function FiscalizacaoPage() {
         </div>}
         <p className="directory-intro">Lançamentos registrados: {filteredExpenses.length}. Com fonte marcada como conferida: {verifiedExpenses.length}.</p>
         {filteredExpenses.length===0 ? <div className="directory-empty"><strong>Nenhum lançamento cadastrado neste recorte.</strong><p>Isso não significa ausência de gastos. A integração das bases oficiais ainda precisa ser realizada.</p></div> :
-          filteredExpenses.map(x=><article className="profile-record" key={x.id}><div><strong>{x.description}</strong><p>{spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)} · {date(x.reference_date)}</p><small>{x.source_name||"Fonte não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.notes&&<small>{x.notes}</small>}{x.source_url&&}</div><div className="staff-values"><b>{money(x.amount)}</b></div></article>)
+          filteredExpenses.map(x=><article className="profile-record" key={x.id}><div><strong>{x.description}</strong><p>{spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)} · {date(x.reference_date)}</p><small>{x.source_name||"Fonte não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.notes&&<small>{x.notes}</small>}</div><div className="staff-values"><b>{money(x.amount)}</b></div></article>)
         }
       </div>
 
@@ -130,7 +130,7 @@ export default function FiscalizacaoPage() {
         <h2>Contratos públicos</h2>
         <p className="directory-intro">Contratos registrados: {filteredContracts.length}. Com fonte marcada como conferida: {verifiedContracts.length}. Valor global publicado dos contratos de despesa conferidos neste recorte: <strong>{money(verifiedContractValue)}</strong>. Cessões onerosas e outras contrapartidas recebidas pelo Município são exibidas separadamente: {verifiedConcessions.length} registro(s), no valor de <strong>{money(verifiedConcessionValue)}</strong>. Valores contratuais não comprovam pagamentos ou execução financeira; em contratos sob demanda, a compra pode ser parcial ou não ocorrer integralmente.</p>
         {filteredContracts.length===0 ? <div className="directory-empty"><strong>Nenhum contrato cadastrado neste recorte.</strong><p>A ausência de registro nesta plataforma não significa que o órgão não tenha contratos vigentes.</p></div> :
-          filteredContracts.map(x=><article className="profile-record" key={x.id}><div><strong>{x.object}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>{x.contract_number ? "Contrato "+x.contract_number+" · " : ""}{x.supplier||"Fornecedor não informado"} · Assinatura: {date(x.signed_at)} · Término: {date(x.end_date)}</small><small>{x.status||"Situação não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.source_url&&}</div><div className="staff-values"><b>{money(x.contract_value)}</b><small>Valor contratual publicado</small></div></article>)
+          filteredContracts.map(x=><article className="profile-record" key={x.id}><div><strong>{x.object}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>{x.contract_number ? "Contrato "+x.contract_number+" · " : ""}{x.supplier||"Fornecedor não informado"} · Assinatura: {date(x.signed_at)} · Término: {date(x.end_date)}</small><small>{x.status||"Situação não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small></div><div className="staff-values"><b>{money(x.contract_value)}</b><small>Valor contratual publicado</small></div></article>)
         }
       </div>
 
@@ -225,7 +225,7 @@ export default function FiscalizacaoPage() {
               <strong>{x.movement_type === "salary_adjustment" ? "Redução de referência remuneratória" : x.movement_type === "dismissal" ? "Exoneração" : "Nomeação"}</strong>
               <p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p>
               <small>Data de efeito: {date(x.movement_date)} · {x.verified ? "Fonte oficial conferida" : "Conferência pendente"} · {x.source_name||"Fonte não informada"}</small>
-              {x.source_url&&}
+              
             </div>
             <div className="staff-values"><strong>{x.quantity.toLocaleString("pt-BR")} pessoas alcançadas</strong><b>{x.estimated_monthly_impact === null ? "Impacto financeiro não calculado" : money(x.estimated_monthly_impact)+" / mês"}</b></div>
           </article>)
@@ -233,7 +233,7 @@ export default function FiscalizacaoPage() {
         <p className="directory-note">As quantidades representam pessoas alcançadas pelo ato, não o total de cargos existentes. Impactos financeiros só são publicados quando há base documental suficiente para o cálculo.</p>
         <p className="directory-intro">Registros agregados: {filteredAppointed.length}. Registros com link documental: {sourcedAppointed.length}.</p>
         {filteredAppointed.length===0 ? <div className="directory-empty"><strong>Não há quantitativos cadastrados neste recorte.</strong><p>Os cargos em comissão e seu impacto financeiro ainda dependem da coleta e conferência das folhas, tabelas remuneratórias e estruturas oficiais.</p></div> :
-          filteredAppointed.map(x=><article className="profile-record" key={x.id}><div><strong>{x.position_title}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>Referência: {date(x.reference_month)} · {x.source_name||"Fonte não informada"}</small>{x.notes&&<small>{x.notes}</small>}{x.source_url&&}</div><div className="staff-values"><strong>{x.quantity.toLocaleString("pt-BR")} cargos</strong><b>{money(x.monthly_cost)} / mês</b></div></article>)
+          filteredAppointed.map(x=><article className="profile-record" key={x.id}><div><strong>{x.position_title}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>Referência: {date(x.reference_month)} · {x.source_name||"Fonte não informada"}</small>{x.notes&&<small>{x.notes}</small>}</div><div className="staff-values"><strong>{x.quantity.toLocaleString("pt-BR")} cargos</strong><b>{money(x.monthly_cost)} / mês</b></div></article>)
         }
         <p className="directory-note">Esta área apresenta somente quantitativos e custos agregados por órgão e categoria. Não publica nomes, CPFs, matrículas ou fichas individuais de servidores. Quantidade ou custo ausente não é tratado como zero.</p>
       </div>
