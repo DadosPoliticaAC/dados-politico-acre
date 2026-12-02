@@ -161,6 +161,26 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-de-contrato-administrativo-n%C2%BA3472026-presta%C3%A7%C3%A3o-de-servi%C3%A7os-de-reprografia"
   },
   {
+    title: "Cruzeiro do Sul — Contrato nº 262/2026, serviços de transparência pública e e-SIC",
+    detail: "Contrato de assessoria técnica em transparência pública, e-SIC, ouvidoria e solução tecnológica integrada, com valor global publicado de R$ 84.000,00. Registro conferido contra a publicação oficial; valor contratado não equivale a pagamento realizado.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA-262%2F2026---decorp-ltda---in-n%C2%BA-006%2F2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Contrato nº 263/2026, construção da Escola Nise Varela",
+    detail: "Obra de construção da Escola de Ensino Fundamental Nise Varela, com valor publicado de R$ 1.728.848,00 e vigência de 12 meses. O registro contratual foi conferido; o valor não comprova medição, execução física ou pagamento.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-de-contrato-n%C2%BA263%2F2026---c.-m.-melo-ltda---ce-n%C2%BA002%2F2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Contrato nº 308/2026, manutenção de climatização da Saúde",
+    detail: "Credenciamento para manutenção preventiva e corretiva, instalação, desinstalação e fornecimento de peças para equipamentos de climatização e refrigeração das unidades da Secretaria Municipal de Saúde. Valor publicado de R$ 340.070,00; vigência de 12 meses.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-de-contrato-n%C2%BA3082026-credenciamento-de-empresa-especializada-na-presta%C3%A7%C3%A3o-de-manuten%C3%A7%C3%A3o-e-suporte-em-sistemas-de-climatiza%C3%A7%C3%A3o-e-refrigera%C3%A7%C3%A3o"
+  },
+  {
+    title: "Cruzeiro do Sul — Contrato nº 586/2026, manutenção da frota da Saúde",
+    detail: "Credenciamento para manutenção preventiva e corretiva de veículos terrestres, embarcações e motores de popa da Secretaria Municipal de Saúde, com fornecimento de peças. Valor publicado de R$ 351.619,60; vigência de dois meses a partir da assinatura de 27/11/2026.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA5862026-super-centro-automotivo-ltda-credenciamento-n%C2%BA0042026-doeac-n%C2%BA14405"
+  },
+  {
     title: "Cruzeiro do Sul — 1º Termo Aditivo ao Contrato nº 149/2026, aquisição de madeiras",
     detail: "O termo aditivo registra acréscimo de R$ 123.236,00, equivalente a 24,70% do valor original de R$ 498.954,00, elevando o valor global atualizado para R$ 622.190,00. O dado foi importado como valor atualizado do contrato, não como pagamento realizado.",
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-1%C2%BA-termo-aditivo-contrato-n%C2%BA1492026-pe-srp-n%C2%BA0282025-1-acr%C3%A9scimo-quantitativo-de-madeiras-diversas-doeac-n%C2%BA14363"
