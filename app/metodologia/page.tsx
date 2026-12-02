@@ -516,6 +516,46 @@ const sources = [
     url: "https://www.jordao.ac.gov.br/bdpublicacoes"
   },
   {
+    title: "Prefeitura de Porto Acre — Portal da Transparência do Executivo",
+    detail: "Portal oficial do Executivo municipal com atalhos para despesas, empenhos, pessoal e folhas, licitações, contratos, RGF, RREO, legislação e dados abertos. A página institucional informa atualização em 10/06/2025; os sistemas vinculados podem ter atualização própria.",
+    url: "https://www.portoacre.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Porto Acre — despesas com pessoal e folha",
+    detail: "Página oficial atualizada em 26/10/2026, com links para tabela de cargos e salários, despesas com pessoal, folha, servidores ativos, servidores cedidos e terceirizados. O município declara não ter contratado estagiários entre 2020 e 2026 e não ter contratado terceirizados entre 2020 e 2025; para 2026, publica relação de prestadores terceirizados. A plataforma não replica listas nominais.",
+    url: "https://www.portoacre.ac.gov.br/paginas/despesas-com-pessoal"
+  },
+  {
+    title: "Porto Acre — licitações no LICON/TCE-AC",
+    detail: "Atalho institucional para consulta de licitações da Prefeitura Municipal de Porto Acre no sistema LICON do Tribunal de Contas do Estado do Acre. A consulta automatizada do destino apresentou restrição de acesso; os dados ainda não foram importados.",
+    url: "https://externo.tceac.tc.br/portaldaslicitacoes/licitacoes_entidade/licitacoes_entidade.php?ID_ENTIDADE=19&aba=licitacoes"
+  },
+  {
+    title: "Porto Acre — contratos no LICON/TCE-AC",
+    detail: "Atalho institucional para consulta de contratos da Prefeitura Municipal de Porto Acre no sistema LICON/TCE-AC. Os valores contratuais devem ser separados de empenhos, liquidações e pagamentos; nenhum registro foi presumido.",
+    url: "https://externo.tceac.tc.br/portaldaslicitacoes/licitacoes_entidade/licitacoes_entidade.php?ID_ENTIDADE=19&aba=contrato"
+  },
+  {
+    title: "Prefeitura de Porto Acre — Relatórios de Gestão Fiscal",
+    detail: "Página oficial de publicação dos RGF do Executivo municipal. O link foi catalogado, mas os anexos ainda precisam ser extraídos e conferidos.",
+    url: "https://www.portoacre.ac.gov.br/contabilidade?Tipo=RGF"
+  },
+  {
+    title: "Câmara Municipal de Porto Acre — Portal da Transparência do Legislativo",
+    detail: "Portal oficial do Poder Legislativo municipal, com acesso a dados de execução orçamentária, receitas e despesas, contratos, licitações, folha de pagamento, atos e sessões legislativas. A página informa a disponibilização de exportações em formatos abertos.",
+    url: "https://www.portoacre.ac.leg.br/paginas/transparencia"
+  },
+  {
+    title: "Câmara Municipal de Porto Acre — RGF do 2º quadrimestre de 2026",
+    detail: "Portaria nº 040/2026, de 28/09/2026, que divulga o Relatório de Gestão Fiscal do Poder Legislativo referente ao 2º quadrimestre de 2026. O ato foi localizado, mas os valores do demonstrativo anexo ainda precisam ser extraídos.",
+    url: "https://www.portoacre.ac.leg.br/publicacoes-transparencia/portaria-n%C2%BA-0402026-divulgar-o-relat%C3%B3rio-de-gest%C3%A3o-fiscal-referente-ao-2%C2%BA-segundo-quadrimestre-de-2026"
+  },
+  {
+    title: "Câmara Municipal de Porto Acre — publicações oficiais",
+    detail: "Repositório institucional de atos, relatórios, portarias, resoluções, atas, frequência parlamentar e documentos do Legislativo municipal. O relatório anual de gestão de 2025 informa a manutenção de dados sobre folha, contratos, licitações e atividade legislativa.",
+    url: "https://www.portoacre.ac.leg.br/"
+  },
+  {
     title: "TRE-AC — resultados das eleições municipais de 2024",
     detail: "Referência oficial para os resultados eleitorais municipais.",
     url: "https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024"
