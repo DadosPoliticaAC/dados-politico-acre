@@ -54,6 +54,24 @@ const initialMayors: InitialMayor[] = [
   { municipality: "Xapuri", name: "Maxsuel Maia", party: "PP" },
 ];
 
+
+type InitialStateEntry = { name: string; position: string; party: string; period: string; source: string; sourceLabel: string };
+
+const initialStateEntries: InitialStateEntry[] = [
+  { name: "Mailza Assis Cameli", position: "governador", party: "Partido não informado nesta fonte", period: "Exercício atual informado pelo Governo do Acre", source: "https://estado.ac.gov.br/orgao-entidades/governadoria/", sourceLabel: "Governo do Estado do Acre" },
+  { name: "Alan Rick", position: "senador", party: "REPUBLICANOS", period: "2023–2031", source: "https://www25.senado.leg.br/web/senadores/por-uf/-/uf/ac", sourceLabel: "Senado Federal" },
+  { name: "Marcio Bittar", position: "senador", party: "PL", period: "2019–2027", source: "https://www25.senado.leg.br/web/senadores/por-uf/-/uf/ac", sourceLabel: "Senado Federal" },
+  { name: "Sérgio Petecão", position: "senador", party: "PSD", period: "2019–2027", source: "https://www25.senado.leg.br/web/senadores/por-uf/-/uf/ac", sourceLabel: "Senado Federal" },
+  { name: "Antônia Lúcia", position: "deputado federal", party: "MDB", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+  { name: "Coronel Ulysses", position: "deputado federal", party: "UNIÃO", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+  { name: "Eduardo Velloso", position: "deputado federal", party: "SOLIDARIEDADE", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+  { name: "Meire Serafim", position: "deputado federal", party: "UNIÃO", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+  { name: "Roberto Duarte", position: "deputado federal", party: "REPUBLICANOS", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+  { name: "Socorro Neri", position: "deputado federal", party: "PP", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+  { name: "Zé Adriano", position: "deputado federal", party: "PP", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+  { name: "Zezinho Barbary", position: "deputado federal", party: "PP", period: "57ª Legislatura · 2023–2027", source: "https://imagem.camara.leg.br/Imagem/d/pdf/DCD0020261023001850000.PDF#page=36", sourceLabel: "Diário da Câmara dos Deputados, 23/10/2026" },
+];
+
 const labels: Record<string, string> = {
   municipal: "Municipal", state: "Estadual", federal: "Federal",
 };
@@ -162,6 +180,22 @@ export default function ConsultaPage() {
             ))}
           </div>
         ) : null}
+        {!loading && !error && filtered.length === 0 && scope === "estado" && initialStateEntries.some((item) => !office || item.position === office) && (
+          <div className="politician-grid">
+            {initialStateEntries.filter((item) => !office || item.position === office).map((item) => (
+              <article className="politician-card" key={item.position + item.name}>
+                <div className="politician-avatar"><span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span></div>
+                <div className="politician-card-body">
+                  <span className="politician-office">{item.position === "governador" ? "Governadora · Estadual" : item.position === "senador" ? "Senador · Federal" : "Deputado federal · Federal"}</span>
+                  <h2>{item.name}</h2>
+                  <p>{item.party}</p>
+                  <small>{item.period}</small>
+                  <b><a href={item.source} target="_blank" rel="noreferrer">Conferir fonte: {item.sourceLabel} ↗</a></b>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
         {!loading && !error && filtered.length === 0 && (scope !== "municipio" || (office && office !== "prefeito")) && <div className="directory-empty">
           <strong>Nenhum mandato cadastrado para este filtro.</strong>
           <p>Isso não significa que o cargo esteja vago ou que não existam representantes. Significa apenas que ainda não há registro correspondente na base desta plataforma.</p>
@@ -183,7 +217,7 @@ export default function ConsultaPage() {
             </Link>)}
           </div>
         </>}
-        <p className="directory-note">A relação inicial de prefeitos é resultado eleitoral de 2024, não confirmação de quem exerce atualmente o cargo. Houve renúncias e sucessões posteriores. Fonte de referência: <a href="https://www.tse.jus.br/eleicoes/resultados-eleicoes" target="_blank" rel="noreferrer">TSE — Resultados das Eleições</a>. Dados ausentes não são presumidos nem tratados como zero.</p>
+        <p className="directory-note">Os cartões exibidos quando ainda não há cadastro no banco são uma camada inicial de consulta baseada em fontes oficiais: resultado eleitoral do TSE, Governo do Acre, Senado Federal e Diário da Câmara. Eles não substituem o cadastro completo nem confirmam sucessões não documentadas pela fonte indicada. <a href="https://www.tse.jus.br/eleicoes/resultados-eleicoes" target="_blank" rel="noreferrer">TSE — Resultados das Eleições</a>. Dados ausentes não são presumidos nem tratados como zero.</p>
       </div>
     </main>
   );
