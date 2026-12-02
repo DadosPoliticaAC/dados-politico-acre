@@ -201,6 +201,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA5572026-a.-o.-santos-ltda-pp-srp-n%C2%BA0082026-doeac-n%C2%BA14440"
   },
   {
+    title: "Cruzeiro do Sul — Decreto nº 371/2026, exoneração geral e revogação de funções gratificadas",
+    detail: "Decreto de 30/11/2026, publicado no DOEAC em 01/12/2026, que determinou a exoneração de todos os ocupantes de cargos em comissão da Administração Direta e Indireta e revogou funções gratificadas, funções de confiança e gratificações transitórias, com efeitos em 01/12/2026. O ato não informa o número de pessoas atingidas nem a economia financeira; a apuração exige comparar folhas anteriores e posteriores e acompanhar novas nomeações.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA3712026-exonera%C3%A7%C3%A3o-dos-ocupantes-de-cargos-em-comiss%C3%A3o-e-revoga%C3%A7%C3%A3o-das-fun%C3%A7%C3%B5es-gratificadas"
+  },
+  {
     title: "Prefeitura de Cruzeiro do Sul — Designação de gestores e fiscais de contratos",
     detail: "Página oficial que reúne portarias de designação dos responsáveis pela gestão e fiscalização dos contratos municipais. A página lista atos de 2025, 2024, 2023, 2022 e 2021; informa que o conteúdo acompanha as publicações do Diário Oficial. A coleta de portarias ainda depende de leitura e vinculação individual a cada contrato.",
     url: "https://www.cruzeirodosul.ac.gov.br/paginas/fiscal-de-contratos"
