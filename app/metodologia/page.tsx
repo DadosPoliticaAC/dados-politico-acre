@@ -151,6 +151,16 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/paginas/licita%C3%A7%C3%B5es"
   },
   {
+    title: "Cruzeiro do Sul — Contrato Administrativo nº 309/2026, sistema de abastecimento de água",
+    detail: "Contrato para execução da obra do Sistema de Abastecimento de Água no Ramal da Mariana I, com valor publicado de R$ 571.890,00, vigência de 12 meses e recursos de convênio. Registro inserido na fiscalização com fonte oficial conferida; valor contratado não representa pagamento ou execução financeira.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-de-contrato-administrativo-n%C2%BA3092026-execu%C3%A7%C3%A3o-da-obra-sistema-de-abastecimento-de-%C3%A1gua-ramal-da-mariana-i"
+  },
+  {
+    title: "Cruzeiro do Sul — Contrato Administrativo nº 347/2026, serviços de reprografia",
+    detail: "Contrato de serviços de impressão, cópias, encadernação, carimbos, cópias de chaves e recarga de toner para as secretarias municipais, com valor global publicado de R$ 449.099,94 e vigência de 12 meses. Registro inserido na fiscalização com fonte oficial conferida; valor contratado não representa pagamento realizado.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-de-contrato-administrativo-n%C2%BA3472026-presta%C3%A7%C3%A3o-de-servi%C3%A7os-de-reprografia"
+  },
+  {
     title: "Prefeitura de Cruzeiro do Sul — Designação de gestores e fiscais de contratos",
     detail: "Página oficial que reúne portarias de designação dos responsáveis pela gestão e fiscalização dos contratos municipais. A página lista atos de 2025, 2024, 2023, 2022 e 2021; informa que o conteúdo acompanha as publicações do Diário Oficial. A coleta de portarias ainda depende de leitura e vinculação individual a cada contrato.",
     url: "https://www.cruzeirodosul.ac.gov.br/paginas/fiscal-de-contratos"
