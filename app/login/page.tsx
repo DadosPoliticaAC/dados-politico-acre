@@ -54,7 +54,7 @@ export default function LoginPage() {
         </h1>
 
         <p style={{ color: "#666", marginBottom: "24px" }}>
-          Meu Político Favorito
+          Banco de Dados Políticos AC
         </p>
 
         <label>E-mail</label>
