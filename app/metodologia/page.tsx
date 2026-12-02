@@ -256,6 +256,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/ce-n%C2%B0-012%2F2026---contrata%C3%A7%C3%A3o-de-institui%C3%A7%C3%A3o-financeira"
   },
   {
+    title: "Cruzeiro do Sul — RGF do 2º quadrimestre de 2026, Anexo I",
+    detail: "Relatório de Gestão Fiscal municipal publicado em 29/09/2026, com Anexo I — Demonstrativo da Despesa com Pessoal. A página oficial confirma a publicação do anexo; os valores ainda aguardam extração e conferência para evitar transcrição incorreta.",
+    url: "https://www.cruzeirodosul.ac.gov.br/en/publicacoes-transparencia/rgf-2026-2%C2%BA-quadrimestre"
+  },
+  {
     title: "Cruzeiro do Sul — Lei nº 1.007/2024, PCCR e quadro efetivo municipal",
     detail: "Lei que organiza o quadro de pessoal e institui o Plano de Cargos, Carreira e Remuneração dos servidores do Poder Executivo municipal. O documento foi catalogado como fonte legal; quantitativos, tabelas e anexos ainda dependem de extração e conferência antes de serem lançados como vagas autorizadas ou valores remuneratórios.",
     url: "https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2024/lei-1-007-de-2024/view"
