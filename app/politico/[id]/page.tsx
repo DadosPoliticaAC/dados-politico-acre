@@ -15,7 +15,14 @@ const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Le
 const statusNames: Record<string,string> = { active:"Em exercício", finished:"Encerrado", interrupted:"Interrompido", not_evaluated:"Não avaliado", in_progress:"Em andamento", completed:"Concluído", partially_completed:"Parcialmente concluído", not_completed:"Não concluído" };
 
 function date(value: string | null) { return value ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR") : "Não informado"; }
-function verification(value: string | null, verified: boolean) {\n  if (!verified) return "Não verificado";\n  if (!value) return "Verificado; data da conferência não informada";\n  const checked = new Date(value);\n  const age = (Date.now() - checked.getTime()) / 86400000;\n  return `Verificado em ${checked.toLocaleDateString("pt-BR")}${age > 180 ? " · Conferência antiga; requer atualização" : ""}`;\n}\nfunction money(value: number | null) { return value === null ? "Não informado" : value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function verification(value: string | null, verified: boolean) {
+  if (!verified) return "Não verificado";
+  if (!value) return "Verificado; data da conferência não informada";
+  const checked = new Date(value);
+  const age = (Date.now() - checked.getTime()) / 86400000;
+  return `Verificado em ${checked.toLocaleDateString("pt-BR")}${age > 180 ? " · Conferência antiga; requer atualização" : ""}`;
+}
+function money(value: number | null) { return value === null ? "Não informado" : value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
 
 export default function PoliticianProfilePage() {
   const params = useParams();
