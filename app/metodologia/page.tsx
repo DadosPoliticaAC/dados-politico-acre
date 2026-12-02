@@ -237,8 +237,33 @@ const sources = [
   },
   {
     title: "Prefeitura de Santa Rosa do Purus — Publicações oficiais",
-    detail: "Portal de publicações com documentos de licitações, contratos, legislação e contas públicas, com exportação CSV e JSON. A consulta apresenta milhares de documentos, mas eles ainda não foram importados para a base.",
+    detail: "Portal de publicações com documentos de licitações, contratos, legislação e contas públicas, com exportação CSV e JSON. Cinco extratos de contratos de 2026 (nº 052 a 056) foram cadastrados no módulo de fiscalização. Todos permanecem pendentes de conferência documental complementar. Valores contratuais não são tratados como pagamentos realizados; o contrato nº 053 apresenta inconsistências no próprio texto oficial e o nº 056 ainda não tem valor global confirmado.",
     url: "https://www.santarosadopurus.ac.gov.br/bdpublicacoes"
+  },
+  {
+    title: "Santa Rosa do Purus — Extrato do Contrato nº 052/2026",
+    detail: "Fornecimento sob demanda de mobiliário, refrigeração e eletroeletrônicos. Extrato publicado em 26/11/2026; valor informado de R$ 17.179,00.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA0522026-jn.-c.-pessoa-ltda-pp-srp-n%C2%B00042025-doeac-n%C2%BA14402"
+  },
+  {
+    title: "Santa Rosa do Purus — Extrato do Contrato nº 053/2026",
+    detail: "Contratação de software e serviços de implantação, migração de dados, treinamento e suporte. O extrato informa valor global de R$ 282.199,00, mas contém divergências de prazo e referência a outro município no texto do objeto; registro mantido pendente de confirmação.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA0532026-paulo-freitas-da-silva-pp-srp-n%C2%BA0362025-loca%C3%A7%C3%A3o-de-softwares-web-doeac-n%C2%BA14388"
+  },
+  {
+    title: "Santa Rosa do Purus — Extrato do Contrato nº 054/2026",
+    detail: "Fornecimento sob demanda de material permanente para a Secretaria Municipal de Administração. Extrato publicado em 27/11/2026; valor informado de R$ 19.715,00.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n-054-2026-n-c-pessoa-ltda-d-p-mwzi432z9cim92ll4hjr2d0ru7kv"
+  },
+  {
+    title: "Santa Rosa do Purus — Extrato do Contrato nº 055/2026",
+    detail: "Fornecimento sob demanda de material permanente para a Secretaria Municipal de Assistência Social. Extrato publicado em 27/11/2026; valor informado de R$ 7.410,00.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n-055-2026-alexandre-de-souz-p-mwzi432zc9q7em7wl7eobytgzoik"
+  },
+  {
+    title: "Santa Rosa do Purus — Extrato do Contrato nº 056/2026",
+    detail: "Fornecimento sob demanda de material permanente para a Secretaria Municipal de Assistência Social. Extrato publicado em 30/11/2026; valor global não confirmado no trecho consultado.",
+    url: "https://www.santarosadopurus.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n-056-2026-n-c-pessoa-ltda-d-p-mx3p8912y38mfr18z7wbwzgxesnv"
   },
   {
     title: "Prefeitura de Jordão — Portal da Transparência",
