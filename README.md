@@ -1,44 +1,46 @@
-# Observatório Político do Acre
+# Banco de Dados Políticos AC
 
-Plataforma independente de organização e acompanhamento de informações públicas sobre mandatos políticos no Acre, com recorte inicial a partir de 2024.
+Plataforma independente para organizar, consultar e fiscalizar informações públicas sobre representantes, mandatos, atividade legislativa e estrutura administrativa no Acre. O recorte histórico começa em 2024.
 
-## Funcionalidades implementadas
+## Funcionalidades
 
-- Consulta pública de representantes por município, esfera e cargo.
+- Consulta pública por município, cargo e esfera de governo.
 - Perfis individuais com histórico de mandatos e biografia.
-- Registro administrativo de políticos e mandatos.
-- Registro de atividade institucional, compromissos públicos e dados agregados de estrutura de pessoal.
-- Catálogo de conjuntos de dados abertos e cadastro de fontes.
-- Identificação de registros verificados e não verificados.
-- Mapas interativos de referência do estado e dos 22 municípios do Acre.
-- Ranking público por esfera, município e cargo, limitado a ações institucionais com fonte conferida.
-- Painel público de pessoal e custos mensais agregados, com separação entre registros conferidos e pendentes.
+- Registro administrativo de políticos, partidos, mandatos e fontes.
+- Registro de atividade institucional, compromissos públicos e estrutura agregada de pessoal.
+- Catálogo de conjuntos de dados abertos.
+- Identificação visível de registros verificados e pendentes.
+- Mapas dos 22 municípios do Acre.
+- Ranking de ações institucionais, limitado a registros com fonte conferida.
+- Painel de despesas, contratos, cargos em comissão e custos agregados.
 
-## Rotas principais
+## Rotas
 
-- `/` — página inicial e seleção de consulta.
-- `/consulta` — diretório público de representantes.
-- `/ranking` — comparação do volume de ações institucionais com fonte conferida.
-- `/pessoal` — consulta de quantitativos e custos agregados por mandato.
-- `/politico/[id]` — perfil público de um político.
+- `/` — página inicial.
+- `/consulta` — consulta de representantes.
+- `/vereadores` — diretório de vereadores por município e histórico de substituições.
+- `/ranking` — atividade institucional com fonte conferida.
+- `/fiscalizacao` — despesas, contratos e cargos comissionados.
+- `/pessoal` — quantitativos e custos agregados.
+- `/politico/[id]` — perfil público individual.
 - `/login` — autenticação administrativa.
 - `/admin` — fontes e catálogo de dados.
 - `/admin/cadastros` — cadastro de políticos e mandatos.
-- `/admin/monitoramento` — atividade, compromissos, pessoal agregado e revisão de fontes documentais.
+- `/admin/monitoramento` — atividade, compromissos, pessoal e revisão de fontes.
 
-## Requisitos e execução local
+## Execução local
 
 - Node.js 20.9 ou superior.
-- Configurar `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` no ambiente.
+- Configurar `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - Executar `npm install`, `npm run dev` e abrir `http://localhost:3000`.
 
-## Dados, fontes e transparência
+## Integridade e metodologia
 
-A plataforma depende de registros efetivamente cadastrados e de fontes identificadas. Ausência de registro não significa zero, inexistência de atividade ou vacância de cargo. Informações não verificadas devem permanecer identificadas como tal. Os 58 mandatos iniciais têm fonte de referência cadastrada, mas permanecem pendentes de conferência individual; não devem ser apresentados como verificados. Projetos apresentados, projetos aprovados e leis sancionadas são categorias distintas.
+Ausência de registro não significa zero, inexistência de atividade ou vacância de cargo. Informação não verificada permanece identificada como pendente. Resultado eleitoral, exercício atual, suplência, licença e substituição são eventos distintos e devem ser mantidos no histórico.
 
-Dados de pessoal devem ser apresentados somente de forma agregada, sem nomes, CPF ou registros individuais de servidores. Indicadores oficiais, avaliações editoriais e avaliações populares devem permanecer separados.
+Projetos apresentados, projetos aprovados e leis sancionadas são categorias distintas. Indicadores oficiais, avaliações editoriais e avaliações populares permanecem separados. Dados de pessoal são apresentados de forma agregada, sem exposição de CPF ou dados pessoais de servidores.
 
-O catálogo de dados abertos armazena metadados dos conjuntos identificados; isso não significa que todos os dados desses conjuntos tenham sido importados ou validados para medir desempenho político.
+O catálogo armazena metadados de conjuntos de dados identificados; isso não significa que todos os dados desses conjuntos tenham sido importados ou validados. O portal não substitui os canais oficiais de transparência.
 
 ## Publicação
 
