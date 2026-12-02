@@ -251,6 +251,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA287%2F2026---nomea%C3%A7%C3%A3o---julia-danielle-araujo-de-andrade"
   },
   {
+    title: "Cruzeiro do Sul — Concorrência Eletrônica nº 012/2026, processamento da folha",
+    detail: "Contratação do Banco Santander Brasil S.A. para cessão onerosa do direito de processamento, gerenciamento e operacionalização da folha municipal, abrangendo servidores efetivos, contratados, comissionados e pensionistas. Valor global adjudicado: R$ 6.965.970,00. Trata-se de valor da cessão onerosa à instituição financeira, não de despesa municipal nem do total da folha de salários.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/ce-n%C2%B0-012%2F2026---contrata%C3%A7%C3%A3o-de-institui%C3%A7%C3%A3o-financeira"
+  },
+  {
     title: "Cruzeiro do Sul — Lei nº 1.007/2024, PCCR e quadro efetivo municipal",
     detail: "Lei que organiza o quadro de pessoal e institui o Plano de Cargos, Carreira e Remuneração dos servidores do Poder Executivo municipal. O documento foi catalogado como fonte legal; quantitativos, tabelas e anexos ainda dependem de extração e conferência antes de serem lançados como vagas autorizadas ou valores remuneratórios.",
     url: "https://www.cruzeirodosul.ac.leg.br/leis/leis-sancionadas/2024/lei-1-007-de-2024/view"
