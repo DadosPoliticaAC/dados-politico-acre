@@ -34,16 +34,17 @@ export default function Home() {
   return (
     <main>
       <header className="header wrap">
-        <a className="brand" href="#inicio" aria-label="Observatório Político do Acre - início">
-          <span className="brand-mark" aria-hidden="true"><span style={{fontWeight: 800, fontSize: 17}}>OP</span></span>
+        <a className="brand" href="#inicio" aria-label="Banco de Dados Políticos AC - início">
+          <span className="brand-mark" aria-hidden="true"><span style={{fontWeight: 800, fontSize: 17}}>BD</span></span>
           <span className="brand-copy">
-            <strong>OBSERVATÓRIO <b>POLÍTICO DO ACRE</b></strong>
+            <strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong>
             <small>BASE PÚBLICA DE MANDATOS E FISCALIZAÇÃO</small>
           </span>
         </a>
         <nav className="nav">
           <a href="#consulta">Consultar</a>
-          <a href="/ranking">Ranking</a>\n          <a href="/vereadores">Vereadores</a>
+          <a href="/ranking">Ranking</a>
+          <a href="/vereadores">Vereadores</a>
           <a href="/fiscalizacao">Fiscalização</a>
           <a href="/metodologia">Metodologia</a>
           <a href="/pessoal">Pessoal</a>
@@ -119,12 +120,12 @@ export default function Home() {
       <footer>
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href="#inicio">
-            <span className="brand-mark" aria-hidden="true"><span style={{fontWeight: 800, fontSize: 17}}>OP</span></span>
-            <span className="brand-copy"><strong>OBSERVATÓRIO <b>POLÍTICO DO ACRE</b></strong><small>BASE PÚBLICA DE MANDATOS E FISCALIZAÇÃO</small></span>
+            <span className="brand-mark" aria-hidden="true"><span style={{fontWeight: 800, fontSize: 17}}>BD</span></span>
+            <span className="brand-copy"><strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong><small>BASE PÚBLICA DE MANDATOS E FISCALIZAÇÃO</small></span>
           </a>
           <p>Projeto independente · Acre, Brasil</p>
           <Link href="/metodologia">Metodologia e critérios</Link>
-          <span className="copyright">© 2026 Observatório Político do Acre</span>
+          <span className="copyright">© 2026 Banco de Dados Políticos AC</span>
         </div>
         <div className="wrap footer-disclaimer">Dados sujeitos à disponibilidade das fontes oficiais. A plataforma não substitui os canais oficiais de transparência.</div>
       </footer>
