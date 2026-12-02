@@ -10,12 +10,16 @@ Plataforma independente de organização e acompanhamento de informações públ
 - Registro de atividade institucional, compromissos públicos e dados agregados de estrutura de pessoal.
 - Catálogo de conjuntos de dados abertos e cadastro de fontes.
 - Identificação de registros verificados e não verificados.
-- Mapas de referência do estado e dos municípios do Acre.
+- Mapas interativos de referência do estado e dos 22 municípios do Acre.
+- Ranking público por esfera, município e cargo, limitado a ações institucionais com fonte conferida.
+- Painel público de pessoal e custos mensais agregados, com separação entre registros conferidos e pendentes.
 
 ## Rotas principais
 
 - `/` — página inicial e seleção de consulta.
 - `/consulta` — diretório público de representantes.
+- `/ranking` — comparação do volume de ações institucionais com fonte conferida.
+- `/pessoal` — consulta de quantitativos e custos agregados por mandato.
 - `/politico/[id]` — perfil público de um político.
 - `/login` — autenticação administrativa.
 - `/admin` — fontes e catálogo de dados.
