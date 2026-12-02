@@ -12,14 +12,12 @@ type Feature = {
 };
 
 type FeatureCollection = { type: string; features: Feature[] };
-type FlagRecord = { codigo: string; nome: string; uf: string; arquivo: string | null; fonte?: { autor?: string; licenca?: string; pagina?: string } };
 
 const IBGE_MUNICIPALITIES_URL =
   "https://servicodados.ibge.gov.br/api/v3/malhas/estados/12?formato=application/vnd.geo+json&qualidade=intermediaria&intrarregiao=municipio";
 const IBGE_STATE_URL =
   "https://servicodados.ibge.gov.br/api/v3/malhas/estados/12?formato=application/vnd.geo+json&qualidade=intermediaria";
 const FLAGS_BASE_URL = "https://strategicprojects.github.io/flags-brasil/";
-const FLAGS_MANIFEST_URL = `${FLAGS_BASE_URL}dados/bandeiras.json`;
 const STATE_FLAG_URL = `${FLAGS_BASE_URL}flags/uf/ac.svg`;
 
 // Complemento: somente os oito municípios sem arquivo no manifesto principal.
@@ -93,7 +91,6 @@ export default function InteractiveMaps() {
   const [mode, setMode] = useState<"state" | "municipalities">("state");
   const [municipalData, setMunicipalData] = useState<FeatureCollection | null>(null);
   const [stateData, setStateData] = useState<FeatureCollection | null>(null);
-  const [municipalFlags, setMunicipalFlags] = useState<FlagRecord[]>([]);
   const [selected, setSelected] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -109,15 +106,10 @@ export default function InteractiveMaps() {
         if (!response.ok) throw new Error("Não foi possível carregar o limite estadual do IBGE.");
         return response.json();
       }),
-      fetch(FLAGS_MANIFEST_URL).then((response) => {
-        if (!response.ok) throw new Error("Não foi possível carregar o catálogo de bandeiras.");
-        return response.json();
-      }),
     ]).then(([municipal, state]) => {
       if (!active) return;
       setMunicipalData(municipal);
       setStateData(state);
-      setMunicipalFlags(Array.isArray(flags) ? flags.filter((flag: FlagRecord) => flag.uf === "AC" && flag.arquivo) : []);
       setLoading(false);
     }).catch((reason) => {
       if (!active) return;
@@ -151,13 +143,9 @@ export default function InteractiveMaps() {
   };
 
   const selectedMunicipality = selected || "";
-  const selectedFlag = municipalFlags.find((flag) => flag.nome.toLocaleLowerCase("pt-BR") === selectedMunicipality.toLocaleLowerCase("pt-BR"));
   const missingFlagFile = MISSING_FLAG_FILES[selectedMunicipality];
-  const selectedFlagUrl = selectedFlag?.arquivo
-    ? `${FLAGS_BASE_URL}${selectedFlag.arquivo}`
-    : missingFlagFile ? commonsFileUrl(missingFlagFile) : null;
-  const selectedFlagSource = selectedFlag?.fonte?.pagina
-    || (missingFlagFile ? commonsPageUrl(missingFlagFile) : null);
+  const selectedFlagUrl = missingFlagFile ? commonsFileUrl(missingFlagFile) : null;
+  const selectedFlagSource = missingFlagFile ? commonsPageUrl(missingFlagFile) : null;
   const openMunicipality = (name: string) => {
     if (!names.includes(name)) return;
     window.location.href = `/consulta?scope=municipio&municipio=${encodeURIComponent(name)}&office=prefeito`;
