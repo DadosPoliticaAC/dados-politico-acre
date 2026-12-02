@@ -10,7 +10,8 @@ type Contract = { id: string; sphere: string; municipality_id: number | null; ag
 type Appointed = { id: string; agency: string; position_title: string; sphere: string; municipality_id: number | null; quantity: number; monthly_cost: number; reference_month: string; source_name: string | null; source_url: string | null; notes: string | null };
 type PersonnelMovement = { id: string; sphere: string; municipality_id: number | null; agency: string; movement_type: string; movement_date: string; quantity: number; estimated_monthly_impact: number | null; source_name: string | null; source_url: string | null; verified: boolean };
 type SalaryScale = { id: string; agency: string; sphere: string; job_group: string; symbol: string; monthly_base_salary: number; effective_from: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
-type PositionFramework = { id: string; position_title: string; position_type: string; authorized_quantity: number; legal_monthly_reference_amount: number | null; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
+type PositionFramework = { id: string; position_title: string; position_type: string; authorized_quantity: number; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
+type MunicipalPositionFramework = { id: string; municipality_id: number; agency: string; position_title: string; position_type: string; authorized_quantity: number; legal_monthly_reference_amount: number | null; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
 type SalaryRule = { id: string; rule_code: string; rule_name: string; calculation_base: string; rate_percent: number | null; fixed_amount: number | null; effective_from: string; legal_basis: string; source_url: string; description: string; verified: boolean };
 
 const spheres: Record<string,string> = { municipal: "Municipal", state: "Estadual", federal: "Federal" };
@@ -25,6 +26,7 @@ export default function FiscalizacaoPage() {
   const [personnelMovements,setPersonnelMovements] = useState<PersonnelMovement[]>([]);
   const [salaryScales,setSalaryScales] = useState<SalaryScale[]>([]);
   const [framework,setFramework] = useState<PositionFramework[]>([]);
+  const [municipalFrameworkRows,setMunicipalFrameworkRows] = useState<MunicipalPositionFramework[]>([]);
   const [salaryRules,setSalaryRules] = useState<SalaryRule[]>([]);
   const [sphere,setSphere] = useState("all");
   const [municipality,setMunicipality] = useState("all");
@@ -34,18 +36,19 @@ export default function FiscalizacaoPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [m,e,c,a,s,p,r,pm] = await Promise.all([
+      const [m,e,c,a,s,p,r,pm,mp] = await Promise.all([
         supabase.from("municipalities").select("id,name").order("name"),
         supabase.from("public_expenses").select("id,description,sphere,municipality_id,amount,reference_date,source_name,source_url,verified,notes").order("reference_date",{ascending:false}).limit(1500),
         supabase.from("public_contracts").select("id,sphere,municipality_id,agency,contract_number,object,supplier,contract_value,signed_at,end_date,status,source_name,source_url,verified").order("signed_at",{ascending:false}).limit(1500),
         supabase.from("appointed_positions").select("id,agency,position_title,sphere,municipality_id,quantity,monthly_cost,reference_month,source_name,source_url,notes").order("reference_month",{ascending:false}).limit(1500),
         supabase.from("public_salary_scales").select("id,agency,sphere,job_group,symbol,monthly_base_salary,effective_from,source_name,source_url,notes,verified").order("job_group").order("symbol"),
-        supabase.from("public_position_frameworks").select("id,position_title,position_type,authorized_quantity,legal_monthly_reference_amount,reference_date,source_name,source_url,notes,verified").order("position_title"),
+        supabase.from("public_position_frameworks").select("id,position_title,position_type,authorized_quantity,reference_date,source_name,source_url,notes,verified").order("position_title"),
         supabase.from("public_salary_rules").select("id,rule_code,rule_name,calculation_base,rate_percent,fixed_amount,effective_from,legal_basis,source_url,description,verified").order("rule_name"),
         supabase.from("personnel_movements").select("id,sphere,municipality_id,agency,movement_type,movement_date,quantity,estimated_monthly_impact,source_name,source_url,verified").order("movement_date",{ascending:false}).limit(1000),
+        supabase.from("municipal_position_frameworks").select("id,municipality_id,agency,position_title,position_type,authorized_quantity,legal_monthly_reference_amount,reference_date,source_name,source_url,notes,verified").order("position_title"),
       ]);
       if (!active) return;
-      const failed = [m.error,e.error,c.error,a.error,s.error,p.error,r.error,pm.error].find(Boolean);
+      const failed = [m.error,e.error,c.error,a.error,s.error,p.error,r.error,pm.error,mp.error].find(Boolean);
       if (failed) setError("Não foi possível carregar todos os módulos de fiscalização. "+failed.message);
       else {
         setMunicipalities((m.data || []) as Municipality[]);
@@ -53,6 +56,7 @@ export default function FiscalizacaoPage() {
         setContracts((c.data || []) as Contract[]);
         setAppointed((a.data || []) as Appointed[]);
         setPersonnelMovements((pm.data || []) as PersonnelMovement[]);
+        setMunicipalFrameworkRows((mp.data || []) as MunicipalPositionFramework[]);
         setSalaryScales((s.data || []) as SalaryScale[]);
         setFramework((p.data || []) as PositionFramework[]);
         setSalaryRules((r.data || []) as SalaryRule[]);
@@ -71,8 +75,8 @@ export default function FiscalizacaoPage() {
   const filteredContracts = useMemo(()=>contracts.filter(allowed),[contracts,sphere,municipality]);
   const filteredAppointed = useMemo(()=>appointed.filter(allowed),[appointed,sphere,municipality]);
   const filteredPersonnelMovements = useMemo(()=>personnelMovements.filter(allowed),[personnelMovements,sphere,municipality]);
-  const stateFramework = framework.filter(x=>x.sphere === "state");
-  const municipalFramework = framework.filter(x=>x.sphere === "municipal");
+  const stateFramework = framework;
+  const municipalFramework = municipalFrameworkRows.filter(x=>municipality === "all" || String(x.municipality_id) === municipality);
   const municipalFrameworkTotal = municipalFramework.reduce((total,x)=>total+x.authorized_quantity,0);
   const municipalFrameworkMonthlyCost = municipalFramework.reduce((total,x)=>total+x.authorized_quantity*Number(x.legal_monthly_reference_amount||0),0);
   const verifiedExpenses = filteredExpenses.filter(x=>x.verified);
