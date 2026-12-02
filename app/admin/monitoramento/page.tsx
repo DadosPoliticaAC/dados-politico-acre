@@ -22,6 +22,7 @@ export default function MonitoramentoPage() {
   const [action, setAction] = useState({ action_type: "bill", title: "", description: "", protocol_number: "", action_date: "", status: "pending", outcome_date: "", official_url: "", source_agency: "" });
   const [commitment, setCommitment] = useState({ title: "", description: "", status: "not_evaluated", campaign_source_url: "", evidence_url: "", evaluation_notes: "" });
   const [staff, setStaff] = useState({ reference_month: new Date().toISOString().slice(0,7), staff_type: "commissioned", category: "", staff_count: "", monthly_cost: "", source_agency: "", source_url: "" });
+  const [pendingMandates, setPendingMandates] = useState<any[]>([]);
   const [pendingActions, setPendingActions] = useState<any[]>([]);
   const [pendingCommitments, setPendingCommitments] = useState<any[]>([]);
   const [pendingStaff, setPendingStaff] = useState<any[]>([]);
@@ -48,11 +49,13 @@ export default function MonitoramentoPage() {
   }
 
   async function loadPending() {
-    const [a, c, s] = await Promise.all([
+    const [m, a, c, s] = await Promise.all([
+      supabase.from("mandates").select("id,position,sphere,source_name,source_url,politicians(name)").eq("verified", false).order("start_date", { ascending: false }).limit(200),
       supabase.from("political_actions").select("id,title,action_type,official_url,source_agency,politicians(name)").eq("verified", false).order("action_date", { ascending: false }).limit(100),
       supabase.from("politician_commitments").select("id,title,campaign_source_url,evidence_url,politicians(name)").eq("verified", false).limit(100),
       supabase.from("politician_staff_snapshots").select("id,category,reference_month,source_url,source_agency,politicians(name)").eq("verified", false).order("reference_month", { ascending: false }).limit(100)
     ]);
+    setPendingMandates(m.data || []);
     setPendingActions(a.data || []);
     setPendingCommitments(c.data || []);
     setPendingStaff(s.data || []);
@@ -155,13 +158,15 @@ export default function MonitoramentoPage() {
     <section style={card}>
       <h2>Revisão de registros pendentes</h2>
       <p>Confira o documento original antes de marcar qualquer informação como verificada. Registros sem fonte documental acessível devem permanecer pendentes.</p>
+      <h3>Mandatos ({pendingMandates.length})</h3>
+      {pendingMandates.map(item => <article key={item.id} style={{ borderTop: "1px solid #e2e8f0", padding: "12px 0" }}><strong>{item.politicians?.name || "Político não identificado"}</strong><p>{item.position} · {item.sphere} · {item.source_name || "Fonte não identificada"}</p>{item.source_url ? <p><a href={item.source_url} target="_blank" rel="noreferrer">Abrir fonte documental</a></p> : <p>Sem link documental cadastrado.</p>}<button style={button} disabled={saving || !item.source_url || !item.source_name} onClick={() => verifyRecord("mandates", item.id)}>Confirmar conferência do mandato</button></article>)}
       <h3>Ações institucionais ({pendingActions.length})</h3>
       {pendingActions.map(item => <article key={item.id} style={{ borderTop: "1px solid #e2e8f0", padding: "12px 0" }}><strong>{item.title}</strong><p>{item.politicians?.name || "Político não identificado"} · {item.action_type} · {item.source_agency || "Órgão não informado"}</p>{item.official_url ? <p><a href={item.official_url} target="_blank" rel="noreferrer">Abrir documento oficial</a></p> : <p>Sem link oficial cadastrado.</p>}<button style={button} disabled={saving || !item.official_url} onClick={() => verifyRecord("political_actions", item.id)}>Confirmar verificação</button></article>)}
       <h3>Compromissos ({pendingCommitments.length})</h3>
       {pendingCommitments.map(item => <article key={item.id} style={{ borderTop: "1px solid #e2e8f0", padding: "12px 0" }}><strong>{item.title}</strong><p>{item.politicians?.name || "Político não identificado"}</p>{item.campaign_source_url && <p><a href={item.campaign_source_url} target="_blank" rel="noreferrer">Fonte da campanha</a></p>}{item.evidence_url && <p><a href={item.evidence_url} target="_blank" rel="noreferrer">Evidência</a></p>}<button style={button} disabled={saving || (!item.campaign_source_url || !item.evidence_url)} onClick={() => verifyRecord("politician_commitments", item.id)}>Confirmar verificação</button></article>)}
       <h3>Estrutura de pessoal ({pendingStaff.length})</h3>
       {pendingStaff.map(item => <article key={item.id} style={{ borderTop: "1px solid #e2e8f0", padding: "12px 0" }}><strong>{item.category || "Categoria não informada"}</strong><p>{item.politicians?.name || "Político não identificado"} · {item.reference_month} · {item.source_agency || "Órgão não informado"}</p>{item.source_url ? <p><a href={item.source_url} target="_blank" rel="noreferrer">Abrir fonte oficial</a></p> : <p>Sem link oficial cadastrado.</p>}<button style={button} disabled={saving || !item.source_url} onClick={() => verifyRecord("politician_staff_snapshots", item.id)}>Confirmar verificação</button></article>)}
-      {!pendingActions.length && !pendingCommitments.length && !pendingStaff.length && <p>Não há registros pendentes para revisão.</p>}
+      {!pendingMandates.length && !pendingActions.length && !pendingCommitments.length && !pendingStaff.length && <p>Não há registros pendentes para revisão.</p>}
     </section>
 
     <section style={card}>
