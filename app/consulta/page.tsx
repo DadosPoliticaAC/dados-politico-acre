@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { politicianPhoto } from "@/lib/politician-photos";
 
 type MandateRow = {
   id: string;
@@ -168,7 +169,7 @@ export default function ConsultaPage() {
           <div className="politician-grid">
             {initialMayors.filter((item) => normalize(item.municipality) === normalize(municipality)).map((item) => (
               <article className="politician-card" key={item.municipality}>
-                <div className="politician-avatar"><span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span></div>
+                <div className="politician-avatar">{politicianPhoto(item.name) ? <img src={politicianPhoto(item.name)!} alt={"Foto oficial de " + item.name} /> : <span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}</div>
                 <div className="politician-card-body">
                   <span className="politician-office">Prefeito · Municipal</span>
                   <h2>{item.name}</h2>
@@ -184,7 +185,7 @@ export default function ConsultaPage() {
           <div className="politician-grid">
             {initialStateEntries.filter((item) => !office || item.position === office).map((item) => (
               <article className="politician-card" key={item.position + item.name}>
-                <div className="politician-avatar"><span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span></div>
+                <div className="politician-avatar">{politicianPhoto(item.name) ? <img src={politicianPhoto(item.name)!} alt={"Foto oficial de " + item.name} /> : <span>{item.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}</div>
                 <div className="politician-card-body">
                   <span className="politician-office">{item.position === "governador" ? "Governadora · Estadual" : item.position === "senador" ? "Senador · Federal" : "Deputado federal · Federal"}</span>
                   <h2>{item.name}</h2>
@@ -205,7 +206,7 @@ export default function ConsultaPage() {
           <div className="politician-grid">
             {filtered.map((row) => row.politicians && <Link className="politician-card" href={`/politico/${row.politicians.id}`} key={row.id}>
               <div className="politician-avatar">
-                {row.politicians.photo_url ? <img src={row.politicians.photo_url} alt={row.politicians.name} /> : <span>{row.politicians.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}
+                {politicianPhoto(row.politicians.name, row.politicians.photo_url) ? <img src={politicianPhoto(row.politicians.name, row.politicians.photo_url)!} alt={"Foto oficial de " + row.politicians.name} /> : <span>{row.politicians.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}
               </div>
               <div className="politician-card-body">
                 <span className="politician-office">{row.position} · {labels[row.sphere] || row.sphere}</span>
