@@ -8,6 +8,7 @@ type Municipality = { id: number; name: string };
 type Expense = { id: string; description: string; sphere: string; municipality_id: number | null; amount: number; reference_date: string; source_name: string | null; source_url: string | null; verified: boolean; notes: string | null };
 type Contract = { id: string; sphere: string; municipality_id: number | null; agency: string; contract_number: string | null; object: string; supplier: string | null; contract_value: number | null; signed_at: string | null; end_date: string | null; status: string | null; source_name: string | null; source_url: string | null; verified: boolean };
 type Appointed = { id: string; agency: string; position_title: string; sphere: string; municipality_id: number | null; quantity: number; monthly_cost: number; reference_month: string; source_name: string | null; source_url: string | null; notes: string | null };
+type SalaryScale = { id: string; agency: string; sphere: string; job_group: string; symbol: string; monthly_base_salary: number; effective_from: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
 
 const spheres: Record<string,string> = { municipal: "Municipal", state: "Estadual", federal: "Federal" };
 const money = (v: number | null) => v === null ? "Não informado" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -18,6 +19,7 @@ export default function FiscalizacaoPage() {
   const [expenses,setExpenses] = useState<Expense[]>([]);
   const [contracts,setContracts] = useState<Contract[]>([]);
   const [appointed,setAppointed] = useState<Appointed[]>([]);
+  const [salaryScales,setSalaryScales] = useState<SalaryScale[]>([]);
   const [sphere,setSphere] = useState("all");
   const [municipality,setMunicipality] = useState("all");
   const [loading,setLoading] = useState(true);
@@ -26,20 +28,22 @@ export default function FiscalizacaoPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [m,e,c,a] = await Promise.all([
+      const [m,e,c,a,s] = await Promise.all([
         supabase.from("municipalities").select("id,name").order("name"),
         supabase.from("public_expenses").select("id,description,sphere,municipality_id,amount,reference_date,source_name,source_url,verified,notes").order("reference_date",{ascending:false}).limit(1500),
         supabase.from("public_contracts").select("id,sphere,municipality_id,agency,contract_number,object,supplier,contract_value,signed_at,end_date,status,source_name,source_url,verified").order("signed_at",{ascending:false}).limit(1500),
         supabase.from("appointed_positions").select("id,agency,position_title,sphere,municipality_id,quantity,monthly_cost,reference_month,source_name,source_url,notes").order("reference_month",{ascending:false}).limit(1500),
+        supabase.from("public_salary_scales").select("id,agency,sphere,job_group,symbol,monthly_base_salary,effective_from,source_name,source_url,notes,verified").order("job_group").order("symbol"),
       ]);
       if (!active) return;
-      const failed = [m.error,e.error,c.error,a.error].find(Boolean);
+      const failed = [m.error,e.error,c.error,a.error,s.error].find(Boolean);
       if (failed) setError("Não foi possível carregar todos os módulos de fiscalização. "+failed.message);
       else {
         setMunicipalities((m.data || []) as Municipality[]);
         setExpenses((e.data || []) as Expense[]);
         setContracts((c.data || []) as Contract[]);
         setAppointed((a.data || []) as Appointed[]);
+        setSalaryScales((s.data || []) as SalaryScale[]);
       }
       setLoading(false);
     }
@@ -92,6 +96,26 @@ export default function FiscalizacaoPage() {
         {filteredContracts.length===0 ? <div className="directory-empty"><strong>Nenhum contrato cadastrado neste recorte.</strong><p>A ausência de registro nesta plataforma não significa que o órgão não tenha contratos vigentes.</p></div> :
           filteredContracts.map(x=><article className="profile-record" key={x.id}><div><strong>{x.object}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>{x.contract_number ? "Contrato "+x.contract_number+" · " : ""}{x.supplier||"Fornecedor não informado"} · Assinatura: {date(x.signed_at)} · Término: {date(x.end_date)}</small><small>{x.status||"Situação não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Abrir documento de origem</a>}</div><div className="staff-values"><b>{money(x.contract_value)}</b></div></article>)
         }
+      </div>
+
+      <div className="profile-section">
+        <h2>Tabela remuneratória legal da ALEAC</h2>
+        <p className="directory-intro">Valores mensais previstos no Anexo IV da Lei Estadual nº 4.820/2026, com efeitos financeiros a partir de 1º de agosto de 2026. Esta tabela mostra o valor legal por simbologia; não informa quantos cargos estão ocupados nem o gasto efetivamente pago.</p>
+        {salaryScales.length === 0 ? <div className="directory-empty"><strong>Tabela legal ainda não carregada.</strong></div> :
+          <div className="directory-list">
+            {salaryScales.map(x => <article className="profile-record" key={x.id}>
+              <div>
+                <strong>{x.job_group} · {x.symbol}</strong>
+                <p>{x.source_name} · Vigência: {date(x.effective_from)}</p>
+                <small>{x.verified ? "Texto legal conferido" : "Conferência pendente"} · Valor-base mensal da simbologia</small>
+                {x.notes && <small>{x.notes}</small>}
+                <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei oficial ↗</a>
+              </div>
+              <div className="staff-values"><b>{money(x.monthly_base_salary)}</b></div>
+            </article>)}
+          </div>
+        }
+        <p className="directory-note">Os valores não devem ser multiplicados por um quantitativo presumido. O total efetivamente gasto depende da distribuição de cargos e funções, da ocupação em cada mês e das opções remuneratórias previstas na legislação.</p>
       </div>
 
       <div className="profile-section">
