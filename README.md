@@ -37,6 +37,7 @@ Plataforma independente para organizar, consultar e fiscalizar informações pú
 - O contrato nº 050/2026 foi corrigido com base em termo de retificação que atribui a contratação à Secretaria Municipal de Educação.
 - O contrato nº 053/2026 contém divergência interna entre prazo de seis meses e referência a cinco anos; o nº 056/2026 tem subtotal visível de R$ 4.013,50, mas o valor global completo não foi confirmado.
 - Cruzeiro do Sul publicou o Decreto nº 371/2026, com efeitos em 01/12/2026, determinando exoneração geral dos ocupantes de cargos em comissão e revogação de funções gratificadas e de confiança. O quantitativo atingido e a economia financeira ainda não foram apurados; não são presumidos a partir do decreto.
+- A cobertura da notificação do TCE no processo nº 150.069 reporta DTP de 60,72% da RCL ajustada no 1º quadrimestre de 2026, com possível revisão para 61,86%, ante o limite de 54%. Os percentuais permanecem identificados como informação reportada, pendente de conferência do inteiro teor e da memória de cálculo. A Prefeitura declarou que equipes técnicas e serviços essenciais seriam reconduzidos, de modo que exoneração formal não é tratada como redução permanente de quadro ou economia comprovada.
 - A importação de folhas e a apuração de quantitativos efetivamente ocupados de cargos comissionados ainda dependem de validação e agregação de bases oficiais. O portal não replica fichas nominais de servidores.
 
 ## Execução local
