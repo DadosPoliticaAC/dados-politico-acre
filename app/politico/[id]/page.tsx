@@ -35,19 +35,24 @@ export default function PoliticianProfilePage() {
   const [commitments,setCommitments] = useState<Commitment[]>([]);
   const [staff,setStaff] = useState<Staff[]>([]);
   const [ratingSummary,setRatingSummary] = useState<RatingSummary|null>(null);
+  const [userId,setUserId] = useState<string|null>(null);
+  const [myScore,setMyScore] = useState("");
+  const [ratingMessage,setRatingMessage] = useState("");
+  const [savingRating,setSavingRating] = useState(false);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
 
   useEffect(() => {
     let active = true;
     async function load() {
-      const [p,m,a,c,s,rating] = await Promise.all([
+      const [p,m,a,c,s,rating,user] = await Promise.all([
         supabase.from("politicians").select("id,name,photo_url,biography").eq("id",id).maybeSingle(),
         supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,source_name,source_url,source_checked_at,verified,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
         supabase.from("politician_commitments").select("id,title,description,status,campaign_source_url,evidence_url,evaluation_notes,verified,source_checked_at").eq("politician_id",id),
         supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,collected_at").eq("politician_id",id).order("reference_month",{ascending:false}),
-        supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle()
+        supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle(),
+        supabase.auth.getUser()
       ]);
       if (!active) return;
       if (p.error || !p.data) setError("Perfil não encontrado ou indisponível.");
@@ -57,12 +62,35 @@ export default function PoliticianProfilePage() {
       setCommitments((c.data || []) as Commitment[]);
       setStaff((s.data || []) as Staff[]);
       setRatingSummary(rating.data as RatingSummary | null);
+      const currentUser = user.data.user;
+      setUserId(currentUser?.id || null);
+      if (currentUser) {
+        const { data: ownRating } = await supabase.from("ratings").select("score").eq("politician_id",id).eq("user_id",currentUser.id).maybeSingle();
+        if (active && ownRating) setMyScore(String(ownRating.score));
+      }
       setLoading(false);
     }
     if (id) load();
     return () => { active = false; };
   },[id]);
 
+
+  async function submitRating() {
+    if (!userId || !myScore) return;
+    setSavingRating(true);
+    setRatingMessage("");
+    const { error } = await supabase.from("ratings").upsert(
+      { politician_id: id, user_id: userId, score: Number(myScore), updated_at: new Date().toISOString() },
+      { onConflict: "politician_id,user_id" }
+    );
+    if (error) setRatingMessage("Não foi possível registrar a avaliação: " + error.message);
+    else {
+      setRatingMessage("Sua avaliação foi registrada. A média pública aparece quando atingir cinco avaliações.");
+      const { data } = await supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle();
+      setRatingSummary(data as RatingSummary | null);
+    }
+    setSavingRating(false);
+  }
 
   const latestStaff = staff.length ? staff[0] : null;
   const staffCount = latestStaff ? staff.filter(x => x.reference_month === latestStaff.reference_month).reduce((sum,x) => sum + (x.staff_count ?? 0), 0) : null;
@@ -119,7 +147,7 @@ export default function PoliticianProfilePage() {
         {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small>{m.source_url && <a className="profile-source-note" href={m.source_url} target="_blank" rel="noreferrer">Fonte: {m.source_name || "documento de referência"} ↗</a>}</div><span className="record-status">{statusNames[m.status] || m.status} · {verification(m.source_checked_at,m.verified)}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
       </section>
 
-      <section className="profile-section"><h2>Avaliação popular</h2><p className="profile-muted">Média das avaliações de usuários autenticados. Para preservar a privacidade, o resultado só aparece após cinco avaliações. Esta nota representa opinião popular, não desempenho institucional comprovado.</p>{ratingSummary ? <div className="profile-metric-grid"><article className="profile-metric"><span>Nota popular média</span><strong>{Number(ratingSummary.average_score).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})}/10</strong><small>{ratingSummary.total_ratings} avaliações registradas</small></article></div> : <p className="profile-note">Ainda não há avaliações suficientes para publicar uma média. São necessárias pelo menos cinco avaliações.</p>}<p className="profile-note"><Link href="/login">Acesse sua conta</Link> para participar da avaliação popular quando o módulo de votação estiver disponível.</p></section>
+      <section className="profile-section"><h2>Avaliação popular</h2><p className="profile-muted">Média das avaliações de usuários autenticados. Para preservar a privacidade, o resultado só aparece após cinco avaliações. Esta nota representa opinião popular, não desempenho institucional comprovado.</p>{ratingSummary ? <div className="profile-metric-grid"><article className="profile-metric"><span>Nota popular média</span><strong>{Number(ratingSummary.average_score).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})}/10</strong><small>{ratingSummary.total_ratings} avaliações registradas</small></article></div> : <p className="profile-note">Ainda não há avaliações suficientes para publicar uma média. São necessárias pelo menos cinco avaliações.</p>}{userId ? <div className="rating-form"><label htmlFor="popular-score">Sua nota (0 a 10)</label><select id="popular-score" value={myScore} onChange={event=>setMyScore(event.target.value)}><option value="">Selecione uma nota</option>{Array.from({length:11},(_,score)=><option key={score} value={score}>{score}</option>)}</select><button type="button" disabled={!myScore || savingRating} onClick={submitRating}>{savingRating ? "Registrando…" : myScore ? "Enviar ou atualizar avaliação" : "Selecione uma nota"}</button>{ratingMessage && <p role="status">{ratingMessage}</p>}<small>É permitida uma avaliação por conta para cada político. Você pode atualizar sua nota.</small></div> : <p className="profile-note"><Link href="/login">Entre na sua conta</Link> para avaliar este político. É permitido um voto por conta.</p>}</section>
 
       <section className="profile-section"><h2>Biografia e histórico político</h2><p className="profile-description">{person.biography || "Biografia ainda não cadastrada."}</p></section>
 
