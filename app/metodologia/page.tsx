@@ -122,8 +122,13 @@ const sources = [
   },
   {
     title: "Prefeitura de Cruzeiro do Sul — Portal do Servidor",
-    detail: "Atalhos oficiais para contracheque, pagamentos, despesas com pessoal, planos de carreira e estatuto do servidor.",
+    detail: "Atalhos oficiais para contracheque, calendário de pagamentos, PCCR por carreira, estatuto, afastamentos e informações de diárias, pessoal e folha. O cadastro nominal de servidores não é replicado pela plataforma.",
     url: "https://www.cruzeirodosul.ac.gov.br/paginas/portal-do-servidor"
+  },
+  {
+    title: "Prefeitura de Cruzeiro do Sul — Licitações, contratos e fiscais",
+    detail: "Página oficial que reúne editais, processos licitatórios, extratos e contratos integrais, atas de registro de preços, termos aditivos, adjudicação, homologação e acesso ao LICON. A fonte está catalogada; contratos ainda precisam ser importados e conferidos individualmente.",
+    url: "https://www.cruzeirodosul.ac.gov.br/paginas/licita%C3%A7%C3%B5es"
   },
   {
     title: "Prefeitura de Rio Branco — Portal da Transparência",
