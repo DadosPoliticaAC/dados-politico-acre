@@ -10,6 +10,7 @@ type Contract = { id: string; sphere: string; municipality_id: number | null; ag
 type Appointed = { id: string; agency: string; position_title: string; sphere: string; municipality_id: number | null; quantity: number; monthly_cost: number; reference_month: string; source_name: string | null; source_url: string | null; notes: string | null };
 type SalaryScale = { id: string; agency: string; sphere: string; job_group: string; symbol: string; monthly_base_salary: number; effective_from: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
 type PositionFramework = { id: string; position_title: string; position_type: string; authorized_quantity: number; reference_date: string; source_name: string; source_url: string; notes: string | null; verified: boolean };
+type SalaryRule = { id: string; rule_code: string; rule_name: string; calculation_base: string; rate_percent: number | null; fixed_amount: number | null; effective_from: string; legal_basis: string; source_url: string; description: string; verified: boolean };
 
 const spheres: Record<string,string> = { municipal: "Municipal", state: "Estadual", federal: "Federal" };
 const money = (v: number | null) => v === null ? "Não informado" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -22,6 +23,7 @@ export default function FiscalizacaoPage() {
   const [appointed,setAppointed] = useState<Appointed[]>([]);
   const [salaryScales,setSalaryScales] = useState<SalaryScale[]>([]);
   const [framework,setFramework] = useState<PositionFramework[]>([]);
+  const [salaryRules,setSalaryRules] = useState<SalaryRule[]>([]);
   const [sphere,setSphere] = useState("all");
   const [municipality,setMunicipality] = useState("all");
   const [loading,setLoading] = useState(true);
@@ -30,16 +32,17 @@ export default function FiscalizacaoPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [m,e,c,a,s,p] = await Promise.all([
+      const [m,e,c,a,s,p,r] = await Promise.all([
         supabase.from("municipalities").select("id,name").order("name"),
         supabase.from("public_expenses").select("id,description,sphere,municipality_id,amount,reference_date,source_name,source_url,verified,notes").order("reference_date",{ascending:false}).limit(1500),
         supabase.from("public_contracts").select("id,sphere,municipality_id,agency,contract_number,object,supplier,contract_value,signed_at,end_date,status,source_name,source_url,verified").order("signed_at",{ascending:false}).limit(1500),
         supabase.from("appointed_positions").select("id,agency,position_title,sphere,municipality_id,quantity,monthly_cost,reference_month,source_name,source_url,notes").order("reference_month",{ascending:false}).limit(1500),
         supabase.from("public_salary_scales").select("id,agency,sphere,job_group,symbol,monthly_base_salary,effective_from,source_name,source_url,notes,verified").order("job_group").order("symbol"),
         supabase.from("public_position_frameworks").select("id,position_title,position_type,authorized_quantity,reference_date,source_name,source_url,notes,verified").order("position_title"),
+        supabase.from("public_salary_rules").select("id,rule_code,rule_name,calculation_base,rate_percent,fixed_amount,effective_from,legal_basis,source_url,description,verified").order("rule_name"),
       ]);
       if (!active) return;
-      const failed = [m.error,e.error,c.error,a.error,s.error,p.error].find(Boolean);
+      const failed = [m.error,e.error,c.error,a.error,s.error,p.error,r.error].find(Boolean);
       if (failed) setError("Não foi possível carregar todos os módulos de fiscalização. "+failed.message);
       else {
         setMunicipalities((m.data || []) as Municipality[]);
@@ -48,6 +51,7 @@ export default function FiscalizacaoPage() {
         setAppointed((a.data || []) as Appointed[]);
         setSalaryScales((s.data || []) as SalaryScale[]);
         setFramework((p.data || []) as PositionFramework[]);
+        setSalaryRules((r.data || []) as SalaryRule[]);
       }
       setLoading(false);
     }
@@ -130,7 +134,7 @@ export default function FiscalizacaoPage() {
               <div>
                 <strong>{x.job_group} · {x.symbol}</strong>
                 <p>{x.source_name} · Vigência: {date(x.effective_from)}</p>
-                <small>{x.verified ? "Texto legal conferido" : "Conferência pendente"} · Valor-base mensal da simbologia</small>
+                <small>{x.verified ? "Texto legal conferido" : "Conferência pendente"} · {x.source_name.includes("Anexo III") ? "Vencimento básico por carreira, classe e padrão" : "Vencimento de cargo em comissão/função gratificada"}</small>
                 {x.notes && <small>{x.notes}</small>}
                 <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei oficial ↗</a>
               </div>
@@ -139,6 +143,26 @@ export default function FiscalizacaoPage() {
           </div>
         }
         <p className="directory-note">Os valores não devem ser multiplicados por um quantitativo presumido. O total efetivamente gasto depende da distribuição de cargos e funções, da ocupação em cada mês e das opções remuneratórias previstas na legislação.</p>
+      </div>
+
+      <div className="profile-section">
+        <h2>Gratificações e adicionais previstos em lei</h2>
+        <p className="directory-intro">Regras legais de cálculo da remuneração. São condições e percentuais normativos, não valores automaticamente pagos a todos os servidores.</p>
+        {salaryRules.length === 0 ? <div className="directory-empty"><strong>Regras legais ainda não carregadas.</strong></div> :
+          <div className="directory-list">
+            {salaryRules.map(x => <article className="profile-record" key={x.id}>
+              <div>
+                <strong>{x.rule_name}</strong>
+                <p>{x.legal_basis} · Vigência: {date(x.effective_from)}</p>
+                <small>{x.calculation_base}</small>
+                <p>{x.description}</p>
+                <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei oficial ↗</a>
+              </div>
+              <div className="staff-values"><b>{x.rate_percent === null ? money(x.fixed_amount) : x.rate_percent.toLocaleString("pt-BR") + "%"}</b></div>
+            </article>)}
+          </div>
+        }
+        <p className="directory-note">A GAL, GAL-C, AQ e adicional de férias têm bases, requisitos e períodos de vigência próprios. A plataforma não calcula remuneração individual presumida nem soma vantagens sem conhecer o enquadramento funcional e os requisitos de cada servidor.</p>
       </div>
 
       <div className="profile-section">
