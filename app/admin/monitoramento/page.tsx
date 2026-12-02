@@ -61,7 +61,7 @@ export default function MonitoramentoPage() {
   async function verifyRecord(table: string, id: string) {
     setSaving(true);
     setMessage("");
-    const { error } = await supabase.from(table).update({ verified: true }).eq("id", id);
+    const { error } = await supabase.from(table).update({ verified: true, source_checked_at: new Date().toISOString() }).eq("id", id);
     if (error) setMessage("Não foi possível verificar o registro: " + error.message);
     else {
       setMessage("Registro marcado como verificado. A fonte deve permanecer acessível para conferência pública.");
