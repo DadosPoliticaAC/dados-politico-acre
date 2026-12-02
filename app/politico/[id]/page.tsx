@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { politicianPhoto } from "@/lib/politician-photos";
 
 type Politician = { id: string; name: string; photo_url: string | null; biography: string | null };
-type Mandate = { id: string; position: string; sphere: string; start_date: string | null; end_date: string | null; status: string; municipalities: { name: string } | null; parties: { acronym: string } | null };
+type Mandate = { id: string; position: string; sphere: string; start_date: string | null; end_date: string | null; status: string; source_name: string | null; source_url: string | null; source_checked_at: string | null; verified: boolean; municipalities: { name: string } | null; parties: { acronym: string } | null };
 type Action = { id: string; action_type: string; title: string; description: string | null; protocol_number: string | null; action_date: string | null; status: string | null; outcome_date: string | null; official_url: string | null; source_agency: string | null; verified: boolean; source_checked_at: string | null };
 type Commitment = { id: string; title: string; description: string | null; status: string; campaign_source_url: string | null; evidence_url: string | null; evaluation_notes: string | null; verified: boolean; source_checked_at: string | null };
 type Staff = { id: string; reference_month: string; staff_type: string; category: string | null; staff_count: number | null; monthly_cost: number | null; source_agency: string | null; source_url: string | null; verified: boolean; collected_at: string | null };
@@ -41,7 +41,7 @@ export default function PoliticianProfilePage() {
     async function load() {
       const [p,m,a,c,s] = await Promise.all([
         supabase.from("politicians").select("id,name,photo_url,biography").eq("id",id).maybeSingle(),
-        supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
+        supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,source_name,source_url,source_checked_at,verified,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
         supabase.from("politician_commitments").select("id,title,description,status,campaign_source_url,evidence_url,evaluation_notes,verified,source_checked_at").eq("politician_id",id),
         supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,collected_at").eq("politician_id",id).order("reference_month",{ascending:false})
@@ -102,7 +102,7 @@ export default function PoliticianProfilePage() {
       </section>
 
       <section className="profile-section"><h2>Histórico de mandatos</h2>
-        {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small></div><span className="record-status">{statusNames[m.status] || m.status}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
+        {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small>{m.source_url && <a className="profile-source-note" href={m.source_url} target="_blank" rel="noreferrer">Fonte: {m.source_name || "documento de referência"} ↗</a>}</div><span className="record-status">{statusNames[m.status] || m.status} · {verification(m.source_checked_at,m.verified)}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
       </section>
 
       <section className="profile-section"><h2>Biografia e histórico político</h2><p className="profile-description">{person.biography || "Biografia ainda não cadastrada."}</p></section>
