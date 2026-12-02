@@ -95,7 +95,7 @@ export default function Home() {
               </div>
             )}
           </div>
-          <p className="hero-note">Independente de partidos. Dados acompanhados de fontes e critérios.</p>
+          <p className="hero-note">Independente de partidos. Fontes identificadas e registros em conferência.</p>
         </div>
       </section>
 
