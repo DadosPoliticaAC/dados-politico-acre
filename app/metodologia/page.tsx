@@ -20,8 +20,8 @@ const principles = [
     body: "A avaliação popular é opinião dos usuários e não constitui indicador oficial de desempenho. A média pública só é exibida quando houver pelo menos cinco avaliações, sem divulgar a identidade dos participantes."
   },
   {
-    title: "Dados de pessoal e gastos",
-    body: "Informações sobre cargos em comissão, gabinetes e custos devem ser apresentadas de forma agregada, com período de referência e fonte pública. Dados ausentes não são tratados como zero. Remuneração individual publicada pelo órgão não será replicada como cadastro nominal nesta plataforma."
+    title: "Remuneração, equipe e despesas do mandato",
+    body: "Os dados são organizados por político e mandato. A ficha individual pode exibir subsídio/remuneração bruta e líquida, verbas indenizatórias, equipe de gabinete com nome, cargo e remuneração quando esses dados estiverem publicados oficialmente, quantitativos de comissionados e custo mensal, além de despesas individualizadas do gabinete. Cada registro deve informar competência, órgão, documento, URL e situação de conferência. Somente dados funcionais já divulgados oficialmente serão reproduzidos; dados ausentes não são tratados como zero e despesas gerais do órgão não são atribuídas ao parlamentar sem vínculo documental."
   },
   {
     title: "Correções e atualização",
