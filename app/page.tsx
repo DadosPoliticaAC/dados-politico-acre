@@ -64,10 +64,10 @@ export default function Home() {
       </div>
 
       <header className="header wrap">
-        <a className="brand" href="#inicio" aria-label="Banco de Dados Políticos AC - início">
+        <a className="brand" href="#inicio" aria-label="Meu político favorito - início">
           <span className="brand-mark"><BananaBunch /></span>
           <span className="brand-copy">
-            <strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong>
+            <strong>MEU <b>POLÍTICO FAVORITO</b></strong>
             <small>TRANSPARÊNCIA E CONTROLE CIDADÃO</small>
           </span>
         </a>
@@ -214,7 +214,7 @@ export default function Home() {
           <div>
             <span className="section-kicker light">SOBRE O PROJETO</span>
             <h2>Independente de partidos.<br /><em>Comprometido com o Acre.</em></h2>
-            <p>O Banco de Dados Políticos AC é uma iniciativa independente de transparência e acompanhamento dos mandatos políticos no Acre. Não possui vínculo partidário ou institucional. Seu objetivo é organizar informações públicas, facilitar comparações e fortalecer o controle social.</p>
+            <p>O Meu político favorito é uma iniciativa independente de transparência e acompanhamento dos mandatos políticos no Acre. Não possui vínculo partidário ou institucional. Seu objetivo é organizar informações públicas, facilitar comparações e fortalecer o controle social.</p>
           </div>
         </div>
       </section>
@@ -222,7 +222,7 @@ export default function Home() {
       <section className="final-cta">
         <div className="wrap final-inner">
           <div>
-            <span className="section-kicker">BANCO DE DADOS POLÍTICOS AC</span>
+            <span className="section-kicker">MEU POLÍTICO FAVORITO</span>
             <h2>Conhecimento público<br />para fiscalização cidadã.</h2>
           </div>
           <p>Consulte os representantes por município, cargo e esfera de governo. A base será ampliada progressivamente, com fontes e critérios disponíveis para conferência.</p>
@@ -233,7 +233,7 @@ export default function Home() {
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href="#inicio">
             <span className="brand-mark"><BananaBunch /></span>
-            <span className="brand-copy"><strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong><small>TRANSPARÊNCIA E CONTROLE CIDADÃO</small></span>
+            <span className="brand-copy"><strong>MEU <b>POLÍTICO FAVORITO</b></strong><small>TRANSPARÊNCIA E CONTROLE CIDADÃO</small></span>
           </a>
           <p>Projeto independente · Acre, Brasil</p>
           <span className="copyright">© 2026 Banco de Dados Políticos AC</span>
