@@ -42,6 +42,14 @@ Este registro orienta a coleta de dados. A existência de um portal oficial não
 - A página de remuneração estadual informa exportação em PDF, CSV e JSON e apresenta campos como órgão, cargo, lotação, bruto, descontos e líquido. A importação deve filtrar e agregar com cuidado, sem expor dados pessoais desnecessários.
 - O Portal de Transparência estadual esclarece que cobre o Poder Executivo estadual; os demais Poderes e órgãos autônomos possuem portais próprios.
 
+
+## Fonte eleitoral para composição municipal (mandato 2025–2028)
+
+- [TSE — Resultados das Eleições 2024](https://dadosabertos.tse.jus.br/dataset/resultados-2024): conjunto oficial com votação nominal por município/zona e relatório de totalização por UF. É a fonte primária para conferir eleitos e votação. A importação exige filtrar a UF AC, identificar os códigos de município/cargo, validar situação final e conciliar nomes/partidos antes de inserir vereadores. O conjunto de resultados não deve ser confundido com a lista de candidatos: votação nominal isolada não comprova posse, suplência ou exercício atual.
+- [TSE — especificações técnicas da divulgação de resultados 2024](https://www.tse.jus.br/eleicoes/informacoes-tecnicas-sobre-a-divulgacao-de-resultados-2024): documenta os arquivos JSON oficiais e as regras para construção das URLs de divulgação.
+
+A base atual não contém vereadores. A próxima importação municipal deve partir dos dados oficiais do TSE, com validação posterior de diplomação, posse e eventuais substituições nas Câmaras Municipais. Até essa conferência, não apresentar lista de vereadores como composição atual.
+
 ## Próxima etapa de integração
 
 Para cada módulo, identificar e testar a URL real de exportação/API, baixar uma amostra, conferir o dicionário de dados, definir chave e competência, criar rotina idempotente de importação e só então associar os registros aos perfis. Não marcar uma fonte como sincronizada quando apenas sua página inicial ou metadados tiverem sido consultados.
