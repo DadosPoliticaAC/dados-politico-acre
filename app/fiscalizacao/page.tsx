@@ -68,6 +68,7 @@ export default function FiscalizacaoPage() {
   const filteredAppointed = useMemo(()=>appointed.filter(allowed),[appointed,sphere,municipality]);
   const verifiedExpenses = filteredExpenses.filter(x=>x.verified);
   const verifiedContracts = filteredContracts.filter(x=>x.verified);
+  const verifiedContractValue = verifiedContracts.reduce((total,x)=>total + Number(x.contract_value || 0),0);
   const sourcedAppointed = filteredAppointed.filter(x=>Boolean(x.source_url));
   const latestDtp = [...verifiedExpenses].filter(x => x.description.includes("Despesa total com pessoal (DTP)")).sort((a,b) => b.reference_date.localeCompare(a.reference_date))[0] || null;
   const latestDtpLimit = latestDtp ? verifiedExpenses.find(x => x.reference_date === latestDtp.reference_date && x.description.includes("Limite máximo de despesa com pessoal")) : null;
@@ -110,7 +111,7 @@ export default function FiscalizacaoPage() {
 
       <div className="profile-section">
         <h2>Contratos públicos</h2>
-        <p className="directory-intro">Contratos registrados: {filteredContracts.length}. Com fonte marcada como conferida: {verifiedContracts.length}. Os valores exibidos são valores publicados nos extratos contratuais; não representam necessariamente pagamentos realizados. Em contratos sob demanda, a compra pode ser parcial ou não ocorrer integralmente.</p>
+        <p className="directory-intro">Contratos registrados: {filteredContracts.length}. Com fonte marcada como conferida: {verifiedContracts.length}. Valor global publicado dos contratos conferidos neste recorte: <strong>{money(verifiedContractValue)}</strong>. Esse total representa valores contratuais, não pagamentos realizados nem execução financeira. Em contratos sob demanda, a compra pode ser parcial ou não ocorrer integralmente.</p>
         {filteredContracts.length===0 ? <div className="directory-empty"><strong>Nenhum contrato cadastrado neste recorte.</strong><p>A ausência de registro nesta plataforma não significa que o órgão não tenha contratos vigentes.</p></div> :
           filteredContracts.map(x=><article className="profile-record" key={x.id}><div><strong>{x.object}</strong><p>{x.agency} · {spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)}</p><small>{x.contract_number ? "Contrato "+x.contract_number+" · " : ""}{x.supplier||"Fornecedor não informado"} · Assinatura: {date(x.signed_at)} · Término: {date(x.end_date)}</small><small>{x.status||"Situação não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Abrir documento de origem</a>}</div><div className="staff-values"><b>{money(x.contract_value)}</b><small>Valor contratual publicado</small></div></article>)
         }
