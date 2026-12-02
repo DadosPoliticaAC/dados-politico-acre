@@ -156,6 +156,31 @@ const sources = [
     url: "https://www.portoacre.ac.gov.br/paginas/transparencia"
   },
   {
+    title: "Prefeitura de Brasiléia — Portal da Transparência",
+    detail: "Portal oficial municipal com áreas de despesas com pessoal, folhas de pagamento, remuneração, contratos, licitações, contas públicas e dados abertos. A fonte foi catalogada, sem importação automática dos registros.",
+    url: "https://www.brasileia.ac.gov.br/paginas/mapa-do-site"
+  },
+  {
+    title: "Prefeitura de Brasiléia — Dados Abertos e API JSON",
+    detail: "O município informa que as consultas do portal são disponibilizadas por API em formato JSON, sem restrições. A documentação foi identificada e catalogada; a integração e a validação dos registros ainda precisam ser realizadas.",
+    url: "https://www.brasileia.ac.gov.br/paginas/dados-abertos"
+  },
+  {
+    title: "Prefeitura de Sena Madureira — Portal da Transparência",
+    detail: "Portal oficial municipal com consultas de transparência e exportação de arquivos em formatos abertos. A fonte foi catalogada; não significa que os dados tenham sido importados ou conferidos.",
+    url: "https://www.senamadureira.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Tarauacá — Portal da Transparência",
+    detail: "Portal oficial municipal com consultas de receitas, despesas, contas públicas, contratos, licitações e dados abertos. A fonte foi catalogada; não significa que os dados tenham sido importados ou conferidos.",
+    url: "https://www.tarauaca.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Xapuri — Portal da Transparência",
+    detail: "Portal oficial municipal com consultas de contratos, fiscais de contrato, receitas, dados abertos e relatórios fiscais. A fonte foi catalogada; não significa que os dados tenham sido importados ou conferidos.",
+    url: "https://www.xapuri.ac.gov.br/paginas/transparencia"
+  },
+  {
     title: "TRE-AC — resultados das eleições municipais de 2024",
     detail: "Referência oficial para os resultados eleitorais municipais.",
     url: "https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024"
