@@ -26,15 +26,24 @@ const stateInstitutions = [
 
 function BananaBunch({ className = "" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Cacho estilizado de três bananas curvas" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="#173F2A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M27 25 C17 35 12 48 15 61 C18 74 29 82 42 79 C51 77 59 68 64 57 C54 67 44 71 35 67 C25 63 23 52 27 42 C30 35 35 29 41 24 Z" fill="#F5D84A"/>
-        <path d="M38 20 C29 33 27 48 33 62 C39 76 52 82 65 75 C74 70 80 59 81 47 C75 58 66 65 57 64 C47 63 41 54 41 44 C41 35 45 27 51 20 Z" fill="#FFE36A"/>
-        <path d="M49 18 C43 32 44 47 52 59 C60 72 74 75 84 65 C91 58 93 46 90 35 C88 47 82 55 73 57 C63 59 56 51 54 41 C52 32 55 24 60 17 Z" fill="#F2CF3D"/>
-        <path d="M28 25 L25 18 L32 12 L43 14 L49 20" fill="#5B8B3C"/>
-        <path d="M35 67 Q42 72 51 68 M57 64 Q66 67 75 59" fill="none" stroke="#D2A91E" strokeWidth="1.5"/>
-        <path d="M15 61 L12 64 M84 65 L89 68 M49 20 L52 15" fill="none"/>
-      </g>
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Ícone de uma banana amarela" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bananaSkin" x1="0" y1="0" x2="0.9" y2="1">
+          <stop offset="0" stopColor="#FFF27A" />
+          <stop offset="0.48" stopColor="#FFD92F" />
+          <stop offset="1" stopColor="#E9A91B" />
+        </linearGradient>
+        <linearGradient id="bananaLight" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#FFF8B5" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#FFF8B5" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M16 18 C19 15 23 14 27 15 C35 37 48 54 66 62 C74 66 82 66 89 62 C88 68 84 74 78 78 C65 87 47 82 33 70 C19 58 10 39 10 25 C10 22 12 19 16 18 Z" fill="url(#bananaSkin)" stroke="#8D6817" strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M17 22 C22 43 38 65 57 74 C65 78 74 78 81 73 C72 83 58 82 45 74 C28 63 15 42 13 27 C13 24 14 22 17 22 Z" fill="url(#bananaLight)" />
+      <path d="M15 19 L11 13 L15 9 L21 14 L25 15 L24 20 Z" fill="#557A32" stroke="#365126" strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M87 61 L93 59 L95 64 L90 69 L85 70 Z" fill="#6D4725" stroke="#4B351F" strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M23 27 C30 46 44 61 61 68" fill="none" stroke="#FFF9C8" strokeWidth="2.6" strokeLinecap="round" opacity="0.75"/>
+      <path d="M35 69 C47 80 65 84 77 76" fill="none" stroke="#C88B16" strokeWidth="1.3" strokeLinecap="round" opacity="0.7"/>
     </svg>
   );
 }
