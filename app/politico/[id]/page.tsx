@@ -11,6 +11,9 @@ type Mandate = { id: string; position: string; sphere: string; start_date: strin
 type Action = { id: string; action_type: string; title: string; description: string | null; protocol_number: string | null; action_date: string | null; status: string | null; outcome_date: string | null; official_url: string | null; source_agency: string | null; verified: boolean; source_checked_at: string | null };
 type Commitment = { id: string; title: string; description: string | null; status: string; campaign_source_url: string | null; evidence_url: string | null; evaluation_notes: string | null; verified: boolean; source_checked_at: string | null };
 type Staff = { id: string; reference_month: string; staff_type: string; category: string | null; staff_count: number | null; monthly_cost: number | null; source_agency: string | null; source_url: string | null; verified: boolean; collected_at: string | null };
+type Compensation = { id: string; reference_month: string; compensation_type: string; gross_monthly: number | null; net_monthly: number | null; allowances_monthly: number | null; other_payments_monthly: number | null; source_agency: string | null; source_url: string; source_document: string | null; verified: boolean; notes: string | null };
+type LegislativeStaffMember = { id: string; full_name: string; position_title: string; employment_type: string | null; gross_monthly: number | null; net_monthly: number | null; reference_month: string; appointment_date: string | null; termination_date: string | null; source_agency: string | null; source_url: string; verified: boolean };
+type LegislativeExpense = { id: string; category: string; description: string | null; amount: number; expense_date: string; official_record_id: string | null; source_name: string | null; source_url: string | null; verified: boolean };
 type RatingSummary = { average_score: number; total_ratings: number };
 
 const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Lei", request:"Requerimento", indication:"Indicação", motion:"Moção", vote:"Votação", speech:"Pronunciamento", attendance:"Presença", other:"Outra atividade" };
@@ -34,6 +37,9 @@ export default function PoliticianProfilePage() {
   const [actions,setActions] = useState<Action[]>([]);
   const [commitments,setCommitments] = useState<Commitment[]>([]);
   const [staff,setStaff] = useState<Staff[]>([]);
+  const [compensation,setCompensation] = useState<Compensation[]>([]);
+  const [legislativeStaff,setLegislativeStaff] = useState<LegislativeStaffMember[]>([]);
+  const [legislativeExpenses,setLegislativeExpenses] = useState<LegislativeExpense[]>([]);
   const [ratingSummary,setRatingSummary] = useState<RatingSummary|null>(null);
   const [userId,setUserId] = useState<string|null>(null);
   const [myScore,setMyScore] = useState("");
@@ -45,12 +51,15 @@ export default function PoliticianProfilePage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [p,m,a,c,s,rating,user] = await Promise.all([
+      const [p,m,a,c,s,comp,lsm,le,rating,user] = await Promise.all([
         supabase.from("politicians").select("id,name,photo_url,biography").eq("id",id).maybeSingle(),
         supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,source_name,source_url,source_checked_at,verified,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
         supabase.from("politician_commitments").select("id,title,description,status,campaign_source_url,evidence_url,evaluation_notes,verified,source_checked_at").eq("politician_id",id),
         supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,collected_at").eq("politician_id",id).order("reference_month",{ascending:false}),
+        supabase.from("politician_compensation_snapshots").select("id,reference_month,compensation_type,gross_monthly,net_monthly,allowances_monthly,other_payments_monthly,source_agency,source_url,source_document,verified,notes").eq("politician_id",id).order("reference_month",{ascending:false}),
+        supabase.from("legislative_staff_members").select("id,full_name,position_title,employment_type,gross_monthly,net_monthly,reference_month,appointment_date,termination_date,source_agency,source_url,verified").eq("politician_id",id).order("reference_month",{ascending:false}),
+        supabase.from("legislative_expenses").select("id,category,description,amount,expense_date,official_record_id,source_name,source_url,verified").eq("politician_id",id).order("expense_date",{ascending:false}),
         supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle(),
         supabase.auth.getUser()
       ]);
@@ -61,6 +70,9 @@ export default function PoliticianProfilePage() {
       setActions((a.data || []) as Action[]);
       setCommitments((c.data || []) as Commitment[]);
       setStaff((s.data || []) as Staff[]);
+      setCompensation((comp.data || []) as Compensation[]);
+      setLegislativeStaff((lsm.data || []) as LegislativeStaffMember[]);
+      setLegislativeExpenses((le.data || []) as LegislativeExpense[]);
       setRatingSummary(rating.data as RatingSummary | null);
       const currentUser = user.data.user;
       setUserId(currentUser?.id || null);
@@ -133,7 +145,7 @@ export default function PoliticianProfilePage() {
           <article className="profile-metric"><span>Projetos aprovados</span><strong>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</strong><small>Com situação registrada como aprovada, sancionada ou promulgada</small></article>
           <article className="profile-metric"><span>Projetos em curso</span><strong>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</strong><small>Com situação registrada como em andamento, tramitação, comissão ou pendente</small></article>
           <article className="profile-metric"><span>Taxa de aprovação registrada</span><strong>{performanceRate === null ? "—" : performanceRate + "%"}</strong><small>{decidedProjects ? "Aprovados ÷ projetos com desfecho registrado" : "Sem projetos com desfecho suficiente"}</small></article>
-          <article className="profile-metric"><span>Remuneração do cargo</span><strong>—</strong><small>Valor oficial ainda não cadastrado para este mandato</small></article>
+          <article className="profile-metric"><span>Remuneração bruta do mandato</span><strong>{compensation.length ? money(compensation[0].gross_monthly) : "—"}</strong><small>{compensation[0] ? `${compensation[0].reference_month} · ${compensation[0].compensation_type}` : "Valor oficial ainda não cadastrado"}</small></article>
         </div>
         <div className="profile-chart">
           <h3>Projetos legislativos registrados</h3>
@@ -162,6 +174,18 @@ export default function PoliticianProfilePage() {
       <section className="profile-section"><h2>Estrutura de pessoal e custos agregados</h2>
         {staff.length ? staff.map(s=><article className="profile-record" key={s.id}><div><strong>{s.category || s.staff_type}</strong><p>Referência: {s.reference_month} · Tipo: {s.staff_type}</p><small>{s.source_agency || "Órgão não informado"} · {s.verified ? "Fonte conferida" : "Não verificado"} · Coletado em {s.collected_at ? new Date(s.collected_at).toLocaleDateString("pt-BR") : "data não informada"}</small>{s.source_url && <a className="profile-source-note" href={s.source_url} target="_blank" rel="noreferrer">Consultar fonte: {s.source_agency || "órgão responsável"} ↗</a>}</div><div className="staff-values"><strong>{s.staff_count === null ? "Não informado" : s.staff_count + " pessoas"}</strong><b>{money(s.monthly_cost)}</b></div></article>) : <p className="profile-muted">Dados agregados de pessoal e custos ainda não cadastrados.</p>}
         <p className="profile-note">Esta área apresenta somente quantitativos e valores agregados por categoria. Não publica nomes ou registros individuais de servidores.</p>
+      </section>
+
+      <section className="profile-section"><h2>Remuneração do mandato</h2>
+        {compensation.length ? compensation.map(row=><article className="profile-record" key={row.id}><div><strong>{row.compensation_type}</strong><p>Competência: {row.reference_month}</p><small>{row.source_agency || "Órgão não informado"} · {row.verified ? "Documento conferido" : "Conferência pendente"}</small>{row.source_document && <small>Documento: {row.source_document}</small>}{row.notes && <p>{row.notes}</p>}<a className="profile-source-note" href={row.source_url} target="_blank" rel="noreferrer">Consultar fonte oficial ↗</a></div><div className="staff-values"><strong>Bruto: {money(row.gross_monthly)}</strong><b>Líquido: {money(row.net_monthly)}</b><small>Verbas indenizatórias: {money(row.allowances_monthly)}</small><small>Outros pagamentos: {money(row.other_payments_monthly)}</small></div></article>) : <p className="profile-muted">Remuneração individual do mandato ainda não cadastrada. O valor só será exibido após conferência de ato legal ou folha oficial; não será estimado a partir de tabelas genéricas.</p>}
+      </section>
+
+      <section className="profile-section"><h2>Equipe do gabinete</h2>
+        {legislativeStaff.length ? legislativeStaff.map(row=><article className="profile-record" key={row.id}><div><strong>{row.full_name}</strong><p>{row.position_title} · {row.employment_type || "Vínculo não informado"}</p><small>Competência: {row.reference_month} · {row.verified ? "Fonte conferida" : "Conferência pendente"}</small>{row.appointment_date && <small>Nomeação: {date(row.appointment_date)}</small>}{row.termination_date && <small>Exoneração: {date(row.termination_date)}</small>}<a className="profile-source-note" href={row.source_url} target="_blank" rel="noreferrer">Consultar fonte oficial ↗</a></div><div className="staff-values"><strong>Bruto: {money(row.gross_monthly)}</strong><b>Líquido: {money(row.net_monthly)}</b></div></article>) : <p className="profile-muted">Relação nominal e remuneração da equipe deste gabinete ainda não foram importadas de documento oficial. A ausência de registros não significa gabinete sem servidores.</p>}
+      </section>
+
+      <section className="profile-section"><h2>Despesas do gabinete</h2>
+        {legislativeExpenses.length ? <><div className="profile-metric-grid"><article className="profile-metric"><span>Total dos lançamentos cadastrados</span><strong>{money(legislativeExpenses.reduce((sum,row)=>sum+Number(row.amount||0),0))}</strong><small>{legislativeExpenses.length} lançamento(s) · não representa necessariamente o teto ou o total anual</small></article></div>{legislativeExpenses.map(row=><article className="profile-record" key={row.id}><div><strong>{row.category}</strong><p>{row.description || "Descrição não informada"}</p><small>{date(row.expense_date)} · {row.official_record_id || "Registro oficial não informado"} · {row.verified ? "Conferido" : "Pendente"}</small>{row.source_url && <a className="profile-source-note" href={row.source_url} target="_blank" rel="noreferrer">Consultar comprovante ou fonte oficial ↗</a>}</div><div className="staff-values"><b>{money(Number(row.amount))}</b></div></article>)}</> : <p className="profile-muted">Despesas individualizadas deste gabinete ainda não foram importadas. Gastos gerais do órgão não serão atribuídos ao parlamentar sem vínculo documental.</p>}
       </section>
 
       <p className="directory-note">As informações exibidas dependem dos registros existentes na plataforma. As referências documentais podem ser abertas nos links indicados em cada registro.</p>
