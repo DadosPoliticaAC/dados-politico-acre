@@ -1145,3 +1145,13 @@ select:focus-visible, textarea:focus-visible {
   .map-flag { width: 82px; height: 56px; }
   .map-flag.state-flag { width: 92px; height: 64px; }
 }
+
+.map-flag-source {
+  display: inline-block;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  margin: -5px 0 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
