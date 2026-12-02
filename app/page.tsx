@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import InteractiveMaps from "@/components/InteractiveMaps";
 
 const municipalities = [
   "Acrelândia", "Assis Brasil", "Brasiléia", "Bujari", "Capixaba",
@@ -108,6 +109,8 @@ export default function Home() {
         </div>
         <div className="hero-index">01 <span>/</span> 04</div>
       </section>
+
+      <InteractiveMaps />
 
       <section className="numbers wrap" aria-label="Abrangência do portal">
         <div className="numbers-intro">
