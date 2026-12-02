@@ -22,6 +22,23 @@ const FLAGS_BASE_URL = "https://strategicprojects.github.io/flags-brasil/";
 const FLAGS_MANIFEST_URL = `${FLAGS_BASE_URL}dados/bandeiras.json`;
 const STATE_FLAG_URL = `${FLAGS_BASE_URL}flags/uf/ac.svg`;
 
+// Complemento: somente os oito municípios sem arquivo no manifesto principal.
+// Os arquivos são mantidos no Wikimedia Commons, com suas páginas de origem.
+const MISSING_FLAG_FILES: Record<string, string> = {
+  "Capixaba": "Bandeira de Capixaba.jpg",
+  "Epitaciolândia": "Bandeira de Epitaciolândia.png",
+  "Jordão": "Bandeira de Jordão.jpg",
+  "Manoel Urbano": "Bandeira de Manoel Urbano.png",
+  "Marechal Thaumaturgo": "Bandeira de Marechal Thaumaturgo.gif",
+  "Porto Acre": "Bandeira de Porto Acre.webp",
+  "Santa Rosa do Purus": "Bandeira de Santa Rosa do Purus.jpg",
+  "Tarauacá": "Bandeira de Tarauacá.jpg",
+};
+const commonsFileUrl = (filename: string) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}`;
+const commonsPageUrl = (filename: string) =>
+  `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(filename.replaceAll(" ", "_"))}`;
+
 const names = [
   "Acrelândia", "Assis Brasil", "Brasiléia", "Bujari", "Capixaba",
   "Cruzeiro do Sul", "Epitaciolândia", "Feijó", "Jordão", "Mâncio Lima",
@@ -135,7 +152,12 @@ export default function InteractiveMaps() {
 
   const selectedMunicipality = selected || "";
   const selectedFlag = municipalFlags.find((flag) => flag.nome.toLocaleLowerCase("pt-BR") === selectedMunicipality.toLocaleLowerCase("pt-BR"));
-  const selectedFlagUrl = selectedFlag?.arquivo ? `${FLAGS_BASE_URL}${selectedFlag.arquivo}` : null;
+  const missingFlagFile = MISSING_FLAG_FILES[selectedMunicipality];
+  const selectedFlagUrl = selectedFlag?.arquivo
+    ? `${FLAGS_BASE_URL}${selectedFlag.arquivo}`
+    : missingFlagFile ? commonsFileUrl(missingFlagFile) : null;
+  const selectedFlagSource = selectedFlag?.fonte?.pagina
+    || (missingFlagFile ? commonsPageUrl(missingFlagFile) : null);
   const openMunicipality = (name: string) => {
     if (!names.includes(name)) return;
     window.location.href = `/consulta?scope=municipio&municipio=${encodeURIComponent(name)}&office=prefeito`;
@@ -194,7 +216,8 @@ export default function InteractiveMaps() {
               <>
                 <span className="map-side-kicker">ACRE · 22 MUNICÍPIOS</span>
                 <div className="map-flag-heading">{selectedFlagUrl && <img className="map-flag" src={selectedFlagUrl} alt={`Bandeira de ${selectedMunicipality}`} />}<h3>{selectedMunicipality || "Selecione um município"}</h3></div>
-                <p>{selectedMunicipality ? (selectedFlagUrl ? "Bandeira municipal identificada no catálogo de símbolos municipais. Escolha a administração municipal ou a Câmara de Vereadores." : "A bandeira deste município ainda não consta no catálogo consultado. Escolha a administração municipal ou a Câmara de Vereadores.") : "Toque em uma área do mapa para abrir as opções daquele município."}</p>
+                <p>{selectedMunicipality ? (selectedFlagUrl ? "Bandeira municipal disponível. Escolha a administração municipal ou a Câmara de Vereadores." : "A bandeira deste município ainda não foi localizada. Escolha a administração municipal ou a Câmara de Vereadores.") : "Toque em uma área do mapa para abrir as opções daquele município."}</p>
+                {selectedFlagSource && <a className="map-flag-source" href={selectedFlagSource} target="_blank" rel="noreferrer">Ver origem da bandeira ↗</a>}
                 {selectedMunicipality ? (
                   <div className="map-selected-actions">
                     <a className="map-link-card" href={`/consulta?scope=municipio&municipio=${encodeURIComponent(selectedMunicipality)}&office=prefeito`}><strong>Prefeitura Municipal</strong><span>Prefeito e administração municipal</span><b>Consultar ↗</b></a>
