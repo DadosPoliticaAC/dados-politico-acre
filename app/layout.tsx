@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Banco de Dados Políticos AC | Transparência e fiscalização",
-  description: "Portal independente para consultar, comparar e fiscalizar mandatos políticos no Acre.",
+  title: "Meu político favorito | Transparência e fiscalização",
+  description: "Plataforma independente para acompanhar, comparar e fiscalizar mandatos políticos no Acre.",
 };
 
 export default function RootLayout({
