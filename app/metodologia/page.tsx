@@ -181,6 +181,36 @@ const sources = [
     url: "https://www.xapuri.ac.gov.br/paginas/transparencia"
   },
   {
+    title: "Prefeitura de Assis Brasil — Portal da Transparência",
+    detail: "Portal oficial do Executivo municipal com consultas de transparência e arquivos exportáveis em formatos abertos. A fonte foi catalogada; os dados não foram importados para a base.",
+    url: "https://www.assisbrasil.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Bujari — Portal da Transparência",
+    detail: "Portal oficial com áreas de orçamento, contas públicas, pessoal, folha, contratos, licitações e dados abertos. A fonte foi catalogada; os dados não foram importados para a base.",
+    url: "https://www.bujari.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Capixaba — Portal da Transparência",
+    detail: "Portal oficial com consultas de despesas, receitas, pessoal, folha, contratos, licitações e dados abertos, incluindo exportação de arquivos em formatos abertos. A fonte foi catalogada; os dados não foram importados para a base.",
+    url: "https://www.capixaba.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Mâncio Lima — Portal da Transparência",
+    detail: "Portal oficial do Executivo municipal com consultas de transparência e informações administrativas. A fonte foi catalogada; os dados não foram importados para a base.",
+    url: "https://www.manciolima.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Rodrigues Alves — Portal da Transparência",
+    detail: "Portal oficial com consultas de transparência e arquivos exportáveis em formatos abertos, além de áreas para contratos e serviços ao servidor. A fonte foi catalogada; os dados não foram importados para a base.",
+    url: "https://www.rodriguesalves.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Senador Guiomard — Portal da Transparência",
+    detail: "Portal oficial com consultas de receitas, despesas, contas públicas, relatórios fiscais e arquivos exportáveis em formatos abertos. A fonte foi catalogada; os dados não foram importados para a base.",
+    url: "https://www.senadorguiomard.ac.gov.br/paginas/transparencia"
+  },
+  {
     title: "TRE-AC — resultados das eleições municipais de 2024",
     detail: "Referência oficial para os resultados eleitorais municipais.",
     url: "https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024"
