@@ -32,7 +32,7 @@ Este registro orienta a coleta de dados. A existência de um portal oficial não
 
 ## Estado técnico conhecido e limites atuais
 
-- A base de mandatos contém 58 registros iniciais: 22 municipais, 24 estaduais e 12 federais (8 deputados e 3 senadores, mais 1 governadora; a distribuição por esfera e cargo deve ser lida no banco, não presumida pelo total). Todos possuem URL de referência cadastrada, mas nenhum foi marcado como verificado até a última conferência técnica.
+- A base de mandatos contém 58 registros iniciais: 22 municipais, 25 estaduais (24 deputados e 1 governadora) e 11 federais (8 deputados e 3 senadores). Todos possuem URL de referência cadastrada, mas nenhum foi marcado como verificado até a última conferência técnica.
 - Os 3 registros de sucessão municipal (Acrelândia, Epitaciolândia e Rio Branco) usam, por enquanto, uma referência secundária e exigem conferência em atos oficiais municipais.
 - Não há vereadores cadastrados na base; os 22 registros municipais atuais são prefeitos. Portanto, a cobertura municipal está incompleta.
 - A composição da ALEAC e as filiações partidárias dos deputados estaduais ainda exigem conferência individual em fonte oficial.
