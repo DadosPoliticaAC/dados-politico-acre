@@ -945,22 +945,6 @@ footer {
   font-size: 10px;
   line-height: 1.5;
 }
-.institution-card .institution-link::after {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-left: 9px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-1px);
-  transition: transform 160ms ease;
-}
-
-.institution-card:hover .institution-link::after {
-  transform: rotate(45deg) translate(2px, -3px);
-}
-
 .institution-card b {
   color: var(--green);
   font-size: 9px;
@@ -1313,3 +1297,20 @@ select:focus-visible, textarea:focus-visible {
   .rating-form { grid-template-columns: 1fr; }
   .rating-form button { width: 100%; }
 }
+
+
+.profile-data-charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:22px 0; }
+.profile-data-chart { border:1px solid var(--line); padding:16px; min-width:0; background:#fff; }
+.profile-data-chart-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:16px; }
+.profile-data-chart-heading h3 { color:var(--navy); font-size:13px; margin:0; }
+.profile-data-chart-heading span { color:var(--muted); font-size:9px; white-space:nowrap; }
+.profile-chart-plot { display:flex; gap:10px; height:150px; border-bottom:1px solid var(--line); }
+.profile-chart-axis { display:flex; flex-direction:column; justify-content:space-between; padding:0 0 20px; color:var(--muted); font-size:9px; }
+.profile-chart-columns { flex:1; display:flex; align-items:flex-end; justify-content:space-around; gap:8px; background:repeating-linear-gradient(to top,transparent 0,transparent 36px,#edf0ed 37px,#edf0ed 38px); }
+.profile-chart-column { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; min-width:0; }
+.profile-chart-column i { display:block; width:min(28px,70%); min-height:2px; background:#087a3e; border-radius:2px 2px 0 0; opacity:.82; }
+.profile-chart-column i.expense { background:#597a9a; }
+.profile-chart-column small { font-size:8px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+.profile-chart-rows { min-height:130px; display:flex; flex-direction:column; justify-content:center; }
+.profile-chart-empty { color:var(--muted); font-size:10px; line-height:1.6; margin-top:12px; }
+@media(max-width:650px) { .profile-data-charts { grid-template-columns:1fr; } }
