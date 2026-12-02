@@ -132,20 +132,20 @@ export default function ConsultaPage() {
         {!loading && !error && filtered.length > 0 && <>
           <p className="directory-count">{filtered.length} registro(s) encontrado(s)</p>
           <div className="politician-grid">
-            {filtered.map((row) => row.politicians && <Link className="politician-card" href={`/politico/${row.politicians.id}`} key={row.id}>
+            {filtered.map((row) => row.politicians && <article className="politician-card" key={row.id}>
               <div className="politician-avatar">
                 {politicianPhoto(row.politicians.name, row.politicians.photo_url) ? <img src={politicianPhoto(row.politicians.name, row.politicians.photo_url)!} alt={"Foto oficial de " + row.politicians.name} /> : <span>{row.politicians.name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>}
               </div>
               <div className="politician-card-body">
                 <span className="politician-office">{row.position} · {labels[row.sphere] || row.sphere}</span>
-                <h2>{row.politicians.name}</h2>
+                <h2><Link href={`/politico/${row.politicians.id}`}>{row.politicians.name}</Link></h2>
                 <p>{row.parties?.acronym || "Partido não informado"}{row.municipalities?.name ? " · " + row.municipalities.name : ""}</p>
                 <small>{row.start_date ? new Date(row.start_date + "T12:00:00").toLocaleDateString("pt-BR") : "Início não informado"} – {row.end_date ? new Date(row.end_date + "T12:00:00").toLocaleDateString("pt-BR") : "Fim não informado"}</small>
                 <b>Ver perfil completo →</b>
                 <small>{row.verified ? "Fonte conferida" : "Fonte cadastrada · conferência pendente"}</small>
-                {row.source_url && <span className="profile-source-note" onClick={(event) => event.stopPropagation()}><a href={row.source_url} target="_blank" rel="noreferrer">Fonte: {row.source_name || "documento de referência"} ↗</a></span>}
+                {row.source_url && <small className="profile-source-note"><a href={row.source_url} target="_blank" rel="noreferrer">Fonte: {row.source_name || "documento de referência"} ↗</a></small>}
               </div>
-            </Link>)}
+            </article>)}
           </div>
         </>}
         <p className="directory-note">A consulta exibe exclusivamente mandatos cadastrados na base de dados. A ausência de um registro não significa que o cargo esteja vago ou que não exista representante. Dados ausentes não são presumidos nem tratados como zero.</p>
