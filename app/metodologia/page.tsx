@@ -201,6 +201,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA5572026-a.-o.-santos-ltda-pp-srp-n%C2%BA0082026-doeac-n%C2%BA14440"
   },
   {
+    title: "Cruzeiro do Sul — Decreto nº 214/2026, exoneração de 25 comissionados",
+    detail: "Decreto de 09/06/2026 que relaciona 25 ocupantes de cargos comissionados exonerados, com efeitos retroativos a 01/04/2026. O banco registra apenas a contagem agregada, sem nomes ou matrículas. O evento não é somado automaticamente à redução remuneratória do Decreto nº 169/2026 nem tratado como redução líquida permanente, pois pode haver sobreposição entre atos e nomeações posteriores.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA214%2F2026---exonera%C3%A7%C3%A3o-de-ocupantes-de-cargos-comissionados"
+  },
+  {
     title: "Cruzeiro do Sul — Decreto nº 169/2026, redução de referências remuneratórias CAS",
     detail: "Decreto de 01/04/2026 que readequou para níveis inferiores as referências remuneratórias CAS de 34 ocupantes de cargos comissionados, com efeitos financeiros desde 01/04/2026. O anexo oficial permite contar os servidores alcançados e comparar os níveis anteriores e atuais. O banco registra apenas a quantidade agregada; não importa nomes ou matrículas. O impacto financeiro mensal não foi calculado porque o ato não fornece, isoladamente, a série completa de valores efetivamente pagos.",
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA169%2F2026---readequa%C3%A7%C3%A3o-de-refer%C3%AAncias-de-remunera%C3%A7%C3%A3o-%28cas%29"
