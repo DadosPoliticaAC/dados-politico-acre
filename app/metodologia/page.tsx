@@ -121,6 +121,16 @@ const sources = [
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/servidor/"
   },
   {
+    title: "Rio Branco — RGF do 2º quadrimestre de 2025, Anexo 6",
+    detail: "O demonstrativo simplificado do RGF do Poder Executivo informa DTP de R$ 808.631.025,60 no período móvel de 12 meses encerrado em 31/08/2025, equivalente a 49,94% da RCL ajustada. O relatório informa limite máximo de 54%, prudencial de 51,30% e alerta de 48,60%. Não é folha de um único mês.",
+    url: "https://portalcgm.riobranco.ac.gov.br/portal/wp-content/uploads/2010/05/LRF-SICONFI-RGF-2%C2%BAQUADRIMESTRE-2025.pdf"
+  },
+  {
+    title: "Rio Branco — índice oficial dos Relatórios de Gestão Fiscal",
+    detail: "Página da Controladoria-Geral que lista o RGF do 1º quadrimestre de 2026, o relatório consolidado de 2025 e exercícios anteriores. Os anexos de 2026 ainda aguardam extração dos valores para conferência.",
+    url: "https://portalcgm.riobranco.ac.gov.br/portal/responsabilidade-fiscal/relatorio-de-gestao-fiscal/"
+  },
+  {
     title: "Rio Branco — legislação de pessoal e PCCRs municipais",
     detail: "Portal oficial da Controladoria-Geral que reúne a legislação dos quadros de pessoal da Administração Direta, Educação, Saúde, SAERB e outros órgãos. A LC nº 290/2024 e alterações complementam o PCCR da Administração Direta. Os quantitativos legais e valores de cada carreira ainda dependem de extração por anexo e vigência.",
     url: "https://portalcgm.riobranco.ac.gov.br/portal/servidores/legislacao/"
