@@ -69,6 +69,10 @@ export default function FiscalizacaoPage() {
   const verifiedExpenses = filteredExpenses.filter(x=>x.verified);
   const verifiedContracts = filteredContracts.filter(x=>x.verified);
   const sourcedAppointed = filteredAppointed.filter(x=>Boolean(x.source_url));
+  const latestDtp = [...verifiedExpenses].filter(x => x.description.includes("Despesa total com pessoal (DTP)")).sort((a,b) => b.reference_date.localeCompare(a.reference_date))[0] || null;
+  const latestDtpLimit = latestDtp ? verifiedExpenses.find(x => x.reference_date === latestDtp.reference_date && x.description.includes("Limite máximo de despesa com pessoal")) : null;
+  const latestDtpPct = latestDtp?.notes?.match(/(\d+,\d+)%/)?.[1] || null;
+  const limitMargin = latestDtp && latestDtpLimit ? latestDtpLimit.amount - latestDtp.amount : null;
 
   const municipalityName = (id:number|null) => id === null ? "Abrangência geral" : municipalities.find(m=>m.id===id)?.name || "Município não identificado";
 
@@ -92,6 +96,12 @@ export default function FiscalizacaoPage() {
     {!loading && !error && <>
       <div className="profile-section">
         <h2>Despesas públicas</h2>
+        {latestDtp && <div className="profile-metric-grid">
+          <article className="profile-metric"><span>Despesa total com pessoal (DTP)</span><strong>{money(latestDtp.amount)}</strong><small>Últimos 12 meses até {date(latestDtp.reference_date)}</small></article>
+          <article className="profile-metric"><span>DTP sobre a RCL ajustada</span><strong>{latestDtpPct ? latestDtpPct + "%" : "—"}</strong><small>Percentual informado no RGF</small></article>
+          <article className="profile-metric"><span>Limite máximo da LRF</span><strong>{latestDtpLimit ? money(latestDtpLimit.amount) : "—"}</strong><small>2,00% da RCL ajustada</small></article>
+          <article className="profile-metric"><span>Margem até o limite máximo</span><strong>{limitMargin === null ? "—" : money(limitMargin)}</strong><small>Diferença entre o limite máximo e a DTP</small></article>
+        </div>}
         <p className="directory-intro">Lançamentos registrados: {filteredExpenses.length}. Com fonte marcada como conferida: {verifiedExpenses.length}.</p>
         {filteredExpenses.length===0 ? <div className="directory-empty"><strong>Nenhum lançamento cadastrado neste recorte.</strong><p>Isso não significa ausência de gastos. A integração das bases oficiais ainda precisa ser realizada.</p></div> :
           filteredExpenses.map(x=><article className="profile-record" key={x.id}><div><strong>{x.description}</strong><p>{spheres[x.sphere]||x.sphere} · {municipalityName(x.municipality_id)} · {date(x.reference_date)}</p><small>{x.source_name||"Fonte não informada"} · {x.verified?"Fonte conferida":"Conferência pendente"}</small>{x.notes&&<small>{x.notes}</small>}{x.source_url&&<a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Abrir documento de origem</a>}</div><div className="staff-values"><b>{money(x.amount)}</b></div></article>)
