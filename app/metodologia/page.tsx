@@ -136,6 +136,26 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/paginas/portal-do-servidor"
   },
   {
+    title: "Prefeitura de Acrelândia — Portal da Transparência",
+    detail: "Portal oficial com áreas identificadas para despesas, pessoal e folhas de pagamento, contratos, licitações, obras, receitas, relatórios fiscais e dados abertos. A existência das consultas foi catalogada; os registros ainda não foram importados para a base.",
+    url: "https://www.acrelandia.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Epitaciolândia — Portal da Transparência",
+    detail: "Portal oficial com consultas de despesas, folhas de pagamento, contratos e fiscais, licitações, receitas, obras, estrutura organizacional, dados abertos e relatórios fiscais. A fonte foi catalogada, sem importação de registros.",
+    url: "https://www.epitaciolandia.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Feijó — Portal da Transparência",
+    detail: "Portal oficial com áreas de dados abertos e APIs, despesas, folhas de pagamento, contratos e fiscais, receitas, licitações, obras e relatórios fiscais. A fonte foi catalogada, sem importação de registros.",
+    url: "https://www.feijo.ac.gov.br/paginas/transparencia"
+  },
+  {
+    title: "Prefeitura de Porto Acre — Portal da Transparência",
+    detail: "Portal oficial com consultas de pessoal, folhas de pagamento, despesas, receitas, contratos, licitações, obras e dados abertos. A página informa exportação em formatos abertos e periodicidade mensal; a página principal foi atualizada em 10/06/2025. A fonte foi catalogada, sem importação de registros.",
+    url: "https://www.portoacre.ac.gov.br/paginas/transparencia"
+  },
+  {
     title: "TRE-AC — resultados das eleições municipais de 2024",
     detail: "Referência oficial para os resultados eleitorais municipais.",
     url: "https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024"
