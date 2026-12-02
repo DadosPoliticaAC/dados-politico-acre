@@ -43,7 +43,7 @@ export default function PoliticianProfilePage() {
         supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
         supabase.from("politician_commitments").select("id,title,description,status,campaign_source_url,evidence_url,evaluation_notes,verified,source_checked_at").eq("politician_id",id),
-        supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,source_checked_at").eq("politician_id",id).order("reference_month",{ascending:false})
+        supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,collected_at").eq("politician_id",id).order("reference_month",{ascending:false})
       ]);
       if (!active) return;
       if (p.error || !p.data) setError("Perfil não encontrado ou indisponível.");
@@ -84,7 +84,7 @@ export default function PoliticianProfilePage() {
       </section>
 
       <section className="profile-section"><h2>Estrutura de pessoal e custos agregados</h2>
-        {staff.length ? staff.map(s=><article className="profile-record" key={s.id}><div><strong>{s.category || s.staff_type}</strong><p>Referência: {s.reference_month} · Tipo: {s.staff_type}</p><small>{s.source_agency || "Órgão não informado"} · {verification(s.source_checked_at, s.verified)}</small>{s.source_url && <a className="profile-source" href={s.source_url} target="_blank" rel="noreferrer">Consultar fonte ↗</a>}</div><div className="staff-values"><strong>{s.staff_count === null ? "Não informado" : s.staff_count + " pessoas"}</strong><b>{money(s.monthly_cost)}</b></div></article>) : <p className="profile-muted">Dados agregados de pessoal e custos ainda não cadastrados.</p>}
+        {staff.length ? staff.map(s=><article className="profile-record" key={s.id}><div><strong>{s.category || s.staff_type}</strong><p>Referência: {s.reference_month} · Tipo: {s.staff_type}</p><small>{s.source_agency || "Órgão não informado"} · {s.verified ? "Fonte conferida" : "Não verificado"} · Coletado em {s.collected_at ? new Date(s.collected_at).toLocaleDateString("pt-BR") : "data não informada"}</small>{s.source_url && <a className="profile-source" href={s.source_url} target="_blank" rel="noreferrer">Consultar fonte ↗</a>}</div><div className="staff-values"><strong>{s.staff_count === null ? "Não informado" : s.staff_count + " pessoas"}</strong><b>{money(s.monthly_cost)}</b></div></article>) : <p className="profile-muted">Dados agregados de pessoal e custos ainda não cadastrados.</p>}
         <p className="profile-note">Esta área apresenta somente quantitativos e valores agregados por categoria. Não publica nomes ou registros individuais de servidores.</p>
       </section>
 
