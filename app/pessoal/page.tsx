@@ -297,9 +297,7 @@ export default function PublicStaffPage() {
                           {" · "}{row.source_agency || "Órgão não informado"}
                         </small>
                         {row.source_url && (
-                          <a className="profile-source-note" href={row.source_url} target="_blank" rel="noreferrer">
-                            Consultar fonte documental
-                          </a>
+                          
                         )}
                       </div>
                       <div className="staff-values">
