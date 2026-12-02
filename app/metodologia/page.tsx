@@ -51,6 +51,11 @@ const sources = [
     url: "https://app.al.ac.leg.br/dados-abertos"
   },
   {
+    title: "ALEAC — Relatório de Gestão Fiscal, despesa com pessoal",
+    detail: "Demonstrativo oficial do 1º quadrimestre de 2024, com despesa bruta e despesa total com pessoal dos últimos 12 meses, encerrados em 30/04/2024.",
+    url: "https://app.al.ac.leg.br/relatorios/28/download"
+  },
+  {
     title: "Prefeitura de Rio Branco — Portal da Transparência",
     detail: "Área municipal com consulta de pessoal, despesas, contratações, obras e emendas.",
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/"
