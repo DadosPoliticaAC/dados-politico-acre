@@ -97,7 +97,7 @@ const sources = [
   },
   {
     title: "Prefeitura de Rio Branco — Pessoal, folha e funções gratificadas",
-    detail: "Consulta oficial com filtros por exercício, mês, tipo de folha, modalidade de provimento, administração pública, lotação e cargo. Disponibiliza CSV, JSON e ODS. Na consulta realizada, o portal indicava 91.254 registros totais em 25/09/2026; esse número representa linhas de folha e não pessoas únicas ou cargos ocupados.",
+    detail: "Consulta oficial com filtros por exercício, mês, tipo de folha, modalidade de provimento, administração pública, lotação e cargo. Disponibiliza CSV, JSON e ODS, com limite de 15.000 registros por exportação. Na consulta realizada, o portal indicava 91.254 registros totais em 25/09/2026; esse número representa linhas de folha, não pessoas únicas ou cargos ocupados. A plataforma deve usar apenas agregações por órgão, cargo, vínculo e competência, sem replicar nomes ou dados individualizados de servidores.",
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/servidor/"
   },
   {
