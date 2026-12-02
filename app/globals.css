@@ -1236,3 +1236,42 @@ select:focus-visible, textarea:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Navegação pública acessível também em telas menores */
+@media (max-width: 850px) {
+  .header {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .nav {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .nav a {
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav {
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .nav a {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 5px;
+    text-align: center;
+    font-size: 9px;
+  }
+}
