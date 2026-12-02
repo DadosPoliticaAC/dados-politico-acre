@@ -137,7 +137,7 @@ export default function PoliticianProfilePage() {
 
 
       <section className="profile-section">
-        <h2>Painel de desempenho e gestão</h2>
+        <h2>Painel de atuação individual</h2>
         <p className="profile-muted">Indicadores calculados a partir dos registros cadastrados nesta plataforma. Dados ausentes não são tratados como zero.</p>
         <div className="profile-metric-grid">
           <article className="profile-metric"><span>Pessoal no último mês informado</span><strong>{staffCount === null ? "—" : staffCount.toLocaleString("pt-BR")}</strong><small>{latestStaff ? latestStaff.reference_month : "Sem dados cadastrados"}</small></article>
@@ -146,6 +146,35 @@ export default function PoliticianProfilePage() {
           <article className="profile-metric"><span>Projetos em curso</span><strong>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</strong><small>Com situação registrada como em andamento, tramitação, comissão ou pendente</small></article>
           <article className="profile-metric"><span>Taxa de aprovação registrada</span><strong>{performanceRate === null ? "—" : performanceRate + "%"}</strong><small>{decidedProjects ? "Aprovados ÷ projetos com desfecho registrado" : "Sem projetos com desfecho suficiente"}</small></article>
           <article className="profile-metric"><span>Remuneração bruta do mandato</span><strong>{compensation.length ? money(compensation[0].gross_monthly) : "—"}</strong><small>{compensation[0] ? `${compensation[0].reference_month} · ${compensation[0].compensation_type}` : "Valor oficial ainda não cadastrado"}</small></article>
+        </div>
+        <div className="profile-data-charts" aria-label="Gráficos de dados individuais do político">
+          <article className="profile-data-chart">
+            <div className="profile-data-chart-heading"><h3>Remuneração ao longo do mandato</h3><span>{compensation.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
+            <div className="profile-data-chart-plot">
+              <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
+              <div className="profile-chart-columns">
+                {(compensation.length ? compensation.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "salary-empty-"+i}><i style={{height:row?.gross_monthly ? Math.max(8,Math.min(100,row.gross_monthly/Math.max(...compensation.map(x=>x.gross_monthly||0),1)*100))+"%" : "8%"}}/><small>{row?.reference_month || "—"}</small></div>)}
+              </div>
+            </div>
+            {!compensation.length && <p className="profile-chart-empty">Sem registros de remuneração para compor a série histórica.</p>}
+          </article>
+          <article className="profile-data-chart">
+            <div className="profile-data-chart-heading"><h3>Equipe do gabinete</h3><span>{legislativeStaff.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
+            <div className="profile-chart-rows">
+              {["Assessores","Comissionados","Outros vínculos"].map((label,i)=><div className="profile-chart-row" key={label}><span>{label}</span><div className="profile-chart-track"><i style={{width:legislativeStaff.length ? Math.min(100,legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length/Math.max(legislativeStaff.length,1)*100)+"%" : "0%"}}/></div><b>{legislativeStaff.length ? legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length : "—"}</b></div>)}
+            </div>
+            {!legislativeStaff.length && <p className="profile-chart-empty">A estrutura do gráfico está pronta; os quantitativos serão exibidos após a importação da equipe deste gabinete.</p>}
+          </article>
+          <article className="profile-data-chart">
+            <div className="profile-data-chart-heading"><h3>Despesas individualizadas do gabinete</h3><span>{legislativeExpenses.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
+            <div className="profile-chart-plot">
+              <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
+              <div className="profile-chart-columns">
+                {(legislativeExpenses.length ? legislativeExpenses.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "expense-empty-"+i}><i className="expense" style={{height:row ? Math.max(8,Math.min(100,Number(row.amount)/Math.max(...legislativeExpenses.map(x=>Number(x.amount)||0),1)*100))+"%" : "8%"}}/><small>{row ? date(row.expense_date) : "—"}</small></div>)}
+              </div>
+            </div>
+            {!legislativeExpenses.length && <p className="profile-chart-empty">Nenhuma despesa individualizada foi importada para este gabinete.</p>}
+          </article>
         </div>
         <div className="profile-chart">
           <h3>Projetos legislativos registrados</h3>
@@ -156,7 +185,7 @@ export default function PoliticianProfilePage() {
       </section>
 
       <section className="profile-section"><h2>Histórico de mandatos</h2>
-        {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small>{m.source_url && }</div><span className="record-status">{statusNames[m.status] || m.status} · {verification(m.source_checked_at,m.verified)}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
+        {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small></div><span className="record-status">{statusNames[m.status] || m.status} · {verification(m.source_checked_at,m.verified)}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
       </section>
 
       <section className="profile-section"><h2>Avaliação popular</h2><p className="profile-muted">Média das avaliações de usuários autenticados. Para preservar a privacidade, o resultado só aparece após cinco avaliações. Esta nota representa opinião popular, não desempenho institucional comprovado.</p>{ratingSummary ? <div className="profile-metric-grid"><article className="profile-metric"><span>Nota popular média</span><strong>{Number(ratingSummary.average_score).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})}/10</strong><small>{ratingSummary.total_ratings} avaliações registradas</small></article></div> : <p className="profile-note">Ainda não há avaliações suficientes para publicar uma média. São necessárias pelo menos cinco avaliações.</p>}{userId ? <div className="rating-form"><label htmlFor="popular-score">Sua nota (0 a 10)</label><select id="popular-score" value={myScore} onChange={event=>setMyScore(event.target.value)}><option value="">Selecione uma nota</option>{Array.from({length:11},(_,score)=><option key={score} value={score}>{score}</option>)}</select><button type="button" disabled={!myScore || savingRating} onClick={submitRating}>{savingRating ? "Registrando…" : myScore ? "Enviar ou atualizar avaliação" : "Selecione uma nota"}</button>{ratingMessage && <p role="status">{ratingMessage}</p>}<small>É permitida uma avaliação por conta para cada político. Você pode atualizar sua nota.</small></div> : <p className="profile-note"><Link href="/login">Entre na sua conta</Link> para avaliar este político. É permitido um voto por conta.</p>}</section>
@@ -164,15 +193,15 @@ export default function PoliticianProfilePage() {
       <section className="profile-section"><h2>Biografia e histórico político</h2><p className="profile-description">{person.biography || "Biografia ainda não cadastrada."}</p></section>
 
       <section className="profile-section"><h2>Atividade institucional</h2>
-        {actions.length ? actions.map(a=><article className="profile-record" key={a.id}><div><span className="section-kicker">{actionNames[a.action_type] || a.action_type}</span><strong>{a.title}</strong>{a.description && <p>{a.description}</p>}<small>{date(a.action_date)} · {a.protocol_number || "Protocolo não informado"} · {a.source_agency || "Órgão não informado"}</small>{a.status && <small>Situação registrada: {a.status}</small>}{a.outcome_date && <small>Data do resultado: {date(a.outcome_date)}</small>}{a.official_url && }</div><span className="record-status">{verification(a.source_checked_at, a.verified)}</span></article>) : <p className="profile-muted">Atividades e proposições ainda não cadastradas.</p>}
+        {actions.length ? actions.map(a=><article className="profile-record" key={a.id}><div><span className="section-kicker">{actionNames[a.action_type] || a.action_type}</span><strong>{a.title}</strong>{a.description && <p>{a.description}</p>}<small>{date(a.action_date)} · {a.protocol_number || "Protocolo não informado"} · {a.source_agency || "Órgão não informado"}</small>{a.status && <small>Situação registrada: {a.status}</small>}{a.outcome_date && <small>Data do resultado: {date(a.outcome_date)}</small>}</div><span className="record-status">{verification(a.source_checked_at, a.verified)}</span></article>) : <p className="profile-muted">Atividades e proposições ainda não cadastradas.</p>}
       </section>
 
       <section className="profile-section"><h2>Compromissos públicos</h2>
-        {commitments.length ? commitments.map(c=><article className="profile-record" key={c.id}><div><strong>{c.title}</strong>{c.description && <p>{c.description}</p>}<small>{c.evaluation_notes || "Sem observação de avaliação."}</small>{c.campaign_source_url && }{c.evidence_url && }</div><span className="record-status">{statusNames[c.status] || c.status}{c.verified ? " · " + verification(c.source_checked_at, true) : " · Avaliação não verificada"}</span></article>) : <p className="profile-muted">Compromissos ainda não cadastrados. Ausência de registro não significa descumprimento.</p>}
+        {commitments.length ? commitments.map(c=><article className="profile-record" key={c.id}><div><strong>{c.title}</strong>{c.description && <p>{c.description}</p>}<small>{c.evaluation_notes || "Sem observação de avaliação."}</small></div><span className="record-status">{statusNames[c.status] || c.status}{c.verified ? " · " + verification(c.source_checked_at, true) : " · Avaliação não verificada"}</span></article>) : <p className="profile-muted">Compromissos ainda não cadastrados. Ausência de registro não significa descumprimento.</p>}
       </section>
 
       <section className="profile-section"><h2>Estrutura de pessoal e custos agregados</h2>
-        {staff.length ? staff.map(s=><article className="profile-record" key={s.id}><div><strong>{s.category || s.staff_type}</strong><p>Referência: {s.reference_month} · Tipo: {s.staff_type}</p><small>{s.source_agency || "Órgão não informado"} · {s.verified ? "Fonte conferida" : "Não verificado"} · Coletado em {s.collected_at ? new Date(s.collected_at).toLocaleDateString("pt-BR") : "data não informada"}</small>{s.source_url && }</div><div className="staff-values"><strong>{s.staff_count === null ? "Não informado" : s.staff_count + " pessoas"}</strong><b>{money(s.monthly_cost)}</b></div></article>) : <p className="profile-muted">Dados agregados de pessoal e custos ainda não cadastrados.</p>}
+        {staff.length ? staff.map(s=><article className="profile-record" key={s.id}><div><strong>{s.category || s.staff_type}</strong><p>Referência: {s.reference_month} · Tipo: {s.staff_type}</p><small>{s.source_agency || "Órgão não informado"} · {s.verified ? "Fonte conferida" : "Não verificado"} · Coletado em {s.collected_at ? new Date(s.collected_at).toLocaleDateString("pt-BR") : "data não informada"}</small></div><div className="staff-values"><strong>{s.staff_count === null ? "Não informado" : s.staff_count + " pessoas"}</strong><b>{money(s.monthly_cost)}</b></div></article>) : <p className="profile-muted">Dados agregados de pessoal e custos ainda não cadastrados.</p>}
         <p className="profile-note">Esta área apresenta somente quantitativos e valores agregados por categoria. Não publica nomes ou registros individuais de servidores.</p>
       </section>
 
@@ -185,10 +214,10 @@ export default function PoliticianProfilePage() {
       </section>
 
       <section className="profile-section"><h2>Despesas do gabinete</h2>
-        {legislativeExpenses.length ? <><div className="profile-metric-grid"><article className="profile-metric"><span>Total dos lançamentos cadastrados</span><strong>{money(legislativeExpenses.reduce((sum,row)=>sum+Number(row.amount||0),0))}</strong><small>{legislativeExpenses.length} lançamento(s) · não representa necessariamente o teto ou o total anual</small></article></div>{legislativeExpenses.map(row=><article className="profile-record" key={row.id}><div><strong>{row.category}</strong><p>{row.description || "Descrição não informada"}</p><small>{date(row.expense_date)} · {row.official_record_id || "Registro oficial não informado"} · {row.verified ? "Conferido" : "Pendente"}</small>{row.source_url && }</div><div className="staff-values"><b>{money(Number(row.amount))}</b></div></article>)}</> : <p className="profile-muted">Despesas individualizadas deste gabinete ainda não foram importadas. Gastos gerais do órgão não serão atribuídos ao parlamentar sem vínculo documental.</p>}
+        {legislativeExpenses.length ? <><div className="profile-metric-grid"><article className="profile-metric"><span>Total dos lançamentos cadastrados</span><strong>{money(legislativeExpenses.reduce((sum,row)=>sum+Number(row.amount||0),0))}</strong><small>{legislativeExpenses.length} lançamento(s) · não representa necessariamente o teto ou o total anual</small></article></div>{legislativeExpenses.map(row=><article className="profile-record" key={row.id}><div><strong>{row.category}</strong><p>{row.description || "Descrição não informada"}</p><small>{date(row.expense_date)} · {row.official_record_id || "Registro oficial não informado"} · {row.verified ? "Conferido" : "Pendente"}</small></div><div className="staff-values"><b>{money(Number(row.amount))}</b></div></article>)}</> : <p className="profile-muted">Despesas individualizadas deste gabinete ainda não foram importadas. Gastos gerais do órgão não serão atribuídos ao parlamentar sem vínculo documental.</p>}
       </section>
 
-      <p className="directory-note">As informações exibidas dependem dos registros existentes na plataforma. As referências documentais podem ser abertas nos links indicados em cada registro.</p>
+      <p className="directory-note">As informações exibidas dependem dos registros existentes na plataforma. As referências documentais são identificadas na própria plataforma, sem encaminhar o visitante para outros sites.</p>
     </div>
   </main>;
 }
