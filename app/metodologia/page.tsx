@@ -46,6 +46,31 @@ const sources = [
     url: "https://app.al.ac.leg.br/gestao-pessoas/servidores"
   },
   {
+    title: "ALEAC — empenhos",
+    detail: "Consulta oficial de empenhos com exportação em CSV, Excel e PDF.",
+    url: "https://app.al.ac.leg.br/financas/despesas/empenhos"
+  },
+  {
+    title: "ALEAC — despesas por classificação",
+    detail: "Consulta de despesas por classificação orçamentária, com exportação em formatos abertos.",
+    url: "https://app.al.ac.leg.br/financas/despesas/despesas-por-classificacao"
+  },
+  {
+    title: "ALEAC — despesas por favorecido",
+    detail: "Consulta de valores totalizados por favorecido, com período e exportação. A plataforma não replica documentos pessoais dos favorecidos.",
+    url: "https://app.al.ac.leg.br/financas/despesas/despesas-por-favorecido"
+  },
+  {
+    title: "ALEAC — ordem cronológica de pagamentos",
+    detail: "Consulta dos pagamentos em ordem cronológica, com filtros por ano e categoria contratual.",
+    url: "https://app.al.ac.leg.br/financas/despesas/ordem-cronologica-de-pagamentos"
+  },
+  {
+    title: "ALEAC — remuneração dos servidores",
+    detail: "Consulta oficial de remuneração mediante busca individual no portal. Os dados pessoais e fichas individuais não são replicados no Banco de Dados Políticos AC.",
+    url: "https://app.al.ac.leg.br/gestao-pessoas/remuneracao-servidores"
+  },
+  {
     title: "ALEAC — documentação de dados abertos",
     detail: "API pública documentada com GET /funcionario, /terceirizado, /despesa, /estagiario, /gestor-fiscal-contrato, /obra, /receita e /acordos-e-convenios. A documentação foi catalogada; os registros nominais não são copiados para esta plataforma. A coleta prioriza totais agregados e valores oficiais.",
     url: "https://app.al.ac.leg.br/dados-abertos"
