@@ -36,6 +36,7 @@ Plataforma independente para organizar, consultar e fiscalizar informações pú
 - Os seis registros permanecem pendentes de conferência complementar. Valores de extratos são valores contratuais publicados e não devem ser interpretados como pagamentos efetivamente realizados.
 - O contrato nº 050/2026 foi corrigido com base em termo de retificação que atribui a contratação à Secretaria Municipal de Educação.
 - O contrato nº 053/2026 contém divergência interna entre prazo de seis meses e referência a cinco anos; o nº 056/2026 tem subtotal visível de R$ 4.013,50, mas o valor global completo não foi confirmado.
+- Cruzeiro do Sul publicou o Decreto nº 371/2026, com efeitos em 01/12/2026, determinando exoneração geral dos ocupantes de cargos em comissão e revogação de funções gratificadas e de confiança. O quantitativo atingido e a economia financeira ainda não foram apurados; não são presumidos a partir do decreto.
 - A importação de folhas e a apuração de quantitativos efetivamente ocupados de cargos comissionados ainda dependem de validação e agregação de bases oficiais. O portal não replica fichas nominais de servidores.
 
 ## Execução local
