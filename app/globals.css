@@ -946,3 +946,28 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+.directory-page { min-height: 100vh; background: var(--paper); padding: 48px 0 80px; }
+.directory-wrap h1 { color: var(--navy); font-size: clamp(32px, 5vw, 48px); margin-top: 14px; letter-spacing: -1.5px; }
+.directory-back { display: inline-block; color: var(--green); font-size: 12px; font-weight: 700; margin-bottom: 32px; }
+.directory-intro { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 680px; margin-top: 12px; }
+.directory-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; background: white; border: 1px solid var(--line); padding: 20px; margin: 28px 0; }
+.directory-filters label { color: var(--navy); font-size: 9px; letter-spacing: 1px; font-weight: 800; }
+.directory-filters select { display: block; width: 100%; height: 44px; margin-top: 9px; padding: 0 10px; border: 1px solid var(--line); background: white; color: var(--text); font-size: 12px; }
+.directory-state, .directory-count, .directory-note { color: var(--muted); font-size: 12px; margin: 18px 0; }
+.directory-error { color: #a32929; background: #fff0f0; padding: 14px; font-size: 12px; }
+.directory-empty { background: white; border: 1px solid var(--line); padding: 26px; color: var(--navy); }
+.directory-empty p { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 9px; }
+.politician-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.politician-card { display: flex; gap: 16px; background: white; border: 1px solid var(--line); padding: 18px; transition: border-color .2s; }
+.politician-card:hover { border-color: var(--green); }
+.politician-avatar { width: 76px; height: 90px; flex: 0 0 76px; background: var(--green-light); display: grid; place-items: center; color: var(--green); font-size: 20px; font-weight: 800; overflow: hidden; }
+.politician-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.politician-card-body { min-width: 0; }
+.politician-office { color: var(--green); font-size: 9px; text-transform: uppercase; font-weight: 800; letter-spacing: .8px; }
+.politician-card h2 { color: var(--navy); font-size: 17px; margin: 7px 0; }
+.politician-card p, .politician-card small { display: block; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.politician-card-body b { display: block; color: var(--green); font-size: 10px; margin-top: 12px; }
+.directory-note { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 30px; line-height: 1.7; }
+@media (max-width: 650px) { .directory-filters, .politician-grid { grid-template-columns: 1fr; } .politician-card { padding: 14px; } }
