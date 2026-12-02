@@ -137,7 +137,7 @@ export default function VereadoresPage() {
       <div className="directory-empty">
         <strong>Critérios de transparência</strong>
         <p>Resultado eleitoral e exercício atual são informações diferentes. A lista de eleitos identifica quem conquistou a cadeira em 2024; o SAPL e os atos oficiais da Câmara confirmam posse, licenças e substituições. Registros sem conferência documental permanecem sinalizados como pendentes.</p>
-        <p><a className="profile-source-note" href="https://www.tre-ac.jus.br/eleicoes/eleicoes-2024/resultado-das-eleicoes-municipais-de-2024" target="_blank" rel="noreferrer">Resultados oficiais das Eleições 2024 — TRE-AC ↗</a></p>
+        <p></p>
       </div>
     </>}
   </div></main>;
