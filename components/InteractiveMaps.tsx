@@ -97,11 +97,12 @@ export default function InteractiveMaps() {
   const [municipalFlags, setMunicipalFlags] = useState<FlagRecord[]>([]);
   const [selected, setSelected] = useState("");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [municipalError, setMunicipalError] = useState("");
+  const [stateError, setStateError] = useState("");
 
   useEffect(() => {
     let active = true;
-    Promise.all([
+    Promise.allSettled([
       fetch(IBGE_MUNICIPALITIES_URL).then((response) => {
         if (!response.ok) throw new Error("Não foi possível carregar a malha municipal do IBGE.");
         return response.json();
@@ -113,15 +114,31 @@ export default function InteractiveMaps() {
       fetch(FLAGS_MANIFEST_URL)
         .then((response) => response.ok ? response.json() : [])
         .catch(() => []),
-    ]).then(([municipal, state, flags]) => {
+    ]).then(([municipalResult, stateResult, flagsResult]) => {
       if (!active) return;
-      setMunicipalData(municipal);
-      setStateData(state);
+
+      if (municipalResult.status === "fulfilled" && Array.isArray(municipalResult.value?.features) && municipalResult.value.features.length > 0) {
+        setMunicipalData(municipalResult.value);
+      } else {
+        setMunicipalError(
+          municipalResult.status === "rejected" && municipalResult.reason instanceof Error
+            ? municipalResult.reason.message
+            : "A camada municipal do IBGE não retornou áreas válidas."
+        );
+      }
+
+      if (stateResult.status === "fulfilled" && Array.isArray(stateResult.value?.features) && stateResult.value.features.length > 0) {
+        setStateData(stateResult.value);
+      } else {
+        setStateError(
+          stateResult.status === "rejected" && stateResult.reason instanceof Error
+            ? stateResult.reason.message
+            : "O limite estadual do IBGE não retornou uma área válida."
+        );
+      }
+
+      const flags = flagsResult.status === "fulfilled" ? flagsResult.value : [];
       setMunicipalFlags(Array.isArray(flags) ? flags.filter((flag: FlagRecord) => flag.uf === "AC" && flag.arquivo) : []);
-      setLoading(false);
-    }).catch((reason) => {
-      if (!active) return;
-      setError(reason instanceof Error ? reason.message : "Falha ao carregar os mapas.");
       setLoading(false);
     });
     return () => { active = false; };
@@ -133,6 +150,7 @@ export default function InteractiveMaps() {
   }, [municipalData]);
 
   const mapFeatures = mode === "municipalities" ? municipalFeatures.map((item) => item.feature) : (stateData?.features || []);
+  const activeError = mode === "municipalities" ? municipalError : stateError;
   const allPoints = mapFeatures.flatMap(coordinates);
   const bounds = allPoints.length ? {
     minX: Math.min(...allPoints.map((point) => point[0])),
@@ -158,11 +176,6 @@ export default function InteractiveMaps() {
     : missingFlagFile ? commonsFileUrl(missingFlagFile) : null;
   const selectedFlagSource = selectedFlag?.fonte?.pagina
     || (missingFlagFile ? commonsPageUrl(missingFlagFile) : null);
-  const openMunicipality = (name: string) => {
-    if (!names.includes(name)) return;
-    window.location.href = `/consulta?scope=municipio&municipio=${encodeURIComponent(name)}&office=prefeito`;
-  };
-
   return (
     <section className="interactive-maps section-pad" id="mapas">
       <div className="wrap">
@@ -180,8 +193,8 @@ export default function InteractiveMaps() {
         <div className="map-layout">
           <div className="map-canvas">
             {loading && <div className="map-message">Carregando limites territoriais oficiais do IBGE…</div>}
-            {!loading && error && <div className="map-message map-error">{error} Atualize a página para tentar novamente.</div>}
-            {!loading && !error && bounds && (
+            {!loading && activeError && <div className="map-message map-error" role="status">{activeError} Atualize a página para tentar novamente.</div>}
+            {!loading && !activeError && bounds && (
               <svg viewBox="0 0 680 540" role="img" aria-label={mode === "state" ? "Mapa territorial do estado do Acre" : "Mapa interativo dos 22 municípios do Acre"}>
                 {mode === "state" && (stateData?.features || []).map((feature, index) => (
                   <path key={index} d={geometryPath(feature, project)} className="acre-state-shape" />
@@ -197,6 +210,7 @@ export default function InteractiveMaps() {
                 ))}
               </svg>
             )}
+            {!loading && !activeError && !bounds && <div className="map-message">Não há geometria territorial disponível para esta visualização.</div>}
             <div className="map-source">Limites territoriais: IBGE · Malhas geográficas</div>
           </div>
           <aside className="map-sidebar">
@@ -233,7 +247,7 @@ export default function InteractiveMaps() {
             )}
           </aside>
         </div>
-        {!loading && !error && mode === "municipalities" && municipalFeatures.length !== 22 && (
+        {!loading && !municipalError && mode === "municipalities" && municipalFeatures.length !== 22 && (
           <p className="map-footnote">A malha retornou {municipalFeatures.length} áreas. A lista de navegação mantém os 22 municípios oficiais; confira a disponibilidade da camada cartográfica.</p>
         )}
       </div>
