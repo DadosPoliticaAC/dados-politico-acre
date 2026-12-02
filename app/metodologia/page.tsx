@@ -151,6 +151,11 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/paginas/licita%C3%A7%C3%B5es"
   },
   {
+    title: "Prefeitura de Cruzeiro do Sul — Designação de gestores e fiscais de contratos",
+    detail: "Página oficial que reúne portarias de designação dos responsáveis pela gestão e fiscalização dos contratos municipais. A página lista atos de 2025, 2024, 2023, 2022 e 2021; informa que o conteúdo acompanha as publicações do Diário Oficial. A coleta de portarias ainda depende de leitura e vinculação individual a cada contrato.",
+    url: "https://www.cruzeirodosul.ac.gov.br/paginas/fiscal-de-contratos"
+  },
+  {
     title: "Prefeitura de Rio Branco — Portal da Transparência",
     detail: "Área municipal com consulta de pessoal, despesas, contratações, obras e emendas.",
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/"
