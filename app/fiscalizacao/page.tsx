@@ -86,8 +86,8 @@ export default function FiscalizacaoPage() {
   const verifiedContractValue = verifiedExpenseContracts.reduce((total,x)=>total + Number(x.contract_value || 0),0);
   const verifiedConcessionValue = verifiedConcessions.reduce((total,x)=>total + Number(x.contract_value || 0),0);
   const sourcedAppointed = filteredAppointed.filter(x=>Boolean(x.source_url));
-  const latestDtp = [...verifiedExpenses].filter(x => x.description.includes("Despesa total com pessoal (DTP)")).sort((a,b) => b.reference_date.localeCompare(a.reference_date))[0] || null;
-  const latestDtpLimit = latestDtp ? verifiedExpenses.find(x => x.reference_date === latestDtp.reference_date && x.description.includes("Limite máximo de despesa com pessoal")) : null;
+  const latestDtp = [...filteredExpenses].filter(x => x.description.includes("Despesa total com pessoal (DTP)")).sort((a,b) => b.reference_date.localeCompare(a.reference_date))[0] || null;
+  const latestDtpLimit = latestDtp ? filteredExpenses.find(x => x.reference_date === latestDtp.reference_date && x.description.includes("Limite máximo de despesa com pessoal")) : null;
   const latestDtpPct = latestDtp?.notes?.match(/(\d+,\d+)%/)?.[1] || null;
   const limitMargin = latestDtp && latestDtpLimit ? latestDtpLimit.amount - latestDtp.amount : null;
 
@@ -117,7 +117,8 @@ export default function FiscalizacaoPage() {
           <article className="profile-metric"><span>Despesa total com pessoal (DTP)</span><strong>{money(latestDtp.amount)}</strong><small>Últimos 12 meses até {date(latestDtp.reference_date)}</small></article>
           <article className="profile-metric"><span>DTP sobre a RCL ajustada</span><strong>{latestDtpPct ? latestDtpPct + "%" : "—"}</strong><small>Percentual informado no RGF</small></article>
           <article className="profile-metric"><span>Limite máximo da LRF</span><strong>{latestDtpLimit ? money(latestDtpLimit.amount) : "—"}</strong><small>2,00% da RCL ajustada</small></article>
-          <article className="profile-metric"><span>Margem até o limite máximo</span><strong>{limitMargin === null ? "—" : money(limitMargin)}</strong><small>Diferença entre o limite máximo e a DTP</small></article>
+          <article className="profile-metric"><span>Margem até o limite máximo</span><strong>{limitMargin === null ? "—" : money(limitMargin)}</strong><small>Diferença entre o limite máximo e a DTP no mesmo período</small></article>
+          <article className="profile-metric"><span>Conferência do dado</span><strong>{latestDtp.verified ? "Fonte conferida" : "Valor aproximado"}</strong><small>{latestDtp.verified ? "Documento oficial conferido" : "Série secundária; conferência direta do Anexo I pendente"}</small></article>
         </div>}
         <p className="directory-intro">Lançamentos registrados: {filteredExpenses.length}. Com fonte marcada como conferida: {verifiedExpenses.length}.</p>
         {filteredExpenses.length===0 ? <div className="directory-empty"><strong>Nenhum lançamento cadastrado neste recorte.</strong><p>Isso não significa ausência de gastos. A integração das bases oficiais ainda precisa ser realizada.</p></div> :
