@@ -1227,3 +1227,12 @@ select:focus-visible, textarea:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.politician-card-body b a {
+  color: inherit;
+  text-decoration: none;
+}
+.politician-card-body b a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
