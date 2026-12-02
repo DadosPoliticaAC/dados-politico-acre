@@ -114,7 +114,7 @@ export default function FiscalizacaoPage() {
       <div className="profile-section">
         <h2>Despesas públicas</h2>
         {latestDtp && <div className="profile-metric-grid">
-          <article className="profile-metric"><span>{latestDtp.verified ? "Despesa total com pessoal (DTP)" : "DTP aproximada — fonte secundária"}</span><strong>{money(latestDtp.amount)}</strong><small>Últimos 12 meses até {date(latestDtp.reference_date)}</small></article>
+          <article className="profile-metric"><span>{latestDtp.verified ? "Despesa total com pessoal (DTP)" : "DTP aproximada — fonte secundária"}</span><strong>{money(latestDtp.amount)}</strong><small>{municipalityName(latestDtp.municipality_id)} · últimos 12 meses até {date(latestDtp.reference_date)}</small></article>
           <article className="profile-metric"><span>DTP sobre a RCL ajustada</span><strong>{latestDtpPct ? latestDtpPct + "%" : "—"}</strong><small>{latestDtp.verified ? "Percentual informado no RGF" : "Percentual reproduzido da série baseada no SICONFI"}</small></article>
           <article className="profile-metric"><span>Limite máximo da LRF</span><strong>{latestDtpLimit ? money(latestDtpLimit.amount) : "—"}</strong><small>Limite máximo legal: 54% da RCL ajustada</small></article>
           <article className="profile-metric"><span>Margem até o limite máximo</span><strong>{limitMargin === null ? "—" : money(limitMargin)}</strong><small>Diferença entre o limite máximo e a DTP no mesmo período</small></article>
