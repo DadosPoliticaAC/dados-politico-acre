@@ -71,6 +71,9 @@ export default function FiscalizacaoPage() {
   const filteredContracts = useMemo(()=>contracts.filter(allowed),[contracts,sphere,municipality]);
   const filteredAppointed = useMemo(()=>appointed.filter(allowed),[appointed,sphere,municipality]);
   const filteredPersonnelMovements = useMemo(()=>personnelMovements.filter(allowed),[personnelMovements,sphere,municipality]);
+  const stateFramework = framework.filter(x=>x.sphere === "state");
+  const municipalFramework = framework.filter(x=>x.sphere === "municipal");
+  const municipalFrameworkTotal = municipalFramework.reduce((total,x)=>total+x.authorized_quantity,0);
   const verifiedExpenses = filteredExpenses.filter(x=>x.verified);
   const verifiedContracts = filteredContracts.filter(x=>x.verified);
   const verifiedContractValue = verifiedContracts.reduce((total,x)=>total + Number(x.contract_value || 0),0);
@@ -126,9 +129,9 @@ export default function FiscalizacaoPage() {
       <div className="profile-section">
         <h2>Quadro efetivo previsto em lei</h2>
         <p className="directory-intro">A Lei Estadual nº 4.820/2026 prevê 280 vagas no quadro efetivo. O Anexo II também discrimina separadamente 61 cargos atualmente providos que integram o quadro em extinção. Nenhum desses números deve ser confundido com o total atual de servidores ativos.</p>
-        {framework.length === 0 ? <div className="directory-empty"><strong>Quadro legal ainda não carregado.</strong></div> :
+        {stateFramework.length === 0 ? <div className="directory-empty"><strong>Quadro legal ainda não carregado.</strong></div> :
           <div className="directory-list">
-            {framework.map(x => <article className="profile-record" key={x.id}>
+            {stateFramework.map(x => <article className="profile-record" key={x.id}>
               <div>
                 <strong>{x.position_title}</strong>
                 <p>{x.source_name} · Referência: {date(x.reference_date)}</p>
@@ -184,6 +187,24 @@ export default function FiscalizacaoPage() {
 
       </>}
 
+      {(sphere === "all" || sphere === "municipal") && (municipality === "all" || municipality === "6") && <div className="profile-section">
+        <h2>Quadro legal de agentes políticos e cargos em comissão — Cruzeiro do Sul</h2>
+        <p className="directory-intro">A Lei Municipal nº 1.045/2025 atualizou o Anexo I da Lei nº 1.025/2024 e prevê <strong>{municipalFrameworkTotal} posições legais em {municipalFramework.length} categorias</strong>: 12 cargos de Secretário Municipal e 60 posições entre cargos comissionados não codificados e demais funções listadas no anexo. São quantitativos autorizados, não prova de ocupação atual.</p>
+        {municipalFramework.length === 0 ? <div className="directory-empty">Quadro legal municipal ainda não carregado.</div> :
+          <div className="directory-list">
+            {municipalFramework.map(x=><article className="profile-record" key={x.id}>
+              <div>
+                <strong>{x.position_title}</strong>
+                <p>{x.source_name} · Referência: {date(x.reference_date)}</p>
+                <small>{x.notes}</small>
+                <a className="profile-source-note" href={x.source_url} target="_blank" rel="noreferrer">Consultar lei municipal ↗</a>
+              </div>
+              <div className="staff-values"><b>{x.authorized_quantity.toLocaleString("pt-BR")} posições legais</b></div>
+            </article>)}
+          </div>
+        }
+        <p className="directory-note">O Anexo I reúne agentes políticos e cargos em comissão não codificados. O quantitativo não inclui necessariamente todos os cargos codificados da estrutura, nem informa quantos estão ocupados. A remuneração efetivamente paga deve ser apurada pela folha mensal.</p>
+      </div>}
       <div className="profile-section">
         <h2>Cargos em comissão e estrutura administrativa</h2>
         {(municipality === "all" || municipality === "6") && <p className="directory-note">Cruzeiro do Sul publicou o Decreto nº 371/2026, com efeitos em 01/12/2026, determinando exoneração geral dos cargos em comissão e revogação das FGs e funções de confiança. O resumo da notificação do TCE no processo nº 150.069 informa que o limite de 54% foi superado, mas ressalva que o percentual exato depende de revisão. Separadamente, o ac24horas reportou 60,72% da RCL ajustada, com possível revisão para 61,86%; esses números são informação jornalística secundária, não índice final confirmado no inteiro teor. Juruá Online atribuiu ao secretário municipal a informação de que mais de 300 comissionados foram exonerados e que a maioria do corpo técnico seria renomeada; o decreto oficial não apresenta quantitativo. A Prefeitura também informou que equipes técnicas e serviços essenciais seriam reconduzidos. Portanto, não se presume redução permanente do quadro ou economia efetiva. A apuração exige comparar folhas anteriores e posteriores, pagamentos e novos atos de nomeação. <a href="https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA3712026-exonera%C3%A7%C3%A3o-dos-ocupantes-de-cargos-em-comiss%C3%A3o-e-revoga%C3%A7%C3%A3o-das-fun%C3%A7%C3%B5es-gratificadas" target="_blank" rel="noreferrer">Decreto oficial ↗</a> · <a href="https://tjac.ia.br/noticias/tce-dec2865-gastos-pessoal-quatro-municipios/" target="_blank" rel="noreferrer">Resumo TJAC IA do DEC 2.865 ↗</a> · <a href="https://ac24horas.com/2026/11/26/tce-determina-que-prefeitura-de-cruzeiro-do-sul-reduza-gastos-com-pessoal-que-ultrapassam-limite-legal/" target="_blank" rel="noreferrer">Números reportados pelo ac24horas ↗</a> · <a href="https://juruaonline.com.br/prefeitura-de-cruzeiro-do-sul-exonera-mais-de-300-comissionados-e-exigira-certidao-criminal-para-renomeacoes/" target="_blank" rel="noreferrer">Declaração reportada pelo Juruá Online ↗</a> · <a href="https://www.cruzeirodosul.ac.gov.br/post/ap%C3%B3s-notifica%C3%A7%C3%A3o-do-tce-prefeitura-de-cruzeiro-do-sul-promove-reorganiza%C3%A7%C3%A3o-administrativa-para-red" target="_blank" rel="noreferrer">Comunicado da Prefeitura ↗</a></p>}
