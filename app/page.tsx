@@ -38,7 +38,8 @@ function BananaBunch({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-\nexport default function Home() {
+
+export default function Home() {
   const [scope, setScope] = useState<"municipio" | "estado" | "">("");
   const [municipality, setMunicipality] = useState("");
 
