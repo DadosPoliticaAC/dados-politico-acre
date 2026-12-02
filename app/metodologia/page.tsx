@@ -201,6 +201,56 @@ const sources = [
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/extrato-do-contrato-n%C2%BA5572026-a.-o.-santos-ltda-pp-srp-n%C2%BA0082026-doeac-n%C2%BA14440"
   },
   {
+    title: "Cruzeiro do Sul — Decreto nº 091/2026 — nomeação CAS 5",
+    detail: "Nomeação de um ocupante para cargo comissionado CAS 5 na Casa Civil, com efeitos em 02/02/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA091%2F2026%2C-de-25-de-fevereiro-de-2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 073/2026 — exoneração a pedido",
+    detail: "Exoneração a pedido de um ocupante de cargo comissionado, com efeitos retroativos a 02/02/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA073%2F2026%2C-de-25-de-fevereiro-de-2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 094/2026 — exoneração CAS 1",
+    detail: "Exoneração de um ocupante de cargo comissionado CAS 1, com efeitos retroativos a 01/02/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA094%2F2026%2C-de-25-de-fevereiro-de-2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 095/2026 — exoneração CAS 5",
+    detail: "Exoneração de um ocupante de cargo comissionado CAS 5, com efeitos retroativos a 01/02/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA095%2F2026%2C-de-25-de-fevereiro-de-2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 097/2026 — exoneração CAS 2",
+    detail: "Exoneração de um ocupante de cargo comissionado CAS 2, com efeitos retroativos a 01/02/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA097%2F2026%2C-de-25-de-fevereiro-de-2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 101/2026 — exoneração CAS 1",
+    detail: "Exoneração de um ocupante de cargo comissionado CAS 1, com efeitos retroativos a 01/02/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA101%2F2026%2C-de-25-de-fevereiro-de-2026"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 284/2026 — exoneração a pedido",
+    detail: "Exoneração a pedido de um ocupante de cargo comissionado CAS 3, com efeitos retroativos a 03/08/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA284%2F2026---exonera%C3%A7%C3%A3o---vanessa-barbosa-da-silva"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 285/2026 — exoneração a pedido",
+    detail: "Exoneração a pedido de um ocupante de cargo comissionado CAS 4, com efeitos retroativos a 03/08/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA285%2F2026---exonera%C3%A7%C3%A3o---thaiana-f%C3%A9lix-de-mello"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 286/2026 — exoneração a pedido",
+    detail: "Exoneração a pedido de um ocupante de cargo comissionado CAS 3, com efeitos retroativos a 17/08/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA286%2F2026---exonera%C3%A7%C3%A3o---ulissys-vinicius-dos-santos-bandeira"
+  },
+  {
+    title: "Cruzeiro do Sul — Decreto nº 287/2026 — nomeação CAS 3",
+    detail: "Nomeação de um ocupante para cargo comissionado CAS 3 na Secretaria Municipal de Saúde, com efeitos em 20/08/2026. Registro agregado, sem nome ou matrícula no banco.",
+    url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA287%2F2026---nomea%C3%A7%C3%A3o---julia-danielle-araujo-de-andrade"
+  },
+  {
     title: "Cruzeiro do Sul — Decreto nº 214/2026, exoneração de 25 comissionados",
     detail: "Decreto de 09/06/2026 que relaciona 25 ocupantes de cargos comissionados exonerados, com efeitos retroativos a 01/04/2026. O banco registra apenas a contagem agregada, sem nomes ou matrículas. O evento não é somado automaticamente à redução remuneratória do Decreto nº 169/2026 nem tratado como redução líquida permanente, pois pode haver sobreposição entre atos e nomeações posteriores.",
     url: "https://www.cruzeirodosul.ac.gov.br/publicacoes-transparencia/decreto-n%C2%BA214%2F2026---exonera%C3%A7%C3%A3o-de-ocupantes-de-cargos-comissionados"
