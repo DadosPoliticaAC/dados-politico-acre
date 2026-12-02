@@ -18,6 +18,36 @@ type Source = {
   last_error: string | null;
 };
 
+type Dataset = {
+  id: string;
+  ckan_id: string;
+  dataset_name: string;
+  title: string;
+  notes: string | null;
+  organization: string | null;
+  metadata_modified: string | null;
+  resources: {
+    id: string;
+    name: string;
+    format: string;
+    url: string;
+  }[];
+  classification: string;
+  collected_at: string;
+};
+
+const classifications = [
+  { value: "unclassified", label: "Não classificado" },
+  { value: "personnel", label: "Servidores e pessoal" },
+  { value: "expenses", label: "Despesas públicas" },
+  { value: "contracts", label: "Contratos" },
+  { value: "projects", label: "Obras e investimentos" },
+  { value: "revenue", label: "Receitas públicas" },
+  { value: "health", label: "Saúde" },
+  { value: "education", label: "Educação" },
+  { value: "other", label: "Outros" },
+];
+
 const initialForm = {
   name: "",
   agency: "",
@@ -49,11 +79,15 @@ const buttonStyle: React.CSSProperties = {
 
 export default function SourcesPage() {
   const [sources, setSources] = useState<Source[]>([]);
+  const [datasets, setDatasets] = useState<Dataset[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [consulting, setConsulting] = useState(false);
   const [message, setMessage] = useState("");
   const [form, setForm] = useState(initialForm);
+  const [filter, setFilter] = useState("all");
+  const [savingClassification, setSavingClassification] =
+    useState<string | null>(null);
 
   useEffect(() => {
     checkAdmin();
@@ -84,12 +118,10 @@ export default function SourcesPage() {
       return;
     }
 
-    await loadSources();
+    await Promise.all([loadSources(), loadDatasets()]);
   }
 
   async function loadSources() {
-    setLoading(true);
-
     const { data, error } = await supabase
       .from("data_sources")
       .select("*")
@@ -100,8 +132,26 @@ export default function SourcesPage() {
     } else {
       setSources(data || []);
     }
+  }
+
+  async function loadDatasets() {
+    const { data, error } = await supabase
+      .from("data_catalog_datasets")
+      .select("*")
+      .order("title", { ascending: true });
+
+    if (error) {
+      setMessage("Erro ao carregar catálogo: " + error.message);
+    } else {
+      setDatasets((data || []) as Dataset[]);
+    }
 
     setLoading(false);
+  }
+
+  async function refreshData() {
+    setLoading(true);
+    await Promise.all([loadSources(), loadDatasets()]);
   }
 
   async function addSource(event: React.FormEvent<HTMLFormElement>) {
@@ -141,6 +191,36 @@ export default function SourcesPage() {
     }
   }
 
+  async function updateClassification(
+    dataset: Dataset,
+    classification: string
+  ) {
+    setSavingClassification(dataset.id);
+    setMessage("");
+
+    const { error } = await supabase
+      .from("data_catalog_datasets")
+      .update({ classification })
+      .eq("id", dataset.id);
+
+    if (error) {
+      setMessage(
+        "Erro ao classificar conjunto: " + error.message
+      );
+    } else {
+      setDatasets((current) =>
+        current.map((item) =>
+          item.id === dataset.id
+            ? { ...item, classification }
+            : item
+        )
+      );
+      setMessage("Classificação atualizada.");
+    }
+
+    setSavingClassification(null);
+  }
+
   async function consultOpenData() {
     setConsulting(true);
     setMessage("");
@@ -169,16 +249,29 @@ export default function SourcesPage() {
       }
 
       setMessage(
-        `Consulta concluída. Conjuntos encontrados: ${result.total}.`
+        `${result.message} Identificados: ${
+          result.total_identificados ?? 0
+        }. Recuperados: ${
+          result.total_recuperados ?? 0
+        }. Salvos ou atualizados: ${
+          result.total_salvos ?? 0
+        }.`
       );
 
-      await loadSources();
+      await refreshData();
     } catch {
       setMessage("Erro ao conectar com o serviço de dados abertos.");
     } finally {
       setConsulting(false);
     }
   }
+
+  const filteredDatasets =
+    filter === "all"
+      ? datasets
+      : datasets.filter(
+          (dataset) => dataset.classification === filter
+        );
 
   if (loading) {
     return <main style={{ padding: 32 }}>Carregando painel...</main>;
@@ -228,6 +321,171 @@ export default function SourcesPage() {
       )}
 
       <hr style={{ margin: "28px 0" }} />
+
+      <h2>Catálogo de Dados Abertos</h2>
+
+      <p>
+        Conjuntos de dados recuperados do portal oficial e armazenados
+        no banco de dados.
+      </p>
+
+      <div
+        style={{
+          display: "flex",
+          gap: 12,
+          flexWrap: "wrap",
+          margin: "18px 0",
+        }}
+      >
+        <div
+          style={{
+            background: "#eff6ff",
+            padding: 16,
+            borderRadius: 8,
+            minWidth: 150,
+          }}
+        >
+          <strong style={{ fontSize: 26 }}>{datasets.length}</strong>
+          <div>Conjuntos cadastrados</div>
+        </div>
+
+        <div
+          style={{
+            background: "#f0fdf4",
+            padding: 16,
+            borderRadius: 8,
+            minWidth: 150,
+          }}
+        >
+          <strong style={{ fontSize: 26 }}>
+            {datasets.filter(
+              (item) => item.classification !== "unclassified"
+            ).length}
+          </strong>
+          <div>Classificados</div>
+        </div>
+
+        <div
+          style={{
+            background: "#fff7ed",
+            padding: 16,
+            borderRadius: 8,
+            minWidth: 150,
+          }}
+        >
+          <strong style={{ fontSize: 26 }}>
+            {datasets.reduce(
+              (total, item) => total + (item.resources?.length || 0),
+              0
+            )}
+          </strong>
+          <div>Arquivos disponíveis</div>
+        </div>
+      </div>
+
+      <label>Filtrar conjuntos</label>
+      <select
+        style={inputStyle}
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+      >
+        <option value="all">Todos os conjuntos</option>
+        {classifications.map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+
+      {filteredDatasets.length === 0 && (
+        <p>Nenhum conjunto encontrado nessa categoria.</p>
+      )}
+
+      {filteredDatasets.map((dataset) => (
+        <section
+          key={dataset.id}
+          style={{
+            border: "1px solid #dbe2ea",
+            borderRadius: 8,
+            padding: 18,
+            marginBottom: 14,
+            background: "#fff",
+          }}
+        >
+          <h3 style={{ marginTop: 0 }}>{dataset.title}</h3>
+
+          <p>
+            <strong>Órgão responsável:</strong>{" "}
+            {dataset.organization || "Não informado"}
+          </p>
+
+          <p>
+            <strong>Identificador:</strong> {dataset.dataset_name}
+          </p>
+
+          <p>
+            <strong>Arquivos disponíveis:</strong>{" "}
+            {dataset.resources?.length || 0}
+          </p>
+
+          {dataset.notes && (
+            <p>
+              <strong>Descrição:</strong> {dataset.notes}
+            </p>
+          )}
+
+          <p>
+            <strong>Última coleta:</strong>{" "}
+            {dataset.collected_at
+              ? new Date(dataset.collected_at).toLocaleString("pt-BR")
+              : "Não informada"}
+          </p>
+
+          <label>
+            <strong>Classificação do conjunto</strong>
+          </label>
+
+          <select
+            style={inputStyle}
+            value={dataset.classification}
+            disabled={savingClassification === dataset.id}
+            onChange={(e) =>
+              updateClassification(dataset, e.target.value)
+            }
+          >
+            {classifications.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+
+          {dataset.resources?.length > 0 && (
+            <div>
+              <strong>Arquivos e links:</strong>
+
+              <ul>
+                {dataset.resources.map((resource) => (
+                  <li key={resource.id} style={{ marginTop: 8 }}>
+                    {resource.name || "Arquivo sem nome"}{" "}
+                    ({resource.format || "Formato não informado"})
+                    {" — "}
+                    <a
+                      href={resource.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Acessar arquivo
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      ))}
+
+      <hr style={{ margin: "32px 0" }} />
 
       <h2>Cadastrar nova fonte</h2>
 
