@@ -47,8 +47,13 @@ const sources = [
   },
   {
     title: "ALEAC — documentação de dados abertos",
-    detail: "Documenta endpoints para despesas, funcionários, terceirizados, estagiários e gestores/fiscais de contratos, além da API SAPL.",
+    detail: "API pública documentada com GET /funcionario, /terceirizado, /despesa, /estagiario, /gestor-fiscal-contrato, /obra, /receita e /acordos-e-convenios. A documentação foi catalogada; os registros nominais não são copiados para esta plataforma. A coleta prioriza totais agregados e valores oficiais.",
     url: "https://app.al.ac.leg.br/dados-abertos"
+  },
+  {
+    title: "ALEAC — Lei Estadual nº 4.820/2026 (PCCR e cargos em comissão)",
+    detail: "Institui o novo PCCR da ALEAC. O Anexo I prevê 280 vagas no quadro efetivo; o Anexo IV define valores-base das simbologias CNE, DAS, SP e FG. Os quantitativos ocupados e a folha efetivamente paga não são presumidos a partir da lei.",
+    url: "https://app.al.ac.leg.br/legisla-e/legislacao/visualizar/9829"
   },
   {
     title: "ALEAC — Relatório de Gestão Fiscal, despesa com pessoal",
@@ -87,7 +92,7 @@ export default function MetodologiaPage() {
         <p className="directory-intro">
           O Banco de Dados Políticos AC organiza informações públicas sobre mandatos,
           atividade institucional, estrutura administrativa e avaliações cidadãs.
-          Esta página explica os critérios de publicação e identifica as fontes consultadas.
+          Esta página explica os critérios de publicação e identifica as fontes consultadas. As tabelas legais de remuneração são apresentadas separadamente da folha efetivamente paga e da quantidade de cargos ocupados.
         </p>
 
         <div className="profile-section">
