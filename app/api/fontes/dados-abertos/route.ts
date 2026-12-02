@@ -4,6 +4,28 @@ import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "nodejs";
 
+type ProfileData = {
+  role: string;
+  active: boolean;
+};
+
+type CkanDataset = {
+  id: string;
+  name: string;
+  title: string;
+  notes: string | null;
+  organization?: {
+    title?: string;
+  } | null;
+  metadata_modified?: string | null;
+  resources?: Array<{
+    id: string;
+    name: string;
+    format: string;
+    url: string;
+  }>;
+};
+
 export async function POST(request: Request) {
   let supabase: ReturnType<typeof createClient> | null = null;
   let runId: string | null = null;
@@ -26,7 +48,9 @@ export async function POST(request: Request) {
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
       {
         global: {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
         auth: {
           autoRefreshToken: false,
@@ -45,13 +69,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role, active")
-      .eq("id", authData.user.id)
-      .single();
+    const { data: profileData, error: profileError } =
+      await supabase
+        .from("profiles")
+        .select("role, active")
+        .eq("id", authData.user.id)
+        .single();
+
+    const profile = profileData as unknown as ProfileData | null;
 
     if (
+      profileError ||
       !profile ||
       profile.role !== "primary" ||
       profile.active !== true
@@ -65,35 +93,43 @@ export async function POST(request: Request) {
     const registeredUrl =
       "https://www.dados.ac.gov.br/api/3/action/package_search";
 
-    const { data: source, error: sourceError } = await supabase
-      .from("data_sources")
-      .select("id")
-      .eq("source_url", registeredUrl)
-      .limit(1)
-      .single();
+    const { data: sourceData, error: sourceError } =
+      await supabase
+        .from("data_sources")
+        .select("id")
+        .eq("source_url", registeredUrl)
+        .limit(1)
+        .single();
+
+    const source = sourceData as unknown as { id: string } | null;
 
     if (sourceError || !source) {
       return NextResponse.json(
-        { error: "Fonte do Portal de Dados Abertos não cadastrada." },
+        {
+          error: "Fonte do Portal de Dados Abertos não cadastrada.",
+        },
         { status: 404 }
       );
     }
 
     sourceId = source.id;
 
-    const { data: run, error: runError } = await supabase
-      .from("data_import_runs")
-      .insert({
-        source_id: source.id,
-        status: "running",
-      })
-      .select("id")
-      .single();
+    const { data: runData, error: runError } =
+      await supabase
+        .from("data_import_runs")
+        .insert({
+          source_id: source.id,
+          status: "running",
+        })
+        .select("id")
+        .single();
+
+    const run = runData as unknown as { id: string } | null;
 
     if (runError || !run) {
       throw new Error(
         "Não foi possível iniciar o registro da consulta: " +
-        (runError?.message || "erro desconhecido")
+          (runError?.message || "erro desconhecido")
       );
     }
 
@@ -104,7 +140,9 @@ export async function POST(request: Request) {
     const listResponse = await fetch(
       `${apiBase}/package_list`,
       {
-        headers: { Accept: "application/json" },
+        headers: {
+          Accept: "application/json",
+        },
         cache: "no-store",
         signal: AbortSignal.timeout(20000),
       }
@@ -112,57 +150,73 @@ export async function POST(request: Request) {
 
     if (!listResponse.ok) {
       throw new Error(
-        `Portal respondeu com HTTP ${listResponse.status}`
+        `Portal respondeu com HTTP ${listResponse.status}.`
       );
     }
 
     const listResult = await listResponse.json();
 
-    if (!listResult.success || !Array.isArray(listResult.result)) {
-      throw new Error("A API não retornou uma lista válida de conjuntos.");
+    if (
+      !listResult.success ||
+      !Array.isArray(listResult.result)
+    ) {
+      throw new Error(
+        "A API não retornou uma lista válida de conjuntos."
+      );
     }
 
     const packageNames: string[] = listResult.result;
 
-    const catalog = [];
+    const detailResults = await Promise.all(
+      packageNames.map(async (packageName) => {
+        try {
+          const detailResponse = await fetch(
+            `${apiBase}/package_show?id=${encodeURIComponent(packageName)}`,
+            {
+              headers: {
+                Accept: "application/json",
+              },
+              cache: "no-store",
+              signal: AbortSignal.timeout(15000),
+            }
+          );
 
-    for (const packageName of packageNames) {
-      const detailResponse = await fetch(
-        `${apiBase}/package_show?id=${encodeURIComponent(packageName)}`,
-        {
-          headers: { Accept: "application/json" },
-          cache: "no-store",
-          signal: AbortSignal.timeout(20000),
+          if (!detailResponse.ok) {
+            return null;
+          }
+
+          const detailResult = await detailResponse.json();
+
+          if (
+            !detailResult.success ||
+            !detailResult.result
+          ) {
+            return null;
+          }
+
+          return detailResult.result as CkanDataset;
+        } catch {
+          return null;
         }
-      );
+      })
+    );
 
-      if (!detailResponse.ok) {
-        continue;
-      }
-
-      const detailResult = await detailResponse.json();
-
-      if (!detailResult.success || !detailResult.result) {
-        continue;
-      }
-
-      const dataset = detailResult.result;
-
-      catalog.push({
+    const catalog = detailResults
+      .filter((dataset): dataset is CkanDataset => dataset !== null)
+      .map((dataset) => ({
         id: dataset.id,
         name: dataset.name,
         title: dataset.title,
         notes: dataset.notes,
         organization: dataset.organization?.title || null,
         metadata_modified: dataset.metadata_modified || null,
-        resources: (dataset.resources || []).map((resource: any) => ({
+        resources: (dataset.resources || []).map((resource) => ({
           id: resource.id,
           name: resource.name,
           format: resource.format,
           url: resource.url,
         })),
-      });
-    }
+      }));
 
     const { error: updateRunError } = await supabase
       .from("data_import_runs")
@@ -176,11 +230,11 @@ export async function POST(request: Request) {
     if (updateRunError) {
       throw new Error(
         "Consulta realizada, mas houve erro ao registrar o resultado: " +
-        updateRunError.message
+          updateRunError.message
       );
     }
 
-    await supabase
+    const { error: updateSourceError } = await supabase
       .from("data_sources")
       .update({
         last_sync_at: new Date().toISOString(),
@@ -189,21 +243,34 @@ export async function POST(request: Request) {
       })
       .eq("id", sourceId);
 
+    if (updateSourceError) {
+      throw new Error(
+        "Consulta realizada, mas não foi possível atualizar a fonte: " +
+          updateSourceError.message
+      );
+    }
+
     return NextResponse.json({
       success: true,
       message: "Catálogo consultado com sucesso.",
       total: catalog.length,
+      total_identificados: packageNames.length,
       datasets: catalog,
     });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMessage =
+      error instanceof Error
+        ? error.message
+        : "Erro desconhecido na integração.";
+
     if (supabase && runId) {
       await supabase
         .from("data_import_runs")
         .update({
           status: "failed",
           finished_at: new Date().toISOString(),
-          error_message: error.message || "Erro na integração.",
+          error_message: errorMessage,
         })
         .eq("id", runId);
     }
@@ -213,7 +280,7 @@ export async function POST(request: Request) {
         .from("data_sources")
         .update({
           sync_status: "failed",
-          last_error: error.message || "Erro na integração.",
+          last_error: errorMessage,
         })
         .eq("id", sourceId);
     }
@@ -221,7 +288,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Erro na integração.",
+        error: errorMessage,
       },
       { status: 500 }
     );
