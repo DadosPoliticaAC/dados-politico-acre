@@ -11,6 +11,7 @@ type Mandate = { id: string; position: string; sphere: string; start_date: strin
 type Action = { id: string; action_type: string; title: string; description: string | null; protocol_number: string | null; action_date: string | null; status: string | null; outcome_date: string | null; official_url: string | null; source_agency: string | null; verified: boolean; source_checked_at: string | null };
 type Commitment = { id: string; title: string; description: string | null; status: string; campaign_source_url: string | null; evidence_url: string | null; evaluation_notes: string | null; verified: boolean; source_checked_at: string | null };
 type Staff = { id: string; reference_month: string; staff_type: string; category: string | null; staff_count: number | null; monthly_cost: number | null; source_agency: string | null; source_url: string | null; verified: boolean; collected_at: string | null };
+type RatingSummary = { average_score: number; total_ratings: number };
 
 const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Lei", request:"Requerimento", indication:"Indicação", motion:"Moção", vote:"Votação", speech:"Pronunciamento", attendance:"Presença", other:"Outra atividade" };
 const statusNames: Record<string,string> = { active:"Em exercício", elected:"Eleita — posse futura", finished:"Encerrado", interrupted:"Interrompido", not_evaluated:"Não avaliado", in_progress:"Em andamento", completed:"Concluído", partially_completed:"Parcialmente concluído", not_completed:"Não concluído" };
@@ -33,18 +34,20 @@ export default function PoliticianProfilePage() {
   const [actions,setActions] = useState<Action[]>([]);
   const [commitments,setCommitments] = useState<Commitment[]>([]);
   const [staff,setStaff] = useState<Staff[]>([]);
+  const [ratingSummary,setRatingSummary] = useState<RatingSummary|null>(null);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
 
   useEffect(() => {
     let active = true;
     async function load() {
-      const [p,m,a,c,s] = await Promise.all([
+      const [p,m,a,c,s,rating] = await Promise.all([
         supabase.from("politicians").select("id,name,photo_url,biography").eq("id",id).maybeSingle(),
         supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,source_name,source_url,source_checked_at,verified,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
         supabase.from("politician_commitments").select("id,title,description,status,campaign_source_url,evidence_url,evaluation_notes,verified,source_checked_at").eq("politician_id",id),
-        supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,collected_at").eq("politician_id",id).order("reference_month",{ascending:false})
+        supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,collected_at").eq("politician_id",id).order("reference_month",{ascending:false}),
+        supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle()
       ]);
       if (!active) return;
       if (p.error || !p.data) setError("Perfil não encontrado ou indisponível.");
@@ -53,6 +56,7 @@ export default function PoliticianProfilePage() {
       setActions((a.data || []) as Action[]);
       setCommitments((c.data || []) as Commitment[]);
       setStaff((s.data || []) as Staff[]);
+      setRatingSummary(rating.data as RatingSummary | null);
       setLoading(false);
     }
     if (id) load();
@@ -114,6 +118,8 @@ export default function PoliticianProfilePage() {
       <section className="profile-section"><h2>Histórico de mandatos</h2>
         {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small>{m.source_url && <a className="profile-source-note" href={m.source_url} target="_blank" rel="noreferrer">Fonte: {m.source_name || "documento de referência"} ↗</a>}</div><span className="record-status">{statusNames[m.status] || m.status} · {verification(m.source_checked_at,m.verified)}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
       </section>
+
+      <section className="profile-section"><h2>Avaliação popular</h2><p className="profile-muted">Média das avaliações de usuários autenticados. Para preservar a privacidade, o resultado só aparece após cinco avaliações. Esta nota representa opinião popular, não desempenho institucional comprovado.</p>{ratingSummary ? <div className="profile-metric-grid"><article className="profile-metric"><span>Nota popular média</span><strong>{Number(ratingSummary.average_score).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})}/10</strong><small>{ratingSummary.total_ratings} avaliações registradas</small></article></div> : <p className="profile-note">Ainda não há avaliações suficientes para publicar uma média. São necessárias pelo menos cinco avaliações.</p>}<p className="profile-note"><Link href="/login">Acesse sua conta</Link> para participar da avaliação popular quando o módulo de votação estiver disponível.</p></section>
 
       <section className="profile-section"><h2>Biografia e histórico político</h2><p className="profile-description">{person.biography || "Biografia ainda não cadastrada."}</p></section>
 
