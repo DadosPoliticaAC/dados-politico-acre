@@ -131,8 +131,8 @@ const sources = [
     url: "https://portalcgm.riobranco.ac.gov.br/portal/responsabilidade-fiscal/relatorio-de-gestao-fiscal/"
   },
   {
-    title: "Rio Branco — série histórica da DTP em 2026 (SICONFI, valores arredondados)",
-    detail: "Série histórica secundária que identifica, com base no SICONFI/RGF Anexo 01, DTP aproximada de R$ 852,0 milhões e 48,72% da RCL no 1º quadrimestre de 2026; e R$ 898,9 milhões e 49,70% no 2º quadrimestre de 2026. Os valores monetários estão arredondados a R$ 0,1 milhão e foram cadastrados apenas como provisórios, sem conferência documental direta. Não representam folha de um único mês. Para publicação como valor exato, conferir o Anexo I oficial.",
+    title: "Rio Branco — série histórica da DTP em 2015–2026 (SICONFI, valores aproximados)",
+    detail: "Série histórica secundária que reproduz dados do SICONFI/RGF Anexo 01 para 35 períodos quadrimestrais entre 2015 e 2026. Os valores monetários são em geral arredondados a R$ 0,1 milhão e permanecem pendentes de conferência direta dos demonstrativos oficiais, exceto o 2º quadrimestre de 2025, conferido no RGF oficial. Em 2026: R$ 852,0 milhões e 48,72% da RCL no 1º quadrimestre; R$ 898,9 milhões e 49,70% no 2º. Não representa folha de um único mês nem valores exatos.",
     url: "https://dailyjournal.news/contas-estaduais/ac"
   },
   {
