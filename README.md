@@ -1,6 +1,6 @@
-# Banco de Dados Políticos AC
+# Observatório Político do Acre
 
-Portal independente de organização e acompanhamento de informações públicas sobre mandatos políticos no Acre, com recorte inicial a partir de 2024.
+Plataforma independente de organização e acompanhamento de informações públicas sobre mandatos políticos no Acre, com recorte inicial a partir de 2024.
 
 ## Funcionalidades implementadas
 
@@ -20,7 +20,7 @@ Portal independente de organização e acompanhamento de informações públicas
 - `/login` — autenticação administrativa.
 - `/admin` — fontes e catálogo de dados.
 - `/admin/cadastros` — cadastro de políticos e mandatos.
-- `/admin/monitoramento` — atividade, compromissos e pessoal agregado.
+- `/admin/monitoramento` — atividade, compromissos, pessoal agregado e revisão de fontes documentais.
 
 ## Requisitos e execução local
 
@@ -30,7 +30,7 @@ Portal independente de organização e acompanhamento de informações públicas
 
 ## Dados, fontes e transparência
 
-A plataforma depende de registros efetivamente cadastrados e de fontes identificadas. Ausência de registro não significa zero, inexistência de atividade ou vacância de cargo. Informações não verificadas devem permanecer identificadas como tal. Projetos apresentados, projetos aprovados e leis sancionadas são categorias distintas.
+A plataforma depende de registros efetivamente cadastrados e de fontes identificadas. Ausência de registro não significa zero, inexistência de atividade ou vacância de cargo. Informações não verificadas devem permanecer identificadas como tal. Os 58 mandatos iniciais têm fonte de referência cadastrada, mas permanecem pendentes de conferência individual; não devem ser apresentados como verificados. Projetos apresentados, projetos aprovados e leis sancionadas são categorias distintas.
 
 Dados de pessoal devem ser apresentados somente de forma agregada, sem nomes, CPF ou registros individuais de servidores. Indicadores oficiais, avaliações editoriais e avaliações populares devem permanecer separados.
 
