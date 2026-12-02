@@ -64,9 +64,19 @@ export default function PoliticianProfilePage() {
   const staffCount = latestStaff ? staff.filter(x => x.reference_month === latestStaff.reference_month).reduce((sum,x) => sum + (x.staff_count ?? 0), 0) : null;
   const latestStaffRows = latestStaff ? staff.filter(x => x.reference_month === latestStaff.reference_month) : [];
   const staffCost = latestStaffRows.length && latestStaffRows.every(x => x.monthly_cost !== null) ? latestStaffRows.reduce((sum,x) => sum + (x.monthly_cost as number), 0) : null;
-  const approvedProjects = actions.filter(x => x.action_type === "bill" && /aprovad|sancionad|promulgad/i.test(x.status || "")).length;
-  const ongoingProjects = actions.filter(x => x.action_type === "bill" && /andamento|tramita|comiss|pendente/i.test(x.status || "")).length;
-  const decidedProjects = actions.filter(x => x.action_type === "bill" && /aprovad|sancionad|promulgad|rejeitad|arquivad/i.test(x.status || "")).length;
+  const normalizedStatus = (value: string | null) => (value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const isApproved = (value: string | null) => {
+    const status = normalizedStatus(value);
+    return /aprovad|sancionad|promulgad/.test(status) && !/nao.?aprovad|rejeitad|arquivad/.test(status);
+  };
+  const isOngoing = (value: string | null) => {
+    const status = normalizedStatus(value);
+    return /andamento|tramita|comiss|pendente/.test(status) && !/encerrad|arquivad/.test(status);
+  };
+  const isDecided = (value: string | null) => isApproved(value) || /rejeitad|arquivad/.test(normalizedStatus(value));
+  const approvedProjects = actions.filter(x => x.action_type === "bill" && isApproved(x.status)).length;
+  const ongoingProjects = actions.filter(x => x.action_type === "bill" && isOngoing(x.status)).length;
+  const decidedProjects = actions.filter(x => x.action_type === "bill" && isDecided(x.status)).length;
   const performanceRate = decidedProjects ? Math.round(approvedProjects / decidedProjects * 100) : null;
   const chartMax = Math.max(approvedProjects, ongoingProjects, 1);
 
