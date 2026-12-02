@@ -156,11 +156,6 @@ const sources = [
     url: "https://transparencia.riobranco.ac.gov.br/portal-transparencia/"
   },
   {
-    title: "Prefeitura de Cruzeiro do Sul — Portal do Servidor",
-    detail: "Reúne informações e atalhos oficiais sobre servidores, diárias, pessoal e folha de pagamento.",
-    url: "https://www.cruzeirodosul.ac.gov.br/paginas/portal-do-servidor"
-  },
-  {
     title: "Prefeitura de Acrelândia — Portal da Transparência",
     detail: "Portal oficial com áreas identificadas para despesas, pessoal e folhas de pagamento, contratos, licitações, obras, receitas, relatórios fiscais e dados abertos. A existência das consultas foi catalogada; os registros ainda não foram importados para a base.",
     url: "https://www.acrelandia.ac.gov.br/paginas/transparencia"
