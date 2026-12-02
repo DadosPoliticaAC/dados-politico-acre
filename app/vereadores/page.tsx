@@ -5,7 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type Municipality = { id: number; name: string };
-type Mandate = { id: string; politician_id: string; position: string; status: string; verified: boolean; source_name: string | null; source_url: string | null; politicians: { name: string } | null };
+type Mandate = { id: string; politician_id: string; municipality_id: number | null; position: string; status: string; verified: boolean; source_name: string | null; source_url: string | null; politicians: { name: string } | null };
 
 const TSE_URL = "https://dadosabertos.tse.jus.br/dataset/resultados-2024";
 const TSE_RESULTS_URL = "https://www.tse.jus.br/eleicoes/resultados-eleicoes";
@@ -22,7 +22,7 @@ export default function VereadoresPage() {
       const [municipalityResult, mandateResult] = await Promise.all([
         supabase.from("municipalities").select("id,name").order("name"),
         supabase.from("mandates")
-          .select("id,politician_id,position,status,verified,source_name,source_url,politicians(name)")
+          .select("id,politician_id,municipality_id,position,status,verified,source_name,source_url,politicians(name)")
           .ilike("position", "%vereador%"),
       ]);
       if (!alive) return;
@@ -42,8 +42,7 @@ export default function VereadoresPage() {
   const active = mandates.filter((m) => m.status === "active");
   const grouped = municipalities.map((municipality) => {
     const rows = mandates.filter((m) => {
-      const row = m as Mandate & { municipality_id?: number };
-      return row.municipality_id === municipality.id;
+      return m.municipality_id === municipality.id;
     });
     return { ...municipality, rows };
   });
