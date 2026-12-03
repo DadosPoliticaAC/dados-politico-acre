@@ -34,11 +34,11 @@ export default function Home() {
   return (
     <main>
       <header className="header wrap">
-        <a className="brand" href="#inicio" aria-label="Banco de Dados Políticos AC - início">
-          <span className="brand-mark" aria-hidden="true"><span style={{fontWeight: 800, fontSize: 17}}>BD</span></span>
+        <a className="brand" href="#inicio" aria-label="O Seringal - início">
+          <span className="brand-mark" aria-hidden="true"><img src="/seringal-logo.webp" alt="" /></span>
           <span className="brand-copy">
-            <strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong>
-            <small>BASE PÚBLICA DE MANDATOS E FISCALIZAÇÃO</small>
+            <strong>O SERINGAL</strong>
+            <small>DADOS MINUCIOSOS DO SEU POLÍTICO FAVORITO (OU NÃO).</small>
           </span>
         </a>
         <nav className="nav">
@@ -53,9 +53,9 @@ export default function Home() {
         <div className="hero-grid" />
         <div className="wrap hero-content">
           <span className="section-kicker">PORTAL INDEPENDENTE · ACRE</span>
-          <h1>Informação pública.<br /><em>Fiscalização cidadã.</em></h1>
+          <h1>O Seringal.<br /><em>Política sem verniz.</em></h1>
           <p className="hero-lead">
-            Consulte o histórico de cada político, sua remuneração, atuação legislativa e estrutura de gabinete, com fontes identificadas.
+            Dados minuciosos do seu político favorito (ou não). Consulte remuneração, atuação legislativa, equipe, gastos de gabinete e histórico de cada mandato, com fontes identificadas.
           </p>
 
           <div className="search-panel" id="consulta">
@@ -118,12 +118,12 @@ export default function Home() {
       <footer>
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href="#inicio">
-            <span className="brand-mark" aria-hidden="true"><span style={{fontWeight: 800, fontSize: 17}}>BD</span></span>
-            <span className="brand-copy"><strong>BANCO DE DADOS <b>POLÍTICOS AC</b></strong><small>BASE PÚBLICA DE MANDATOS E FISCALIZAÇÃO</small></span>
+            <span className="brand-mark" aria-hidden="true"><img src="/seringal-logo.webp" alt="" /></span>
+            <span className="brand-copy"><strong>O SERINGAL</strong><small>DADOS MINUCIOSOS DO SEU POLÍTICO FAVORITO (OU NÃO).</small></span>
           </a>
           <p>Projeto independente · Acre, Brasil</p>
           <Link href="/metodologia">Metodologia e critérios</Link>
-          <span className="copyright">© 2026 Banco de Dados Políticos AC</span>
+          <span className="copyright">© 2026 O Seringal</span>
         </div>
         <div className="wrap footer-disclaimer">Dados sujeitos à disponibilidade das fontes oficiais. A plataforma não substitui os canais oficiais de transparência.</div>
       </footer>
