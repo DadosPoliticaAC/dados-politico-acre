@@ -104,9 +104,14 @@ export default function PoliticianProfilePage() {
     setSavingRating(false);
   }
 
-  const latestStaff = staff.length ? staff[0] : null;
-  const staffCount = latestStaff ? staff.filter(x => x.reference_month === latestStaff.reference_month).reduce((sum,x) => sum + (x.staff_count ?? 0), 0) : null;
-  const latestStaffRows = latestStaff ? staff.filter(x => x.reference_month === latestStaff.reference_month) : [];
+  const verifiedStaff = staff.filter(x => x.verified);
+  const verifiedCompensation = compensation.filter(x => x.verified);
+  const verifiedLegislativeStaff = legislativeStaff.filter(x => x.verified);
+  const verifiedLegislativeExpenses = legislativeExpenses.filter(x => x.verified);
+  const verifiedActions = actions.filter(x => x.verified);
+  const latestStaff = verifiedStaff.length ? verifiedStaff[0] : null;
+  const staffCount = latestStaff ? verifiedStaff.filter(x => x.reference_month === latestStaff.reference_month).reduce((sum,x) => sum + (x.staff_count ?? 0), 0) : null;
+  const latestStaffRows = latestStaff ? verifiedStaff.filter(x => x.reference_month === latestStaff.reference_month) : [];
   const staffCost = latestStaffRows.length && latestStaffRows.every(x => x.monthly_cost !== null) ? latestStaffRows.reduce((sum,x) => sum + (x.monthly_cost as number), 0) : null;
   const normalizedStatus = (value: string | null) => (value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
   const isApproved = (value: string | null) => {
@@ -118,9 +123,9 @@ export default function PoliticianProfilePage() {
     return /andamento|tramita|comiss|pendente/.test(status) && !/encerrad|arquivad/.test(status);
   };
   const isDecided = (value: string | null) => isApproved(value) || /rejeitad|arquivad/.test(normalizedStatus(value));
-  const approvedProjects = actions.filter(x => x.action_type === "bill" && isApproved(x.status)).length;
-  const ongoingProjects = actions.filter(x => x.action_type === "bill" && isOngoing(x.status)).length;
-  const decidedProjects = actions.filter(x => x.action_type === "bill" && isDecided(x.status)).length;
+  const approvedProjects = verifiedActions.filter(x => x.action_type === "bill" && isApproved(x.status)).length;
+  const ongoingProjects = verifiedActions.filter(x => x.action_type === "bill" && isOngoing(x.status)).length;
+  const decidedProjects = verifiedActions.filter(x => x.action_type === "bill" && isDecided(x.status)).length;
   const performanceRate = decidedProjects ? Math.round(approvedProjects / decidedProjects * 100) : null;
   const chartMax = Math.max(approvedProjects, ongoingProjects, 1);
 
@@ -142,14 +147,14 @@ export default function PoliticianProfilePage() {
         <div className="profile-metric-grid">
           <article className="profile-metric"><span>Pessoal no último mês informado</span><strong>{staffCount === null ? "—" : staffCount.toLocaleString("pt-BR")}</strong><small>{latestStaff ? latestStaff.reference_month : "Sem dados cadastrados"}</small></article>
           <article className="profile-metric"><span>Custo mensal agregado de pessoal</span><strong>{staffCost === null ? "—" : money(staffCost)}</strong><small>{latestStaff ? latestStaff.reference_month : "Sem dados cadastrados"}</small></article>
-          <article className="profile-metric"><span>Projetos aprovados</span><strong>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</strong><small>Com situação registrada como aprovada, sancionada ou promulgada</small></article>
-          <article className="profile-metric"><span>Projetos em curso</span><strong>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</strong><small>Com situação registrada como em andamento, tramitação, comissão ou pendente</small></article>
+          <article className="profile-metric"><span>Projetos aprovados</span><strong>{verifiedActions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</strong><small>Com situação registrada como aprovada, sancionada ou promulgada</small></article>
+          <article className="profile-metric"><span>Projetos em curso</span><strong>{verifiedActions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</strong><small>Com situação registrada como em andamento, tramitação, comissão ou pendente</small></article>
           <article className="profile-metric"><span>Taxa de aprovação registrada</span><strong>{performanceRate === null ? "—" : performanceRate + "%"}</strong><small>{decidedProjects ? "Aprovados ÷ projetos com desfecho registrado" : "Sem projetos com desfecho suficiente"}</small></article>
-          <article className="profile-metric"><span>Remuneração bruta do mandato</span><strong>{compensation.length ? money(compensation[0].gross_monthly) : "—"}</strong><small>{compensation[0] ? `${compensation[0].reference_month} · ${compensation[0].compensation_type}` : "Valor oficial ainda não cadastrado"}</small></article>
+          <article className="profile-metric"><span>Remuneração bruta do mandato</span><strong>{verifiedCompensation.length ? money(verifiedCompensation[0].gross_monthly) : "—"}</strong><small>{verifiedCompensation[0] ? `${verifiedCompensation[0].reference_month} · ${verifiedCompensation[0].compensation_type}` : "Valor oficial ainda não conferido"}</small></article>
         </div>
         <div className="profile-data-charts" aria-label="Gráficos de dados individuais do político">
-          <article className={`profile-data-chart ${compensation.length ? "" : "is-empty"}`}>
-            <div className="profile-data-chart-heading"><h3>Remuneração ao longo do mandato</h3><span>{compensation.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
+          <article className={`profile-data-chart ${verifiedCompensation.length ? "" : "is-empty"}`}>
+            <div className="profile-data-chart-heading"><h3>Remuneração ao longo do mandato</h3><span>{verifiedCompensation.length ? "Fonte conferida" : "Aguardando dados conferidos"}</span></div>
             <div className="profile-data-chart-plot">
               <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
               <div className={`profile-chart-columns ${compensation.length ? "" : "is-empty"}`}>
@@ -158,19 +163,19 @@ export default function PoliticianProfilePage() {
             </div>
             {!compensation.length && <p className="profile-chart-empty">Sem registros de remuneração para compor a série histórica.</p>}
           </article>
-          <article className={`profile-data-chart ${legislativeStaff.length ? "" : "is-empty"}`}>
-            <div className="profile-data-chart-heading"><h3>Equipe do gabinete</h3><span>{legislativeStaff.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
+          <article className={`profile-data-chart ${verifiedLegislativeStaff.length ? "" : "is-empty"}`}>
+            <div className="profile-data-chart-heading"><h3>Equipe do gabinete</h3><span>{verifiedLegislativeStaff.length ? "Fonte conferida" : "Aguardando dados conferidos"}</span></div>
             <div className="profile-chart-rows">
-              {["Assessores","Comissionados","Outros vínculos"].map((label,i)=><div className="profile-chart-row" key={label}><span>{label}</span><div className="profile-chart-track"><i className={legislativeStaff.length ? "" : "empty"} style={{width:legislativeStaff.length ? Math.min(100,legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length/Math.max(legislativeStaff.length,1)*100)+"%" : "0%"}}/></div><b>{legislativeStaff.length ? legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length : "—"}</b></div>)}
+              {["Assessores","Comissionados","Outros vínculos"].map((label,i)=><div className="profile-chart-row" key={label}><span>{label}</span><div className="profile-chart-track"><i className={legislativeStaff.length ? "" : "empty"} style={{width:verifiedLegislativeStaff.length ? Math.min(100,verifiedLegislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length/Math.max(verifiedLegislativeStaff.length,1)*100)+"%" : "0%"}}/></div><b>{verifiedLegislativeStaff.length ? verifiedLegislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length : "—"}</b></div>)}
             </div>
             {!legislativeStaff.length && <p className="profile-chart-empty">A estrutura do gráfico está pronta; os quantitativos serão exibidos após a importação da equipe deste gabinete.</p>}
           </article>
-          <article className={`profile-data-chart ${legislativeExpenses.length ? "" : "is-empty"}`}>
-            <div className="profile-data-chart-heading"><h3>Despesas individualizadas do gabinete</h3><span>{legislativeExpenses.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
+          <article className={`profile-data-chart ${verifiedLegislativeExpenses.length ? "" : "is-empty"}`}>
+            <div className="profile-data-chart-heading"><h3>Despesas individualizadas do gabinete</h3><span>{verifiedLegislativeExpenses.length ? "Fonte conferida" : "Aguardando dados conferidos"}</span></div>
             <div className="profile-chart-plot">
               <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
               <div className={`profile-chart-columns ${legislativeExpenses.length ? "" : "is-empty"}`}>
-                {(legislativeExpenses.length ? legislativeExpenses.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "expense-empty-"+i}><i className={`expense ${row ? "" : "empty"}`} style={{height:row ? Math.max(8,Math.min(100,Number(row.amount)/Math.max(...legislativeExpenses.map(x=>Number(x.amount)||0),1)*100))+"%" : "0%"}}/><small>{row ? date(row.expense_date) : "—"}</small></div>)}
+                {(verifiedLegislativeExpenses.length ? verifiedLegislativeExpenses.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "expense-empty-"+i}><i className={`expense ${row ? "" : "empty"}`} style={{height:row ? Math.max(8,Math.min(100,Number(row.amount)/Math.max(...verifiedLegislativeExpenses.map(x=>Number(x.amount)||0),1)*100))+"%" : "0%"}}/><small>{row ? date(row.expense_date) : "—"}</small></div>)}
               </div>
             </div>
             {!legislativeExpenses.length && <p className="profile-chart-empty">Nenhuma despesa individualizada foi importada para este gabinete.</p>}
@@ -178,7 +183,7 @@ export default function PoliticianProfilePage() {
         </div>
         <div className="profile-chart">
           <h3>Projetos legislativos registrados</h3>
-          <div className="profile-chart-row"><span>Aprovados</span><div className="profile-chart-track"><i className={actions.some(x=>x.action_type==="bill") ? "" : "empty"} style={{width: (approvedProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</b></div>
+          <div className="profile-chart-row"><span>Aprovados</span><div className="profile-chart-track"><i className={verifiedActions.some(x=>x.action_type==="bill") ? "" : "empty"} style={{width: (approvedProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</b></div>
           <div className="profile-chart-row"><span>Em curso</span><div className="profile-chart-track"><i className={`ongoing ${actions.some(x=>x.action_type==="bill") ? "" : "empty"}`} style={{width: (ongoingProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</b></div>
           <p className="profile-note">A classificação depende do texto de situação registrado em cada proposição. A taxa não mede qualidade, impacto ou relevância das propostas e não substitui análise qualitativa.</p>
         </div>
