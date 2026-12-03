@@ -1310,6 +1310,11 @@ select:focus-visible, textarea:focus-visible {
 .profile-chart-column { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; min-width:0; }
 .profile-chart-column i { display:block; width:min(28px,70%); min-height:2px; background:#087a3e; border-radius:2px 2px 0 0; opacity:.82; }
 .profile-chart-column i.expense { background:#597a9a; }
+.profile-data-chart.is-empty .profile-chart-columns { background:repeating-linear-gradient(to top,transparent 0,transparent 36px,#e5e7eb 37px,#e5e7eb 38px); }
+.profile-chart-column i.empty, .profile-chart-track i.empty { background:#d1d5db !important; opacity:1; }
+.profile-chart-column i.empty { min-height:0; height:0; }
+.profile-data-chart.is-empty .profile-chart-heading span { color:#9ca3af; }
+.profile-data-chart.is-empty .profile-chart-track { background:#f1f2f4; }
 .profile-chart-column small { font-size:8px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
 .profile-chart-rows { min-height:130px; display:flex; flex-direction:column; justify-content:center; }
 .profile-chart-empty { color:var(--muted); font-size:10px; line-height:1.6; margin-top:12px; }
