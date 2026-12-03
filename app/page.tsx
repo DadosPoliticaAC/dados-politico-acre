@@ -41,12 +41,7 @@ export default function Home() {
             <small>DADOS MINUCIOSOS DO SEU POLÍTICO FAVORITO (OU NÃO).</small>
           </span>
         </a>
-        <nav className="nav">
-          <a href="#consulta">Consultar políticos</a>
-          <a href="/ranking">Ranking</a>
-          <a href="/vereadores">Vereadores</a>
-          <a href="/metodologia">Metodologia</a>
-        </nav>
+
       </header>
 
       <section className="hero" id="inicio">
