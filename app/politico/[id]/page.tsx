@@ -148,29 +148,29 @@ export default function PoliticianProfilePage() {
           <article className="profile-metric"><span>Remuneração bruta do mandato</span><strong>{compensation.length ? money(compensation[0].gross_monthly) : "—"}</strong><small>{compensation[0] ? `${compensation[0].reference_month} · ${compensation[0].compensation_type}` : "Valor oficial ainda não cadastrado"}</small></article>
         </div>
         <div className="profile-data-charts" aria-label="Gráficos de dados individuais do político">
-          <article className="profile-data-chart">
+          <article className={`profile-data-chart ${compensation.length ? "" : "is-empty"}`}>
             <div className="profile-data-chart-heading"><h3>Remuneração ao longo do mandato</h3><span>{compensation.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
             <div className="profile-data-chart-plot">
               <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
-              <div className="profile-chart-columns">
-                {(compensation.length ? compensation.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "salary-empty-"+i}><i style={{height:row?.gross_monthly ? Math.max(8,Math.min(100,row.gross_monthly/Math.max(...compensation.map(x=>x.gross_monthly||0),1)*100))+"%" : "8%"}}/><small>{row?.reference_month || "—"}</small></div>)}
+              <div className={`profile-chart-columns ${compensation.length ? "" : "is-empty"}`}>
+                {(compensation.length ? compensation.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "salary-empty-"+i}><i className={row ? "" : "empty"} style={{height:row?.gross_monthly ? Math.max(8,Math.min(100,row.gross_monthly/Math.max(...compensation.map(x=>x.gross_monthly||0),1)*100))+"%" : "0%"}}/><small>{row?.reference_month || "—"}</small></div>)}
               </div>
             </div>
             {!compensation.length && <p className="profile-chart-empty">Sem registros de remuneração para compor a série histórica.</p>}
           </article>
-          <article className="profile-data-chart">
+          <article className={`profile-data-chart ${legislativeStaff.length ? "" : "is-empty"}`}>
             <div className="profile-data-chart-heading"><h3>Equipe do gabinete</h3><span>{legislativeStaff.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
             <div className="profile-chart-rows">
-              {["Assessores","Comissionados","Outros vínculos"].map((label,i)=><div className="profile-chart-row" key={label}><span>{label}</span><div className="profile-chart-track"><i style={{width:legislativeStaff.length ? Math.min(100,legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length/Math.max(legislativeStaff.length,1)*100)+"%" : "0%"}}/></div><b>{legislativeStaff.length ? legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length : "—"}</b></div>)}
+              {["Assessores","Comissionados","Outros vínculos"].map((label,i)=><div className="profile-chart-row" key={label}><span>{label}</span><div className="profile-chart-track"><i className={legislativeStaff.length ? "" : "empty"} style={{width:legislativeStaff.length ? Math.min(100,legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length/Math.max(legislativeStaff.length,1)*100)+"%" : "0%"}}/></div><b>{legislativeStaff.length ? legislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length : "—"}</b></div>)}
             </div>
             {!legislativeStaff.length && <p className="profile-chart-empty">A estrutura do gráfico está pronta; os quantitativos serão exibidos após a importação da equipe deste gabinete.</p>}
           </article>
-          <article className="profile-data-chart">
+          <article className={`profile-data-chart ${legislativeExpenses.length ? "" : "is-empty"}`}>
             <div className="profile-data-chart-heading"><h3>Despesas individualizadas do gabinete</h3><span>{legislativeExpenses.length ? "Dados cadastrados" : "Aguardando dados"}</span></div>
             <div className="profile-chart-plot">
               <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
-              <div className="profile-chart-columns">
-                {(legislativeExpenses.length ? legislativeExpenses.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "expense-empty-"+i}><i className="expense" style={{height:row ? Math.max(8,Math.min(100,Number(row.amount)/Math.max(...legislativeExpenses.map(x=>Number(x.amount)||0),1)*100))+"%" : "8%"}}/><small>{row ? date(row.expense_date) : "—"}</small></div>)}
+              <div className={`profile-chart-columns ${legislativeExpenses.length ? "" : "is-empty"}`}>
+                {(legislativeExpenses.length ? legislativeExpenses.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "expense-empty-"+i}><i className={`expense ${row ? "" : "empty"}`} style={{height:row ? Math.max(8,Math.min(100,Number(row.amount)/Math.max(...legislativeExpenses.map(x=>Number(x.amount)||0),1)*100))+"%" : "0%"}}/><small>{row ? date(row.expense_date) : "—"}</small></div>)}
               </div>
             </div>
             {!legislativeExpenses.length && <p className="profile-chart-empty">Nenhuma despesa individualizada foi importada para este gabinete.</p>}
@@ -178,8 +178,8 @@ export default function PoliticianProfilePage() {
         </div>
         <div className="profile-chart">
           <h3>Projetos legislativos registrados</h3>
-          <div className="profile-chart-row"><span>Aprovados</span><div className="profile-chart-track"><i style={{width: (approvedProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</b></div>
-          <div className="profile-chart-row"><span>Em curso</span><div className="profile-chart-track"><i className="ongoing" style={{width: (ongoingProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</b></div>
+          <div className="profile-chart-row"><span>Aprovados</span><div className="profile-chart-track"><i className={actions.some(x=>x.action_type==="bill") ? "" : "empty"} style={{width: (approvedProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? approvedProjects : "—"}</b></div>
+          <div className="profile-chart-row"><span>Em curso</span><div className="profile-chart-track"><i className={`ongoing ${actions.some(x=>x.action_type==="bill") ? "" : "empty"}`} style={{width: (ongoingProjects/chartMax*100)+"%"}} /></div><b>{actions.some(x=>x.action_type==="bill") ? ongoingProjects : "—"}</b></div>
           <p className="profile-note">A classificação depende do texto de situação registrado em cada proposição. A taxa não mede qualidade, impacto ou relevância das propostas e não substitui análise qualitativa.</p>
         </div>
       </section>
