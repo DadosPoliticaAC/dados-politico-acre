@@ -157,28 +157,28 @@ export default function PoliticianProfilePage() {
             <div className="profile-data-chart-heading"><h3>Remuneração ao longo do mandato</h3><span>{verifiedCompensation.length ? "Fonte conferida" : "Aguardando dados conferidos"}</span></div>
             <div className="profile-data-chart-plot">
               <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
-              <div className={`profile-chart-columns ${compensation.length ? "" : "is-empty"}`}>
-                {(compensation.length ? compensation.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "salary-empty-"+i}><i className={row ? "" : "empty"} style={{height:row?.gross_monthly ? Math.max(8,Math.min(100,row.gross_monthly/Math.max(...compensation.map(x=>x.gross_monthly||0),1)*100))+"%" : "0%"}}/><small>{row?.reference_month || "—"}</small></div>)}
+              <div className={`profile-chart-columns ${verifiedCompensation.length ? "" : "is-empty"}`}>
+                {(verifiedCompensation.length ? verifiedCompensation.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "salary-empty-"+i}><i className={row ? "" : "empty"} style={{height:row?.gross_monthly ? Math.max(8,Math.min(100,row.gross_monthly/Math.max(...verifiedCompensation.map(x=>x.gross_monthly||0),1)*100))+"%" : "0%"}}/><small>{row?.reference_month || "—"}</small></div>)}
               </div>
             </div>
-            {!compensation.length && <p className="profile-chart-empty">Sem registros de remuneração para compor a série histórica.</p>}
+            {!verifiedCompensation.length && <p className="profile-chart-empty">Sem registros de remuneração para compor a série histórica.</p>}
           </article>
           <article className={`profile-data-chart ${verifiedLegislativeStaff.length ? "" : "is-empty"}`}>
             <div className="profile-data-chart-heading"><h3>Equipe do gabinete</h3><span>{verifiedLegislativeStaff.length ? "Fonte conferida" : "Aguardando dados conferidos"}</span></div>
             <div className="profile-chart-rows">
-              {["Assessores","Comissionados","Outros vínculos"].map((label,i)=><div className="profile-chart-row" key={label}><span>{label}</span><div className="profile-chart-track"><i className={legislativeStaff.length ? "" : "empty"} style={{width:verifiedLegislativeStaff.length ? Math.min(100,verifiedLegislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length/Math.max(verifiedLegislativeStaff.length,1)*100)+"%" : "0%"}}/></div><b>{verifiedLegislativeStaff.length ? verifiedLegislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length : "—"}</b></div>)}
+              {["Assessores","Comissionados","Outros vínculos"].map((label,i)=><div className="profile-chart-row" key={label}><span>{label}</span><div className="profile-chart-track"><i className={verifiedLegislativeStaff.length ? "" : "empty"} style={{width:verifiedLegislativeStaff.length ? Math.min(100,verifiedLegislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length/Math.max(verifiedLegislativeStaff.length,1)*100)+"%" : "0%"}}/></div><b>{verifiedLegislativeStaff.length ? verifiedLegislativeStaff.filter(x=>i===0? /assessor/i.test(x.position_title):i===1? /comission/i.test(x.employment_type||""):true).length : "—"}</b></div>)}
             </div>
-            {!legislativeStaff.length && <p className="profile-chart-empty">A estrutura do gráfico está pronta; os quantitativos serão exibidos após a importação da equipe deste gabinete.</p>}
+            {!verifiedLegislativeStaff.length && <p className="profile-chart-empty">A estrutura do gráfico está pronta; os quantitativos serão exibidos após a importação da equipe deste gabinete.</p>}
           </article>
           <article className={`profile-data-chart ${verifiedLegislativeExpenses.length ? "" : "is-empty"}`}>
             <div className="profile-data-chart-heading"><h3>Despesas individualizadas do gabinete</h3><span>{verifiedLegislativeExpenses.length ? "Fonte conferida" : "Aguardando dados conferidos"}</span></div>
             <div className="profile-chart-plot">
               <div className="profile-chart-axis"><span>R$</span><span>—</span><span>—</span><span>0</span></div>
-              <div className={`profile-chart-columns ${legislativeExpenses.length ? "" : "is-empty"}`}>
+              <div className={`profile-chart-columns ${verifiedLegislativeExpenses.length ? "" : "is-empty"}`}>
                 {(verifiedLegislativeExpenses.length ? verifiedLegislativeExpenses.slice(0,6).reverse() : Array.from({length:6},(_,i)=>null)).map((row,i)=><div className="profile-chart-column" key={row?.id || "expense-empty-"+i}><i className={`expense ${row ? "" : "empty"}`} style={{height:row ? Math.max(8,Math.min(100,Number(row.amount)/Math.max(...verifiedLegislativeExpenses.map(x=>Number(x.amount)||0),1)*100))+"%" : "0%"}}/><small>{row ? date(row.expense_date) : "—"}</small></div>)}
               </div>
             </div>
-            {!legislativeExpenses.length && <p className="profile-chart-empty">Nenhuma despesa individualizada foi importada para este gabinete.</p>}
+            {!verifiedLegislativeExpenses.length && <p className="profile-chart-empty">Nenhuma despesa individualizada foi importada para este gabinete.</p>}
           </article>
         </div>
         <div className="profile-chart">
