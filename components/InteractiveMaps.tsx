@@ -177,7 +177,7 @@ export default function InteractiveMaps() {
   const selectedFlagSource = selectedFlag?.fonte?.pagina
     || (missingFlagFile ? commonsPageUrl(missingFlagFile) : null);
   return (
-    <section className="interactive-maps section-pad" id="mapa-interativo">
+    <section className="interactive-maps section-pad" id="mapas">
       <div className="wrap">
         <div className="section-heading map-heading">
           <div>
