@@ -82,10 +82,16 @@ export default function ConsultaPage() {
     return () => { active = false; };
   }, [scope, office]);
 
-  const filtered = useMemo(() => rows.filter((row) => {
-    if (scope === "municipio" && (!row.municipalities?.name || normalize(row.municipalities.name) !== normalize(municipality))) return false;
-    return true;
-  }), [rows, scope, municipality]);
+  const filtered = useMemo(() => rows
+    .filter((row) => {
+      if (scope === "municipio" && (!row.municipalities?.name || normalize(row.municipalities.name) !== normalize(municipality))) return false;
+      return true;
+    })
+    .sort((a, b) => {
+      const priority = (status: string) => status === "active" || status === "elected" ? 0 : 1;
+      return priority(a.status) - priority(b.status) ||
+        (a.politicians?.name || "").localeCompare(b.politicians?.name || "", "pt-BR");
+    }), [rows, scope, municipality]);
 
   return (
     <main className="directory-page">
