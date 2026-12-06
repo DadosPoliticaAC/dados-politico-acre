@@ -163,8 +163,11 @@ export async function POST(request: Request) {
 
     const packageNames: string[] = listResult.result;
 
-    const detailResults = await Promise.all(
-      packageNames.map(async (packageName) => {
+    const selectedPackageNames = packageNames.slice(0, 250);
+    const detailResults: (CkanDataset | null)[] = [];
+    for (let offset = 0; offset < selectedPackageNames.length; offset += 8) {
+      const batch = await Promise.all(
+        selectedPackageNames.slice(offset, offset + 8).map(async (packageName) => {
         try {
           const detailResponse = await fetch(
             `${apiBase}/package_show?id=${encodeURIComponent(packageName)}`,
@@ -195,7 +198,9 @@ export async function POST(request: Request) {
           return null;
         }
       })
-    );
+      );
+      detailResults.push(...batch);
+    }
 
     const catalog = detailResults
       .filter(
@@ -331,7 +336,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: false,
-        error: errorMessage,
+        error: "Não foi possível concluir a consulta. Tente novamente mais tarde.",
       },
       { status: 500 }
     );
