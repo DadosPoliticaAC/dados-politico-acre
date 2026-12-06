@@ -1,6 +1,6 @@
 import Link from "next/link";
 import HomeConsultation from "@/components/HomeConsultation";
-import MapsOnDemand from "@/components/MapsOnDemand";
+import InteractiveMap from "@/components/InteractiveMaps";
 
 export default function Home() {
   return (
@@ -28,7 +28,7 @@ export default function Home() {
         </div>
       </section>
 
-      <MapsOnDemand />
+      <InteractiveMap />
 
       <section className="numbers wrap" aria-label="Abrangência do portal">
         <div className="numbers-intro">
