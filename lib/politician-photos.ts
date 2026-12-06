@@ -1,3 +1,7 @@
+const officialPhotos: Record<string, string> = {
+  "gladson cameli": "https://gladsoncameli.com.br/_assets/figma-hero.Ewerh0eG_ZH7w8D.webp",
+};
+
 const chamberIds: Record<string, string> = {
   "alan rick": "178836",
   "antonia lucia": "123756",
@@ -16,6 +20,8 @@ function normalizeName(value: string) {
 
 export function politicianPhoto(name: string, savedUrl?: string | null) {
   if (savedUrl) return savedUrl;
-  const id = chamberIds[normalizeName(name)];
+  const normalized = normalizeName(name);
+  if (officialPhotos[normalized]) return officialPhotos[normalized];
+  const id = chamberIds[normalized];
   return id ? `https://www.camara.leg.br/internet/deputado/bandep/pagina_do_deputado/${id}.jpg` : null;
 }
