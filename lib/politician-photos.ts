@@ -1,5 +1,5 @@
 const officialPhotos: Record<string, string> = {
-  "gladson cameli": "https://gladsoncameli.com.br/_assets/figma-hero.Ewerh0eG_ZH7w8D.webp",
+  "gladson cameli": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Retrato_oficial_Gladson_Cameli_2019.jpg",
 };
 
 const chamberIds: Record<string, string> = {
