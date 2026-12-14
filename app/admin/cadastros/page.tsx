@@ -76,7 +76,9 @@ export default function CadastrosPage() {
     const payload = {
       name: person.name.trim(),
       photo_url: person.photo_url.trim() || null,
-      biography: person.biography.trim() || null
+      biography: person.biography.trim() || null,
+      birth_date: person.birth_date || null,
+      birth_place: person.birth_place.trim() || null
     };
     const { data, error } = await supabase.from("politicians")
       .insert(payload).select("id, name").single();
@@ -88,6 +90,20 @@ export default function CadastrosPage() {
       setMessage("Político cadastrado. Agora vincule o mandato na seção abaixo.");
     }
     setSavingPerson(false);
+  }
+
+  async function saveBirthData(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!birthEditor.politician_id) return;
+    setSavingBirth(true);
+    setMessage("");
+    const { error } = await supabase.from("politicians").update({ birth_date: birthEditor.birth_date || null, birth_place: birthEditor.birth_place.trim() || null, updated_at: new Date().toISOString() }).eq("id", birthEditor.politician_id);
+    if (error) setMessage("Não foi possível atualizar os dados biográficos: " + error.message);
+    else {
+      setPoliticians(current => current.map(item => item.id === birthEditor.politician_id ? { ...item, birth_date: birthEditor.birth_date || null, birth_place: birthEditor.birth_place.trim() || null } : item));
+      setMessage("Dados de nascimento atualizados. A idade será calculada automaticamente no perfil público.");
+    }
+    setSavingBirth(false);
   }
 
   async function createMandate(event: React.FormEvent<HTMLFormElement>) {
@@ -130,6 +146,10 @@ export default function CadastrosPage() {
           <input style={input} required value={person.name} onChange={e => setPerson({ ...person, name: e.target.value })} />
           <label>URL da foto oficial (opcional)</label>
           <input style={input} type="url" value={person.photo_url} onChange={e => setPerson({ ...person, photo_url: e.target.value })} />
+          <label>Data de nascimento (opcional)</label>
+          <input style={input} type="date" value={person.birth_date} onChange={e => setPerson({ ...person, birth_date: e.target.value })} />
+          <label>Local de nascimento / naturalidade (opcional)</label>
+          <input style={input} value={person.birth_place} onChange={e => setPerson({ ...person, birth_place: e.target.value })} placeholder="Município - UF" />
           <label>Biografia e histórico político (opcional)</label>
           <textarea style={{ ...input, minHeight: 110 }} value={person.biography} onChange={e => setPerson({ ...person, biography: e.target.value })} />
           <button style={button} disabled={savingPerson}>{savingPerson ? "Salvando…" : "Cadastrar político"}</button>
@@ -137,7 +157,24 @@ export default function CadastrosPage() {
       </section>
 
       <section style={card}>
-        <h2>2. Vincular mandato</h2>
+        <h2>2. Dados biográficos dos políticos já cadastrados</h2>
+        <p>Selecione qualquer perfil para preencher ou corrigir data e local de nascimento. A idade é calculada automaticamente a partir da data.</p>
+        <form onSubmit={saveBirthData}>
+          <label>Político</label>
+          <select style={input} required value={birthEditor.politician_id} onChange={e => { const selected = politicians.find(item => item.id === e.target.value); setBirthEditor({ politician_id: e.target.value, birth_date: selected?.birth_date || "", birth_place: selected?.birth_place || "" }); }}>
+            <option value="">Selecione o político</option>
+            {politicians.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select>
+          <label>Data de nascimento</label>
+          <input style={input} type="date" value={birthEditor.birth_date} onChange={e => setBirthEditor({ ...birthEditor, birth_date: e.target.value })} />
+          <label>Local de nascimento / naturalidade</label>
+          <input style={input} value={birthEditor.birth_place} onChange={e => setBirthEditor({ ...birthEditor, birth_place: e.target.value })} placeholder="Município - UF" />
+          <button style={button} disabled={savingBirth || !birthEditor.politician_id}>{savingBirth ? "Salvando…" : "Salvar dados biográficos"}</button>
+        </form>
+      </section>
+
+      <section style={card}>
+        <h2>3. Vincular mandato</h2>
         <form onSubmit={createMandate}>
           <label>Político</label>
           <select style={input} required value={mandate.politician_id} onChange={e => setMandate({ ...mandate, politician_id: e.target.value })}>
