@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { politicianPhoto } from "@/lib/politician-photos";
 
-type Politician = { id: string; name: string; photo_url: string | null; biography: string | null };
+type Politician = { id: string; name: string; photo_url: string | null; biography: string | null; birth_date: string | null; birth_place: string | null };
 type Mandate = { id: string; position: string; sphere: string; start_date: string | null; end_date: string | null; status: string; source_name: string | null; source_url: string | null; source_checked_at: string | null; verified: boolean; municipalities: { name: string } | null; parties: { acronym: string } | null };
 type Action = { id: string; action_type: string; title: string; description: string | null; protocol_number: string | null; action_date: string | null; status: string | null; outcome_date: string | null; official_url: string | null; source_agency: string | null; verified: boolean; source_checked_at: string | null };
 type Commitment = { id: string; title: string; description: string | null; status: string; campaign_source_url: string | null; evidence_url: string | null; evaluation_notes: string | null; verified: boolean; source_checked_at: string | null };
@@ -20,6 +20,7 @@ const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Le
 const statusNames: Record<string,string> = { active:"Em exercício", elected:"Eleita — posse futura", finished:"Encerrado", interrupted:"Interrompido", not_evaluated:"Não avaliado", in_progress:"Em andamento", completed:"Concluído", partially_completed:"Parcialmente concluído", not_completed:"Não concluído" };
 
 function date(value: string | null) { return value ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR") : "Não informado"; }
+function ageFromBirthDate(value: string | null) { if (!value) return null; const [year,month,day] = value.split("-").map(Number); const today = new Date(); let age = today.getFullYear() - year; if (today.getMonth() + 1 < month || (today.getMonth() + 1 === month && today.getDate() < day)) age--; return age >= 0 ? age : null; }
 function verification(value: string | null, verified: boolean) {
   if (!verified) return "Não verificado";
   if (!value) return "Verificado; data da conferência não informada";
@@ -52,7 +53,7 @@ export default function PoliticianProfilePage() {
     let active = true;
     async function load() {
       const [p,m,a,c,s,comp,lsm,le,rating,user] = await Promise.all([
-        supabase.from("politicians").select("id,name,photo_url,biography").eq("id",id).maybeSingle(),
+        supabase.from("politicians").select("id,name,photo_url,biography,birth_date,birth_place").eq("id",id).maybeSingle(),
         supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,source_name,source_url,source_checked_at,verified,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
         supabase.from("politician_commitments").select("id,title,description,status,campaign_source_url,evidence_url,evaluation_notes,verified,source_checked_at").eq("politician_id",id),
@@ -137,7 +138,7 @@ export default function PoliticianProfilePage() {
       <Link href="/consulta" className="directory-back">← Voltar à consulta</Link>
       <section className="profile-hero">
         <div className="profile-photo">{politicianPhoto(person.name, person.photo_url) ? <img src={politicianPhoto(person.name, person.photo_url)!} alt={"Foto oficial de " + person.name}/> : <span>{person.name.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>}</div>
-        <div><span className="section-kicker">PERFIL PÚBLICO</span><h1>{person.name}</h1><p>{mandates[0]?.position || "Cargo não cadastrado"} {mandates[0]?.parties?.acronym ? " · " + mandates[0].parties.acronym : ""}</p><p className="profile-bio-facts">Idade: ainda não cadastrada · Naturalidade: ainda não cadastrada</p></div>
+        <div><span className="section-kicker">PERFIL PÚBLICO</span><h1>{person.name}</h1><p>{mandates[0]?.position || "Cargo não cadastrado"} {mandates[0]?.parties?.acronym ? " · " + mandates[0].parties.acronym : ""}</p><p className="profile-bio-facts">Idade: {ageFromBirthDate(person.birth_date) === null ? "Não informada" : `${ageFromBirthDate(person.birth_date)} anos`} · Nascimento: {date(person.birth_date)} · Naturalidade: {person.birth_place || "Não informada"}</p></div>
       </section>
 
 
