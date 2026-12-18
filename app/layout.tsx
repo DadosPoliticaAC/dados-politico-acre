@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./intelligence-theme.css";
 
 const siteUrl = "https://dados-politico-acre.vercel.app";
 
