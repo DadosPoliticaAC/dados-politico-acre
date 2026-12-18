@@ -33,7 +33,7 @@ export default function Home() {
       <section className="numbers wrap" aria-label="Abrangência do portal">
         <div className="numbers-intro">
           <span className="section-kicker">ABRANGÊNCIA</span>
-          <strong>Mandatos a partir<br />de 2024.</strong>
+          <strong>Mandatos de 2024<br />a 2026.</strong>
         </div>
         <div className="number-item"><strong>22</strong><small>MUNICÍPIOS</small></div>
         <div className="number-item"><strong>03</strong><small>ESFERAS DE GOVERNO</small></div>
