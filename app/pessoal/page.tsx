@@ -157,6 +157,14 @@ export default function PublicStaffPage() {
   const costIsComplete = verifiedRows.length > 0 && verifiedRows.every((row) => row.monthly_cost !== null);
   const verifiedStaffCount = verifiedRows.reduce((total, row) => total + (row.staff_count ?? 0), 0);
   const verifiedMonthlyCost = verifiedRows.reduce((total, row) => total + (row.monthly_cost ?? 0), 0);
+  const statewideAggregate = appointedRows.filter((row) => row.agency === "Administração estadual — 58 órgãos e entidades");
+  const statewideQuantity = (label: string) => statewideAggregate.find((row) => row.position_title === label)?.quantity ?? null;
+  const statewideEffective = statewideQuantity("Vínculos efetivos");
+  const statewideCommissioned = statewideQuantity("Cargos comissionados");
+  const statewideOutsourced = statewideQuantity("Vínculos terceirizados");
+  const statewideTotal = statewideEffective === null || statewideCommissioned === null || statewideOutsourced === null
+    ? null : statewideEffective + statewideCommissioned + statewideOutsourced;
+
 
   const municipalityOptions = useMemo(
     () => Array.from(new Set(
@@ -317,6 +325,14 @@ export default function PublicStaffPage() {
               <h2>Quadro agregado da administração estadual</h2>
               <p className="directory-intro">Quantitativos por órgão e tipo de vínculo, extraídos do relatório da Comissão de Transição Governamental com data-base de 13/11/2026. Estes números descrevem estruturas dos órgãos e não devem ser interpretados como equipe pessoal da governadora ou de um político específico.</p>
               <p className="directory-count">{appointedRows.filter(row => row.sphere === "state").length} registros em {new Set(appointedRows.filter(row => row.sphere === "state").map(row => row.agency)).size} órgãos/entidades cadastrados nesta base.</p>
+              {statewideAggregate.length > 0 && (
+                <div className="profile-metric-grid" style={{ margin: "20px 0" }}>
+                  <article className="profile-metric"><span>Total de vínculos e postos</span><strong>{statewideTotal === null ? "—" : statewideTotal.toLocaleString("pt-BR")}</strong><small>58 órgãos e entidades · data-base 13/11/2026</small></article>
+                  <article className="profile-metric"><span>Vínculos efetivos</span><strong>{statewideEffective === null ? "—" : statewideEffective.toLocaleString("pt-BR")}</strong><small>Quantitativo informado no relatório</small></article>
+                  <article className="profile-metric"><span>Cargos comissionados</span><strong>{statewideCommissioned === null ? "—" : statewideCommissioned.toLocaleString("pt-BR")}</strong><small>Quantitativo agregado</small></article>
+                  <article className="profile-metric"><span>Vínculos terceirizados</span><strong>{statewideOutsourced === null ? "—" : statewideOutsourced.toLocaleString("pt-BR")}</strong><small>Quantitativo agregado</small></article>
+                </div>
+              )}
               {appointedRows.filter(row => row.sphere === "state").length === 0 ? <div className="directory-empty">Não há quadro agregado importado.</div> : (
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", background: "#fff" }}>
