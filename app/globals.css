@@ -1351,3 +1351,14 @@ select:focus-visible, textarea:focus-visible {
   letter-spacing: .8px;
   margin-top: 14px;
 }
+
+.portal-links-section { padding-top: 38px; padding-bottom: 48px; }
+.portal-links-section h2 { color: var(--navy); font-size: clamp(24px, 3vw, 34px); margin: 10px 0; }
+.portal-links-section > p { color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 700px; margin-bottom: 20px; }
+.portal-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.portal-links a { display: block; min-width: 0; padding: 18px; border: 1px solid var(--line); background: white; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+.portal-links a:hover { border-color: var(--green); transform: translateY(-2px); }
+.portal-links strong { display: block; color: var(--navy); font-size: 13px; }
+.portal-links small { display: block; color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 7px; }
+@media (max-width: 760px) { .portal-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .portal-links { grid-template-columns: 1fr; } }
