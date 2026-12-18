@@ -43,7 +43,8 @@ export default function PoliticianProfilePage() {
   const [compensation,setCompensation] = useState<Compensation[]>([]);
   const [legislativeStaff,setLegislativeStaff] = useState<LegislativeStaffMember[]>([]);
   const [legislativeExpenses,setLegislativeExpenses] = useState<LegislativeExpense[]>([]);
-  const [activitySummaries,setActivitySummaries] = useState<LegislativeActivitySummary[]>([]);\n  const [amendments,setAmendments] = useState<ParliamentaryAmendment[]>([]);
+  const [activitySummaries,setActivitySummaries] = useState<LegislativeActivitySummary[]>([]);
+  const [amendments,setAmendments] = useState<ParliamentaryAmendment[]>([]);
   const [ratingSummary,setRatingSummary] = useState<RatingSummary|null>(null);
   const [userId,setUserId] = useState<string|null>(null);
   const [myScore,setMyScore] = useState("");
@@ -64,7 +65,8 @@ export default function PoliticianProfilePage() {
         supabase.from("politician_compensation_snapshots").select("id,reference_month,compensation_type,gross_monthly,net_monthly,allowances_monthly,other_payments_monthly,source_agency,source_url,source_document,verified,notes").eq("politician_id",id).order("reference_month",{ascending:false}),
         supabase.from("legislative_staff_members").select("id,full_name,position_title,employment_type,gross_monthly,net_monthly,reference_month,appointment_date,termination_date,source_agency,source_url,verified").eq("politician_id",id).order("reference_month",{ascending:false}),
         supabase.from("legislative_expenses").select("id,category,description,amount,expense_date,official_record_id,source_name,source_url,verified").eq("politician_id",id).order("expense_date",{ascending:false}),
-        supabase.from("legislative_activity_summaries").select("id,reference_year,bills_authored,other_propositions_authored,indications_authored,motions_authored,requests_authored,proposals_authored,proposals_reported,plenary_votes,speeches,plenary_presence_days,plenary_absences_justified,plenary_absences_unjustified,committee_presence_meetings,committee_absences_justified,committee_absences_unjustified,source_agency,verified").eq("politician_id",id).order("reference_year",{ascending:false}),\n        supabase.from("parliamentary_amendments").select("id,reference_year,amendment_number,beneficiary,municipality,object,justification,custeio_amount,investment_amount,total_amount,paid_amount,conceding_agency,status,source_agency,verified").eq("politician_id",id).order("reference_year",{ascending:false}).order("amendment_number"),
+        supabase.from("legislative_activity_summaries").select("id,reference_year,bills_authored,other_propositions_authored,indications_authored,motions_authored,requests_authored,proposals_authored,proposals_reported,plenary_votes,speeches,plenary_presence_days,plenary_absences_justified,plenary_absences_unjustified,committee_presence_meetings,committee_absences_justified,committee_absences_unjustified,source_agency,verified").eq("politician_id",id).order("reference_year",{ascending:false}),
+        supabase.from("parliamentary_amendments").select("id,reference_year,amendment_number,beneficiary,municipality,object,justification,custeio_amount,investment_amount,total_amount,paid_amount,conceding_agency,status,source_agency,verified").eq("politician_id",id).order("reference_year",{ascending:false}).order("amendment_number"),
         supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle(),
         supabase.auth.getUser()
       ]);
@@ -78,7 +80,8 @@ export default function PoliticianProfilePage() {
       setCompensation((comp.data || []) as Compensation[]);
       setLegislativeStaff((lsm.data || []) as LegislativeStaffMember[]);
       setLegislativeExpenses((le.data || []) as LegislativeExpense[]);
-      setActivitySummaries((las.data || []) as LegislativeActivitySummary[]);\n      setAmendments((amd.data || []) as ParliamentaryAmendment[]);
+      setActivitySummaries((las.data || []) as LegislativeActivitySummary[]);
+      setAmendments((amd.data || []) as ParliamentaryAmendment[]);
       setRatingSummary(rating.data as RatingSummary | null);
       const currentUser = user.data.user;
       setUserId(currentUser?.id || null);
