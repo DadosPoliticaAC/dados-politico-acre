@@ -1,1444 +1,1444 @@
 [
-  {
-    "profile_id": "00c32515-038f-495e-9118-b5e03a1ba22f",
-    "candidate_name": "Neto Dias",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002001989",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "00c646df-286a-4f65-9fe0-37c5bbfc47c5",
-    "candidate_name": "Vlade Vasconcelos",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10002072716",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "01129276-aed3-4b32-890e-66386842351f",
-    "candidate_name": "Racildo Cameli",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002046578",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "011deae2-da42-4b5f-80a3-202a623151b9",
-    "candidate_name": "Luciano da Saúde",
-    "municipality": "Bujari",
-    "sq_candidate": "10002174458",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "01de956d-865d-419c-87c4-f2df8c734a9d",
-    "candidate_name": "Baixinho do Baiano",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002002275",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "083247e9-30ca-42f5-80d1-546f20100422",
-    "candidate_name": "Cleyton Nogueira",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10002033400",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "0b4107aa-4779-4267-85e0-0ad92ff76353",
-    "candidate_name": "Rudson Rogerio",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002085748",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "0c342ff3-fcb3-469c-ae48-7bc63d958366",
-    "candidate_name": "Enio Kulina",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10001910444",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "0cb78e25-5768-4e3c-b69d-189181c69239",
-    "candidate_name": "Zemar",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002195805",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "0d24fd19-30d4-4e07-bde6-75157c17b29d",
-    "candidate_name": "Mariazinha",
-    "municipality": "Bujari",
-    "sq_candidate": "10002174456",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "0e6b2f65-0a0b-47b4-b9e2-daf23ab2c0c1",
-    "candidate_name": "Menudo Melo",
-    "municipality": "Xapuri",
-    "sq_candidate": "10002055701",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "0eed3180-2c45-47dc-90b0-ca9098636a06",
-    "candidate_name": "Girlene da Saúde",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10001950698",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "10cf8693-0a11-490c-a382-929115bd737a",
-    "candidate_name": "Niallen",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10001958283",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "1152f013-4085-45cc-8de7-383f6ed43784",
-    "candidate_name": "Dr Maycon Moreira",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10001986420",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "12dbb4ff-2bff-4342-a17d-9ac2134cfc58",
-    "candidate_name": "Rosileide Farias Redonda",
-    "municipality": "Jordão",
-    "sq_candidate": "10002203259",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "13e04dbc-edc2-4c22-a95a-7cb55aa778dd",
-    "candidate_name": "Prof Kiko",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002207889",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "156107f6-fd3b-43cd-a1b2-e50c7755c83e",
-    "candidate_name": "Géssica do Zé Brasil",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10001910406",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "16d13fec-83a7-4c86-8305-3f15f9322ff4",
-    "candidate_name": "Sebastião Oliveira",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002264238",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "17be1a57-3ca9-4680-a1ee-254ba719bae2",
-    "candidate_name": "Belo",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002002282",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "19ef9b06-7bd5-4324-8abc-44f204879e5e",
-    "candidate_name": "Marcelo Mendonça",
-    "municipality": "Jordão",
-    "sq_candidate": "10001988533",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "1aaea3a9-01c5-44bc-9437-845a11569af1",
-    "candidate_name": "Professora Marileide",
-    "municipality": "Bujari",
-    "sq_candidate": "10002221063",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "1bb5c341-490a-4aa0-b8a2-77b37e3c7a71",
-    "candidate_name": "Nego do Temista",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002046581",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "1cad2983-54d4-4b34-9db6-ac2eb9ef4ca0",
-    "candidate_name": "Alice Rocha",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10002000213",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "1d29bcfe-f37d-415d-a8c0-9803e7bdfd30",
-    "candidate_name": "Diego Paulista",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002183481",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "1db57a91-4b61-4785-887f-919763acae0a",
-    "candidate_name": "Real",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10001998081",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "1def5440-f754-4548-ab76-31f8264b3806",
-    "candidate_name": "Mateus Mota",
-    "municipality": "Feijó",
-    "sq_candidate": "10002148302",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "21802bc5-1d02-431f-b4e1-415a3f8f51b8",
-    "candidate_name": "Professor Amozildo",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001999037",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "24429e57-1d67-43b1-85cd-d845408dae62",
-    "candidate_name": "Elias Daier",
-    "municipality": "Bujari",
-    "sq_candidate": "10002221071",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "256085e2-4274-4dd5-b163-4848e2d9cca8",
-    "candidate_name": "Raiden da Endemias",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002207220",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "275cddcf-872d-46ae-bb6e-a5881ea43337",
-    "candidate_name": "Leonir Furtado",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002290345",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "27651e67-37c6-4625-a391-9e16b9b4fa5b",
-    "candidate_name": "Richard",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002266961",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "2ad4f21f-5079-41d1-a037-8210ce3f7e4d",
-    "candidate_name": "Careca",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002222809",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "2bf76e41-385c-4435-8ee7-1ae0b64cec4c",
-    "candidate_name": "Totó",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002370099",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "2c180846-3e62-4774-a39d-79e6535b9909",
-    "candidate_name": "Eliade",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10002078035",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "2cc5facd-c2d4-4559-b4fd-51bf4903b526",
-    "candidate_name": "Reinaldo Gadelha",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002195560",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "2efff52a-6b5b-4ea7-b476-54bc904144e7",
-    "candidate_name": "Willian Tessinari",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002266964",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "2f4a1f2d-b8d6-4337-b8db-3f6dd5d4c3be",
-    "candidate_name": "Professora Veronice",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10002003714",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "2fc03e71-c2ed-45b8-ae67-775858609f96",
-    "candidate_name": "Zeca do Assis",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002085754",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "30a84a53-91cb-4340-8e19-1bdb416df2df",
-    "candidate_name": "Zé Nunes",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002175294",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "31f8dd7e-98bc-4b68-96c4-1316de3d624c",
-    "candidate_name": "Beto Dantas",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002089402",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "32f0958a-4821-4a18-a1cf-ad84a0415430",
-    "candidate_name": "Francisco Maia",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10002126890",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "3730a1fd-f6a5-4938-9b75-00345eaaba93",
-    "candidate_name": "Beliarte",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002001614",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "39f604e0-fa96-499d-98e3-ffb60ce86aae",
-    "candidate_name": "Jezo",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10002078037",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "3ab282e8-7ff5-4966-bcb1-21e52b220bc8",
-    "candidate_name": "Isaac Moura",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002306260",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "3bdfe78d-0928-4735-ae43-cac923e10fb6",
-    "candidate_name": "Marcelo Silva",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002054795",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "3be08d71-1668-4bec-9ba4-ab8cc617934d",
-    "candidate_name": "Ramisson do Polo",
-    "municipality": "Bujari",
-    "sq_candidate": "10002186186",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "3e6ebcb9-8d31-4a44-a1c7-1998cab04422",
-    "candidate_name": "Jerson Corrêa",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10002002864",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "3fcc1409-d526-4d26-b5f3-c7b7d59e71ee",
-    "candidate_name": "Janaina Furtado",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002222798",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "40490d19-3c82-4f06-8ac7-aeccb372ec66",
-    "candidate_name": "Tucano",
-    "municipality": "Xapuri",
-    "sq_candidate": "10002163840",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "44bcacd1-420d-469f-8fe0-64e3627d439c",
-    "candidate_name": "Marcinho",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002294906",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "455dead3-ac34-4a3e-80d3-580babee9777",
-    "candidate_name": "Jose Henrique",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10002389889",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "45e24b0b-18e8-492e-a67f-1f5be9c1ab64",
-    "candidate_name": "Dim",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002175292",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "4763dd99-ce63-4dec-96e8-3092ff17a719",
-    "candidate_name": "Denis Araujo",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10002126901",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "47de9be3-9502-4219-a26d-e2006f1d5a29",
-    "candidate_name": "Menandro",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10001986419",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "4816327a-16c8-4179-a1dd-f4b180609f89",
-    "candidate_name": "Auricélio Lima",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10001922050",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "48725a49-e38a-4c8b-b236-c5ca87243c77",
-    "candidate_name": "Moura",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10002003701",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "4a38ff36-800e-422e-9158-b09b0e3fbe7e",
-    "candidate_name": "Magila Damasio",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002055514",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "4a77a3c7-64f0-4178-a870-8c7b19e9cd68",
-    "candidate_name": "Nego da Obra",
-    "municipality": "Feijó",
-    "sq_candidate": "10002148303",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "4b83b5ac-975f-4855-b7ae-5a1ad68a9f0f",
-    "candidate_name": "Dikim",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002222803",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "4c2940a2-20c4-40dc-bf3e-cf38c1dca062",
-    "candidate_name": "Junior da Restauração",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002085512",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "4dcba94b-c9e2-4911-9ad2-c2a524dd94cd",
-    "candidate_name": "Rosimar do Rubicon",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10001988194",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "500706b9-c8d0-41a7-a3b1-72c35432a92f",
-    "candidate_name": "Wélio Guedes",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10002153535",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "51350bac-f084-4417-81f3-841b14119cd7",
-    "candidate_name": "Aldemir Sales",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10001950700",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "522a291e-8fe3-4c4a-aaf7-751dd66a5612",
-    "candidate_name": "Alcimar Silva",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002206695",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "52758ee3-20bc-458e-ba71-bee35e811809",
-    "candidate_name": "Williene Jardim",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002091850",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "534bcf2f-b3fc-4378-aec6-7a4ba0fe24ac",
-    "candidate_name": "Juliano Moreira",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10001984701",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "53ce0350-ef8f-49bc-ab50-446a9afc9ab5",
-    "candidate_name": "Luciano Machado",
-    "municipality": "Feijó",
-    "sq_candidate": "10002024500",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "548e6708-7c9f-46bf-b349-86f63caf55de",
-    "candidate_name": "Dedê",
-    "municipality": "Feijó",
-    "sq_candidate": "10002183768",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "57352f58-16bd-4346-a2d3-9affade5b86f",
-    "candidate_name": "Joao Luciano",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002207883",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "573c73ce-c8e5-432d-a99a-c17aff007304",
-    "candidate_name": "Eronildo Marçal",
-    "municipality": "Jordão",
-    "sq_candidate": "10001988527",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "590c0bb9-2dad-4f7c-a7dd-c153f20d7843",
-    "candidate_name": "Patraozinho",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10001984538",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "5a6c47c1-6ef5-44b0-9120-480557578309",
-    "candidate_name": "Rafael Maia",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002090169",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "5a999b4e-454c-4d8b-a01e-d2dba8781391",
-    "candidate_name": "Toinha Cavalcante",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10001987607",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "5d22a140-5e13-405b-bcfa-17f2e09705ee",
-    "candidate_name": "Arife Eliamen",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002222805",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "5d73c312-cb14-49f4-aab9-d27a92f0fa7b",
-    "candidate_name": "Djahilson Americo",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10001950656",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "5f642cba-5945-4ec5-b1e8-760ece636d2b",
-    "candidate_name": "Messi",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10001922046",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "617f0cad-ddde-4e27-a472-e538561a7a4c",
-    "candidate_name": "Pantico",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10002126889",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "62383453-ed09-4630-9117-801194ea6407",
-    "candidate_name": "Careca Gadelha",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002257315",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "633a8713-19c0-4873-b6c4-2a7fef467331",
-    "candidate_name": "Adriano Moto Taxi",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002266965",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "63f0e97c-c6f7-4acf-a4fa-ff275d197605",
-    "candidate_name": "Professor Marcelo",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002235232",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "6486242e-42c1-4161-be35-cb028cb000fb",
-    "candidate_name": "Professor Elizel",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10001984692",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "6526d660-c707-4830-a34e-77d4befb56dc",
-    "candidate_name": "Marivaldo do Antimary",
-    "municipality": "Bujari",
-    "sq_candidate": "10001954241",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "688b601e-6d08-417e-8a4c-227b23397ce0",
-    "candidate_name": "Paulinho Miranda",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002090170",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "6a2e800a-7436-40ac-8015-3b9b7523e68f",
-    "candidate_name": "Cemir",
-    "municipality": "Xapuri",
-    "sq_candidate": "10001934003",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "6afc4998-7dbe-4ca2-b622-b2b3401c73b0",
-    "candidate_name": "Jurandir Araujo",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10001950267",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "6b6a88d4-9a04-49ea-b64c-0ce2603505d4",
-    "candidate_name": "Erisberto",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002085223",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "6c643580-c8aa-41c8-bfe0-dc70b7d72960",
-    "candidate_name": "Rangel Menezes",
-    "municipality": "Xapuri",
-    "sq_candidate": "10002055700",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "6ec8ac6b-44c8-4481-b026-7e64469d18fe",
-    "candidate_name": "Jorge da Laura",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002360033",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "6f6d8c82-1d2e-48d1-85bc-3dc6e2ab204d",
-    "candidate_name": "Marta do Sindicato",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10001932045",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "6f9ad512-6b91-47c4-ab1e-64114f2779bf",
-    "candidate_name": "Batista",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002143874",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "6fd76f35-d8e3-4af0-9a10-516c5d1ff004",
-    "candidate_name": "Jaluza do Val",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001998500",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "70111f27-eb1a-4041-a5db-40c517158efa",
-    "candidate_name": "Roneilson",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001958449",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "71f9c6e5-07fc-4bff-b4f0-ba06edc8fee0",
-    "candidate_name": "Ismael Kaxinawá",
-    "municipality": "Jordão",
-    "sq_candidate": "10001988465",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "72b2f946-41cc-4ad8-9e5f-25d2fec8812f",
-    "candidate_name": "Helissandra Matos",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10002288436",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "72ef51c3-dd26-4069-9f50-20330f6f8dbe",
-    "candidate_name": "Eliene Amorim",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10001984699",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "7553173d-c818-45ad-943f-f3495cb495e1",
-    "candidate_name": "Peta",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002235227",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "79242f45-5045-46c2-8a21-a355d56e0399",
-    "candidate_name": "Obede da V Cinco",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10002175904",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "79bbabfd-b272-47b7-ada3-99e901335687",
-    "candidate_name": "Pedro da Oficina",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002289730",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "79c80cd7-5f14-4105-8b8e-b8309dca0dcc",
-    "candidate_name": "Zeca do Pentencostes",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001998506",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "79f04a69-26ab-424a-b52f-8cbdb4c714c2",
-    "candidate_name": "Fernando Muniz",
-    "municipality": "Jordão",
-    "sq_candidate": "10002238453",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "7ad35773-d6c2-416f-923e-128c48a947d5",
-    "candidate_name": "Dr Vitor Martineli",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10002006750",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "7b81eb84-31eb-49f6-b8a7-cfb47385553c",
-    "candidate_name": "Bruno Machado",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002153579",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "7b8c463b-5d74-4d5b-8c4e-812ef9c094c2",
-    "candidate_name": "Evandro",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001958450",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "7c7018a3-9952-4c4a-93f2-781d9ea5a712",
-    "candidate_name": "Rozildo Lima",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10001940157",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "7d685616-aff1-4d51-92a2-0859126202c8",
-    "candidate_name": "Charmes Diniz",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10002126895",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "7da1c9c9-5abc-4196-a058-354c27e8bddf",
-    "candidate_name": "Kikinha Cordeiro",
-    "municipality": "Xapuri",
-    "sq_candidate": "10002163841",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "800532ac-eb83-481d-a939-ff18b9205a58",
-    "candidate_name": "Rosa do Eurico",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10002006757",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "80c2d596-debe-4bce-aa09-84a4687f81c2",
-    "candidate_name": "Lays Mayra",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10001986423",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "80f90730-cf28-49df-8cf4-03798e6ec818",
-    "candidate_name": "Messias",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10002003638",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "829fb799-fb4e-4b0f-8138-d0bfaf47590c",
-    "candidate_name": "Carlos Beliza",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10001986413",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "838b9ebd-d635-4568-818c-7a4a517238ca",
-    "candidate_name": "Rosiclei",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10002132973",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "8498ddcc-07f2-4580-aff7-ebca25bb809d",
-    "candidate_name": "Carlinhos",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10001932044",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "87e6f126-2efe-4bde-a609-7dec2c55d74c",
-    "candidate_name": "Cleuson",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10001984239",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "88fa5afa-0c4f-492a-9900-f03634d515ba",
-    "candidate_name": "Enfermeira Tammy Lima",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002084584",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "8980cb8c-ad15-4802-9af3-7573426d5dc6",
-    "candidate_name": "Prof° Clarice Lemos",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002179721",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "8abcc779-2940-4e9d-978f-72b2dbdcffde",
-    "candidate_name": "Ronaldo Reis",
-    "municipality": "Feijó",
-    "sq_candidate": "10002024626",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "8bf7ae7d-a317-4d15-859e-3a655b3413ed",
-    "candidate_name": "Oscar Sérgio",
-    "municipality": "Jordão",
-    "sq_candidate": "10002238448",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "8c593117-c015-4521-8a6f-9c6ff73727db",
-    "candidate_name": "Gilson Boiadeiro",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10002007950",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "8cf503fe-9313-49cb-9637-f1c199f92dd2",
-    "candidate_name": "Almir Andrade",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002290347",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "948dce6e-0554-4e6e-9a0f-b42023f50da9",
-    "candidate_name": "Meire do Lanca",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10001910449",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "95587061-19a8-461a-b0cb-46679826c1dd",
-    "candidate_name": "Paula Paixão",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002205870",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "9a5531ea-549f-45e7-a2a3-ba516e686519",
-    "candidate_name": "Enfermeira Meire",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10001984583",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "9b1bfb82-049b-40f0-bfef-d1ddd76294e5",
-    "candidate_name": "Dra Angela Paula",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002264241",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "9c04df98-25b0-43ff-8d8e-88c4c909ca0f",
-    "candidate_name": "Gilsim",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10002087818",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "9c2e144b-db7b-4489-be69-e2efe2e9b70f",
-    "candidate_name": "Alana Souza",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001999437",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "9e14f06b-5a1b-4559-a499-2c8ff45dedbf",
-    "candidate_name": "Chico Vaqueiro",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002207217",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "9f9346d0-c561-479c-8f84-541dbc5aeebc",
-    "candidate_name": "Robson Rodrigues",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002002276",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "a0328710-575f-4738-9967-0d8c6c44e672",
-    "candidate_name": "Orlinete Smyth",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002207214",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "a058c631-7502-49b3-8442-50dca296f45b",
-    "candidate_name": "Professor Clemilton",
-    "municipality": "Xapuri",
-    "sq_candidate": "10001934002",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "a1953857-6d4f-436a-805e-3123f47a7463",
-    "candidate_name": "Pilique",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10001950266",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "a33e23a6-88a2-4cf7-a2fe-a28984df295d",
-    "candidate_name": "Gelson",
-    "municipality": "Bujari",
-    "sq_candidate": "10002186191",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "a4f19673-ce8f-483f-bfd1-e367c3734296",
-    "candidate_name": "Endreo Mendes",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10002033398",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "a50cbfa8-1f7a-4e62-9b85-9296133b881f",
-    "candidate_name": "Vei Pescador",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10002003632",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "a58cde19-64f1-48f7-8421-c77ea0c1ea5c",
-    "candidate_name": "Fedego",
-    "municipality": "Feijó",
-    "sq_candidate": "10002273247",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "a6a6b1d0-48fb-4b13-9eea-10049777d28b",
-    "candidate_name": "Eder do Carvão",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002114090",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "a7bbc099-ad6b-4d6e-b69a-fde9956e9363",
-    "candidate_name": "Izabelle Araujo",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10001950662",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "a8ff9d74-728a-4a9d-9887-72c44e7a7047",
-    "candidate_name": "Piqueno Fortunato",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10002033399",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "a91d15c7-6385-4a8f-b889-e6aab3d0d9b5",
-    "candidate_name": "Betinho do Trazibe",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10001917416",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "a9828bdc-d390-495c-a120-525b2d70aa89",
-    "candidate_name": "Glaucio Pedrosa",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002068068",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "ab157590-9675-46a1-a330-b87aa2072dce",
-    "candidate_name": "James Mourão",
-    "municipality": "Bujari",
-    "sq_candidate": "10002175578",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "ab8e9eeb-8e22-4271-9ee9-c3ae91c0469d",
-    "candidate_name": "Pedro Cláver",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002143868",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "abd3b122-44b4-47a5-aa45-5b4cb5ca239f",
-    "candidate_name": "Rúsie Lima",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001998505",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "abf1cca2-885d-491e-b2c9-758651ea2b66",
-    "candidate_name": "Ronaldo Ferraz",
-    "municipality": "Xapuri",
-    "sq_candidate": "10002098409",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "ad8fd92b-f347-48e9-a635-1b17702c8165",
-    "candidate_name": "Txai Shane Hunikui",
-    "municipality": "Jordão",
-    "sq_candidate": "10001988469",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "af0e5509-db70-4528-bc4a-d2d846e2c9c5",
-    "candidate_name": "Paraná",
-    "municipality": "Xapuri",
-    "sq_candidate": "10002098410",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "b1ea05de-592c-4b82-836b-4dc7990763e9",
-    "candidate_name": "Anagildo Câmara",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002055509",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "b3048a56-bb36-4631-9aba-83653abea137",
-    "candidate_name": "Maria Vasconcelos",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10002033396",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "b41dad5a-6e8d-41d0-b025-3f2b97b2b3ce",
-    "candidate_name": "Ivanete Figueiredo",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10001940137",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "b4591dac-92ee-4194-be54-02ab7e4e6d4a",
-    "candidate_name": "Joice Lopes",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10001958280",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "b586a540-2769-48e2-b5f0-f1cc9eb939bd",
-    "candidate_name": "Cleo",
-    "municipality": "Feijó",
-    "sq_candidate": "10002302741",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "b5a14fea-7a18-4c2c-87c7-d87100cfc43f",
-    "candidate_name": "Cleyde do Ronaldo",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002294903",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "b83cfd06-9e40-4b9c-9614-fe65a49ed0d5",
-    "candidate_name": "Telma Queiroz",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002084581",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "bb82be7d-219e-46d5-9063-64cc1f3e611b",
-    "candidate_name": "Pastor Acirlenildo",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002089357",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "bbdf3db6-51ae-4ae2-bbd1-c53e02cfe464",
-    "candidate_name": "James Arcênio",
-    "municipality": "Jordão",
-    "sq_candidate": "10001988531",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "bc666b6b-8240-485d-a3a2-aaf379535523",
-    "candidate_name": "Professor Jean Almeida",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001999439",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "bcd0f62a-57ff-4928-a9aa-0e838dd9b62f",
-    "candidate_name": "Denis Augusto Kaxinawa",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10002172284",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "bcf2a802-7fc8-4cbc-99b0-7d28f04244f0",
-    "candidate_name": "Marconde",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002266960",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "bdc2a57b-a03f-4053-99a4-4190bbf66d0a",
-    "candidate_name": "Veinha do Valmar",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002089349",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "bf1825e7-a9a4-4962-866d-a07e4f966438",
-    "candidate_name": "Prof Rogério",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10001984245",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "bf6e788a-3eee-400e-8386-47642c26634c",
-    "candidate_name": "Rogerio Ribeiro",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002175293",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "bf7c7ce5-70b4-4765-aec1-7750a4dfd596",
-    "candidate_name": "Dhony Gomes",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10001984872",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "c0183a56-5d68-498d-8bfe-84dc437838b4",
-    "candidate_name": "Prof Charles",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10002172094",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "c02278f2-67eb-4846-9cd5-a2db35fc8633",
-    "candidate_name": "Lucélia Borges",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002257319",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "c108ec0a-519a-4905-828e-7972d2bcc873",
-    "candidate_name": "Pastor João da Cruz",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10001984385",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "c5325118-5de7-4cde-b310-882847dc2f1d",
-    "candidate_name": "Professor José Francisco",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002054801",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "c56f85c0-8eb7-45dd-8268-9bddeba13f5c",
-    "candidate_name": "Zé do Bó",
-    "municipality": "Plácido de Castro",
-    "sq_candidate": "10002294902",
-    "sg_ue": "01511"
-  },
-  {
-    "profile_id": "c6c50008-c7f5-4748-904a-c5a08fd20d5e",
-    "candidate_name": "Ernizia Araújo",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002205863",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "c7196951-49d4-4857-bd6a-702e45c7928f",
-    "candidate_name": "Ivoneide Bernardino",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10001998078",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "c75bec22-4c35-4422-8e9f-652c63e6a5b5",
-    "candidate_name": "Elilson Teles",
-    "municipality": "Rodrigues Alves",
-    "sq_candidate": "10002055511",
-    "sg_ue": "01082"
-  },
-  {
-    "profile_id": "c7eb75fb-9dff-4e95-af5d-68eb8e2f4188",
-    "candidate_name": "James Carvalho",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10002224557",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "c8448c73-71cc-4b69-a216-2c5cc10ce90e",
-    "candidate_name": "Marizete Matias",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10001950707",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "cae40021-3e47-42ae-ace4-ab65217b9cf4",
-    "candidate_name": "Tatu do Bem",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002087647",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "cf45cfd9-3629-4083-b1a0-87e7a9c75b47",
-    "candidate_name": "Lenon",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002084582",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "cfaa6afb-ce11-44cb-a93a-0a6e3f2c22ce",
-    "candidate_name": "Jean da Saúde",
-    "municipality": "Xapuri",
-    "sq_candidate": "10001945582",
-    "sg_ue": "01490"
-  },
-  {
-    "profile_id": "d06a248b-77de-4f47-9155-7383e5e3cdfa",
-    "candidate_name": "Lenilson Baquer",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10001984695",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "d2808e49-0cc1-4e71-a773-beaa14b0c05c",
-    "candidate_name": "Rosildo Cassiano",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002001610",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "d45fa721-3969-40a5-ad13-8851c27f7c37",
-    "candidate_name": "Jorge da Serraria",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002089347",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "d5395a46-3b63-4027-a12a-71704c763e9d",
-    "candidate_name": "Rozeno Melo",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10001917413",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "d6ecb5d9-137c-4f72-9547-70b6836c4599",
-    "candidate_name": "Joel Puyanawa",
-    "municipality": "Mâncio Lima",
-    "sq_candidate": "10001999035",
-    "sg_ue": "01090"
-  },
-  {
-    "profile_id": "d847e071-4222-4c3a-9ca4-df32654b9043",
-    "candidate_name": "Leildo",
-    "municipality": "Feijó",
-    "sq_candidate": "10002273255",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "d9ea1447-818a-412a-98a5-5bf0b5c65a65",
-    "candidate_name": "Manoel Bezerra",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002207884",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "da99e02f-ba27-4923-9b59-d4b7c35b144a",
-    "candidate_name": "Sandrão",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002084580",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "dc0a0511-fe9e-4f85-8149-4a218939d70d",
-    "candidate_name": "Felipe Pacheco",
-    "municipality": "Capixaba",
-    "sq_candidate": "10002008730",
-    "sg_ue": "01015"
-  },
-  {
-    "profile_id": "dce9bee4-931f-4fa8-9993-297bb27a1e8e",
-    "candidate_name": "Laura Yslen",
-    "municipality": "Jordão",
-    "sq_candidate": "10001988529",
-    "sg_ue": "01104"
-  },
-  {
-    "profile_id": "e1acb2bd-d8e6-4ce6-89d9-27b57a985784",
-    "candidate_name": "Prof Luan Luz",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10002134565",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "e3e98128-b14e-4ffa-816b-6da6f1d01bb6",
-    "candidate_name": "Tarcisio",
-    "municipality": "Feijó",
-    "sq_candidate": "10002024635",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "e4121b96-7d36-4da6-8db6-bfcade70711f",
-    "candidate_name": "Cleomar Portela",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10001950704",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "e4520f04-a06a-4fa9-bb5f-7e3fa975c856",
-    "candidate_name": "Ivanir Vasconcelos",
-    "municipality": "Acrelândia",
-    "sq_candidate": "10001917417",
-    "sg_ue": "01120"
-  },
-  {
-    "profile_id": "e4e86752-d954-4f0e-b640-e866a8e9f4b9",
-    "candidate_name": "Professora Vanda Aguiar",
-    "municipality": "Feijó",
-    "sq_candidate": "10002271859",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "e64956b3-ed23-422d-8645-330d4ae7849b",
-    "candidate_name": "Marquinho Tiburcio",
-    "municipality": "Brasiléia",
-    "sq_candidate": "10002290349",
-    "sg_ue": "01058"
-  },
-  {
-    "profile_id": "e65ef5a8-f433-4fce-bd9f-83364eb34563",
-    "candidate_name": "Valtair",
-    "municipality": "Porto Acre",
-    "sq_candidate": "10002172098",
-    "sg_ue": "01023"
-  },
-  {
-    "profile_id": "e7cde761-4274-4f97-8739-640e5afecf0d",
-    "candidate_name": "Cleide Silva",
-    "municipality": "Porto Walter",
-    "sq_candidate": "10002002273",
-    "sg_ue": "01066"
-  },
-  {
-    "profile_id": "e89b90d5-0a55-4343-87bf-e057dc6b2cec",
-    "candidate_name": "Miro Bispo",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10001931889",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "e8b06aa5-6169-490b-99f7-ba926095384a",
-    "candidate_name": "Célio Vaz",
-    "municipality": "Manoel Urbano",
-    "sq_candidate": "10001907922",
-    "sg_ue": "01554"
-  },
-  {
-    "profile_id": "ea4dc5e6-a362-41de-98aa-e33e0d340892",
-    "candidate_name": "Prof Fatima Cruz",
-    "municipality": "Marechal Thaumaturgo",
-    "sq_candidate": "10002085752",
-    "sg_ue": "01040"
-  },
-  {
-    "profile_id": "eb4d08e8-b01c-459c-a569-5633f69979ed",
-    "candidate_name": "Chico Batista",
-    "municipality": "Tarauacá",
-    "sq_candidate": "10002089355",
-    "sg_ue": "01473"
-  },
-  {
-    "profile_id": "ebf6de82-9388-49d1-b0d8-1b4f0d778fb9",
-    "candidate_name": "Mário Kaxinawá",
-    "municipality": "Feijó",
-    "sq_candidate": "10002115868",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "edfc2519-0d87-4caa-9d3d-01eff45fe5a3",
-    "candidate_name": "Bida",
-    "municipality": "Feijó",
-    "sq_candidate": "10002115877",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "ef5195e2-a1f3-4b2d-8980-23d53a688c57",
-    "candidate_name": "Tom Cabeleireiro",
-    "municipality": "Sena Madureira",
-    "sq_candidate": "10001998082",
-    "sg_ue": "01457"
-  },
-  {
-    "profile_id": "f441efe5-7931-4fad-bff4-077b4801f10d",
-    "candidate_name": "Leiri do Mixico",
-    "municipality": "Senador Guiomard",
-    "sq_candidate": "10002114088",
-    "sg_ue": "01538"
-  },
-  {
-    "profile_id": "f651b05b-cde9-4a04-b88b-34cdffe3605e",
-    "candidate_name": "Thyero",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10001987598",
-    "sg_ue": "01570"
-  },
-  {
-    "profile_id": "f808e996-b9de-4669-b7f9-fa19d3448dd9",
-    "candidate_name": "Ze Maria",
-    "municipality": "Feijó",
-    "sq_candidate": "10002148309",
-    "sg_ue": "01139"
-  },
-  {
-    "profile_id": "f828a385-2f19-4537-9ab5-8ab1b1243be5",
-    "candidate_name": "Alexandre Lima",
-    "municipality": "Bujari",
-    "sq_candidate": "10002048804",
-    "sg_ue": "01007"
-  },
-  {
-    "profile_id": "fc9b08ba-48aa-4c41-acba-db632bafb328",
-    "candidate_name": "Ari Mendes",
-    "municipality": "Epitaciolândia",
-    "sq_candidate": "10002132980",
-    "sg_ue": "01112"
-  },
-  {
-    "profile_id": "fe612181-831c-400d-b06c-2f9031cc56ae",
-    "candidate_name": "Louro do Juazeiro",
-    "municipality": "Santa Rosa do Purus",
-    "sq_candidate": "10002224555",
-    "sg_ue": "01031"
-  },
-  {
-    "profile_id": "fedbc7a8-f45d-42e5-9652-23ae4d9fc579",
-    "candidate_name": "Jura Pacheco",
-    "municipality": "Assis Brasil",
-    "sq_candidate": "10001987606",
-    "sg_ue": "01570"
-  }
+    {
+        "profile_id": "00c32515-038f-495e-9118-b5e03a1ba22f",
+        "candidate_name": "Neto Dias",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002001989",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "00c646df-286a-4f65-9fe0-37c5bbfc47c5",
+        "candidate_name": "Vlade Vasconcelos",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10002072716",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "01129276-aed3-4b32-890e-66386842351f",
+        "candidate_name": "Racildo Cameli",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002046578",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "011deae2-da42-4b5f-80a3-202a623151b9",
+        "candidate_name": "Luciano da Saúde",
+        "municipality": "Bujari",
+        "sq_candidate": "10002174458",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "01de956d-865d-419c-87c4-f2df8c734a9d",
+        "candidate_name": "Baixinho do Baiano",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002002275",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "083247e9-30ca-42f5-80d1-546f20100422",
+        "candidate_name": "Cleyton Nogueira",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10002033400",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "0b4107aa-4779-4267-85e0-0ad92ff76353",
+        "candidate_name": "Rudson Rogerio",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002085748",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "0c342ff3-fcb3-469c-ae48-7bc63d958366",
+        "candidate_name": "Enio Kulina",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10001910444",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "0cb78e25-5768-4e3c-b69d-189181c69239",
+        "candidate_name": "Zemar",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002195805",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "0d24fd19-30d4-4e07-bde6-75157c17b29d",
+        "candidate_name": "Mariazinha",
+        "municipality": "Bujari",
+        "sq_candidate": "10002174456",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "0e6b2f65-0a0b-47b4-b9e2-daf23ab2c0c1",
+        "candidate_name": "Menudo Melo",
+        "municipality": "Xapuri",
+        "sq_candidate": "10002055701",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "0eed3180-2c45-47dc-90b0-ca9098636a06",
+        "candidate_name": "Girlene da Saúde",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10001950698",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "10cf8693-0a11-490c-a382-929115bd737a",
+        "candidate_name": "Niallen",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10001958283",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "1152f013-4085-45cc-8de7-383f6ed43784",
+        "candidate_name": "Dr Maycon Moreira",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10001986420",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "12dbb4ff-2bff-4342-a17d-9ac2134cfc58",
+        "candidate_name": "Rosileide Farias Redonda",
+        "municipality": "Jordão",
+        "sq_candidate": "10002203259",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "13e04dbc-edc2-4c22-a95a-7cb55aa778dd",
+        "candidate_name": "Prof Kiko",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002207889",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "156107f6-fd3b-43cd-a1b2-e50c7755c83e",
+        "candidate_name": "Géssica do Zé Brasil",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10001910406",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "16d13fec-83a7-4c86-8305-3f15f9322ff4",
+        "candidate_name": "Sebastião Oliveira",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002264238",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "17be1a57-3ca9-4680-a1ee-254ba719bae2",
+        "candidate_name": "Belo",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002002282",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "19ef9b06-7bd5-4324-8abc-44f204879e5e",
+        "candidate_name": "Marcelo Mendonça",
+        "municipality": "Jordão",
+        "sq_candidate": "10001988533",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "1aaea3a9-01c5-44bc-9437-845a11569af1",
+        "candidate_name": "Professora Marileide",
+        "municipality": "Bujari",
+        "sq_candidate": "10002221063",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "1bb5c341-490a-4aa0-b8a2-77b37e3c7a71",
+        "candidate_name": "Nego do Temista",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002046581",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "1cad2983-54d4-4b34-9db6-ac2eb9ef4ca0",
+        "candidate_name": "Alice Rocha",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10002000213",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "1d29bcfe-f37d-415d-a8c0-9803e7bdfd30",
+        "candidate_name": "Diego Paulista",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002183481",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "1db57a91-4b61-4785-887f-919763acae0a",
+        "candidate_name": "Real",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10001998081",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "1def5440-f754-4548-ab76-31f8264b3806",
+        "candidate_name": "Mateus Mota",
+        "municipality": "Feijó",
+        "sq_candidate": "10002148302",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "21802bc5-1d02-431f-b4e1-415a3f8f51b8",
+        "candidate_name": "Professor Amozildo",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001999037",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "24429e57-1d67-43b1-85cd-d845408dae62",
+        "candidate_name": "Elias Daier",
+        "municipality": "Bujari",
+        "sq_candidate": "10002221071",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "256085e2-4274-4dd5-b163-4848e2d9cca8",
+        "candidate_name": "Raiden da Endemias",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002207220",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "275cddcf-872d-46ae-bb6e-a5881ea43337",
+        "candidate_name": "Leonir Furtado",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002290345",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "27651e67-37c6-4625-a391-9e16b9b4fa5b",
+        "candidate_name": "Richard",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002266961",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "2ad4f21f-5079-41d1-a037-8210ce3f7e4d",
+        "candidate_name": "Careca",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002222809",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "2bf76e41-385c-4435-8ee7-1ae0b64cec4c",
+        "candidate_name": "Totó",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002370099",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "2c180846-3e62-4774-a39d-79e6535b9909",
+        "candidate_name": "Eliade",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10002078035",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "2cc5facd-c2d4-4559-b4fd-51bf4903b526",
+        "candidate_name": "Reinaldo Gadelha",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002195560",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "2efff52a-6b5b-4ea7-b476-54bc904144e7",
+        "candidate_name": "Willian Tessinari",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002266964",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "2f4a1f2d-b8d6-4337-b8db-3f6dd5d4c3be",
+        "candidate_name": "Professora Veronice",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10002003714",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "2fc03e71-c2ed-45b8-ae67-775858609f96",
+        "candidate_name": "Zeca do Assis",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002085754",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "30a84a53-91cb-4340-8e19-1bdb416df2df",
+        "candidate_name": "Zé Nunes",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002175294",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "31f8dd7e-98bc-4b68-96c4-1316de3d624c",
+        "candidate_name": "Beto Dantas",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002089402",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "32f0958a-4821-4a18-a1cf-ad84a0415430",
+        "candidate_name": "Francisco Maia",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10002126890",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "3730a1fd-f6a5-4938-9b75-00345eaaba93",
+        "candidate_name": "Beliarte",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002001614",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "39f604e0-fa96-499d-98e3-ffb60ce86aae",
+        "candidate_name": "Jezo",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10002078037",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "3ab282e8-7ff5-4966-bcb1-21e52b220bc8",
+        "candidate_name": "Isaac Moura",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002306260",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "3bdfe78d-0928-4735-ae43-cac923e10fb6",
+        "candidate_name": "Marcelo Silva",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002054795",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "3be08d71-1668-4bec-9ba4-ab8cc617934d",
+        "candidate_name": "Ramisson do Polo",
+        "municipality": "Bujari",
+        "sq_candidate": "10002186186",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "3e6ebcb9-8d31-4a44-a1c7-1998cab04422",
+        "candidate_name": "Jerson Corrêa",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10002002864",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "3fcc1409-d526-4d26-b5f3-c7b7d59e71ee",
+        "candidate_name": "Janaina Furtado",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002222798",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "40490d19-3c82-4f06-8ac7-aeccb372ec66",
+        "candidate_name": "Tucano",
+        "municipality": "Xapuri",
+        "sq_candidate": "10002163840",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "44bcacd1-420d-469f-8fe0-64e3627d439c",
+        "candidate_name": "Marcinho",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002294906",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "455dead3-ac34-4a3e-80d3-580babee9777",
+        "candidate_name": "Jose Henrique",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10002389889",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "45e24b0b-18e8-492e-a67f-1f5be9c1ab64",
+        "candidate_name": "Dim",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002175292",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "4763dd99-ce63-4dec-96e8-3092ff17a719",
+        "candidate_name": "Denis Araujo",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10002126901",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "47de9be3-9502-4219-a26d-e2006f1d5a29",
+        "candidate_name": "Menandro",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10001986419",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "4816327a-16c8-4179-a1dd-f4b180609f89",
+        "candidate_name": "Auricélio Lima",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10001922050",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "48725a49-e38a-4c8b-b236-c5ca87243c77",
+        "candidate_name": "Moura",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10002003701",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "4a38ff36-800e-422e-9158-b09b0e3fbe7e",
+        "candidate_name": "Magila Damasio",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002055514",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "4a77a3c7-64f0-4178-a870-8c7b19e9cd68",
+        "candidate_name": "Nego da Obra",
+        "municipality": "Feijó",
+        "sq_candidate": "10002148303",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "4b83b5ac-975f-4855-b7ae-5a1ad68a9f0f",
+        "candidate_name": "Dikim",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002222803",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "4c2940a2-20c4-40dc-bf3e-cf38c1dca062",
+        "candidate_name": "Junior da Restauração",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002085512",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "4dcba94b-c9e2-4911-9ad2-c2a524dd94cd",
+        "candidate_name": "Rosimar do Rubicon",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10001988194",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "500706b9-c8d0-41a7-a3b1-72c35432a92f",
+        "candidate_name": "Wélio Guedes",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10002153535",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "51350bac-f084-4417-81f3-841b14119cd7",
+        "candidate_name": "Aldemir Sales",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10001950700",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "522a291e-8fe3-4c4a-aaf7-751dd66a5612",
+        "candidate_name": "Alcimar Silva",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002206695",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "52758ee3-20bc-458e-ba71-bee35e811809",
+        "candidate_name": "Williene Jardim",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002091850",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "534bcf2f-b3fc-4378-aec6-7a4ba0fe24ac",
+        "candidate_name": "Juliano Moreira",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10001984701",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "53ce0350-ef8f-49bc-ab50-446a9afc9ab5",
+        "candidate_name": "Luciano Machado",
+        "municipality": "Feijó",
+        "sq_candidate": "10002024500",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "548e6708-7c9f-46bf-b349-86f63caf55de",
+        "candidate_name": "Dedê",
+        "municipality": "Feijó",
+        "sq_candidate": "10002183768",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "57352f58-16bd-4346-a2d3-9affade5b86f",
+        "candidate_name": "Joao Luciano",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002207883",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "573c73ce-c8e5-432d-a99a-c17aff007304",
+        "candidate_name": "Eronildo Marçal",
+        "municipality": "Jordão",
+        "sq_candidate": "10001988527",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "590c0bb9-2dad-4f7c-a7dd-c153f20d7843",
+        "candidate_name": "Patraozinho",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10001984538",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "5a6c47c1-6ef5-44b0-9120-480557578309",
+        "candidate_name": "Rafael Maia",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002090169",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "5a999b4e-454c-4d8b-a01e-d2dba8781391",
+        "candidate_name": "Toinha Cavalcante",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10001987607",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "5d22a140-5e13-405b-bcfa-17f2e09705ee",
+        "candidate_name": "Arife Eliamen",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002222805",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "5d73c312-cb14-49f4-aab9-d27a92f0fa7b",
+        "candidate_name": "Djahilson Americo",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10001950656",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "5f642cba-5945-4ec5-b1e8-760ece636d2b",
+        "candidate_name": "Messi",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10001922046",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "617f0cad-ddde-4e27-a472-e538561a7a4c",
+        "candidate_name": "Pantico",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10002126889",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "62383453-ed09-4630-9117-801194ea6407",
+        "candidate_name": "Careca Gadelha",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002257315",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "633a8713-19c0-4873-b6c4-2a7fef467331",
+        "candidate_name": "Adriano Moto Taxi",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002266965",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "63f0e97c-c6f7-4acf-a4fa-ff275d197605",
+        "candidate_name": "Professor Marcelo",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002235232",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "6486242e-42c1-4161-be35-cb028cb000fb",
+        "candidate_name": "Professor Elizel",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10001984692",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "6526d660-c707-4830-a34e-77d4befb56dc",
+        "candidate_name": "Marivaldo do Antimary",
+        "municipality": "Bujari",
+        "sq_candidate": "10001954241",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "688b601e-6d08-417e-8a4c-227b23397ce0",
+        "candidate_name": "Paulinho Miranda",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002090170",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "6a2e800a-7436-40ac-8015-3b9b7523e68f",
+        "candidate_name": "Cemir",
+        "municipality": "Xapuri",
+        "sq_candidate": "10001934003",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "6afc4998-7dbe-4ca2-b622-b2b3401c73b0",
+        "candidate_name": "Jurandir Araujo",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10001950267",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "6b6a88d4-9a04-49ea-b64c-0ce2603505d4",
+        "candidate_name": "Erisberto",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002085223",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "6c643580-c8aa-41c8-bfe0-dc70b7d72960",
+        "candidate_name": "Rangel Menezes",
+        "municipality": "Xapuri",
+        "sq_candidate": "10002055700",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "6ec8ac6b-44c8-4481-b026-7e64469d18fe",
+        "candidate_name": "Jorge da Laura",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002360033",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "6f6d8c82-1d2e-48d1-85bc-3dc6e2ab204d",
+        "candidate_name": "Marta do Sindicato",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10001932045",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "6f9ad512-6b91-47c4-ab1e-64114f2779bf",
+        "candidate_name": "Batista",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002143874",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "6fd76f35-d8e3-4af0-9a10-516c5d1ff004",
+        "candidate_name": "Jaluza do Val",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001998500",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "70111f27-eb1a-4041-a5db-40c517158efa",
+        "candidate_name": "Roneilson",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001958449",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "71f9c6e5-07fc-4bff-b4f0-ba06edc8fee0",
+        "candidate_name": "Ismael Kaxinawá",
+        "municipality": "Jordão",
+        "sq_candidate": "10001988465",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "72b2f946-41cc-4ad8-9e5f-25d2fec8812f",
+        "candidate_name": "Helissandra Matos",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10002288436",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "72ef51c3-dd26-4069-9f50-20330f6f8dbe",
+        "candidate_name": "Eliene Amorim",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10001984699",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "7553173d-c818-45ad-943f-f3495cb495e1",
+        "candidate_name": "Peta",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002235227",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "79242f45-5045-46c2-8a21-a355d56e0399",
+        "candidate_name": "Obede da V Cinco",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10002175904",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "79bbabfd-b272-47b7-ada3-99e901335687",
+        "candidate_name": "Pedro da Oficina",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002289730",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "79c80cd7-5f14-4105-8b8e-b8309dca0dcc",
+        "candidate_name": "Zeca do Pentencostes",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001998506",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "79f04a69-26ab-424a-b52f-8cbdb4c714c2",
+        "candidate_name": "Fernando Muniz",
+        "municipality": "Jordão",
+        "sq_candidate": "10002238453",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "7ad35773-d6c2-416f-923e-128c48a947d5",
+        "candidate_name": "Dr Vitor Martineli",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10002006750",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "7b81eb84-31eb-49f6-b8a7-cfb47385553c",
+        "candidate_name": "Bruno Machado",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002153579",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "7b8c463b-5d74-4d5b-8c4e-812ef9c094c2",
+        "candidate_name": "Evandro",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001958450",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "7c7018a3-9952-4c4a-93f2-781d9ea5a712",
+        "candidate_name": "Rozildo Lima",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10001940157",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "7d685616-aff1-4d51-92a2-0859126202c8",
+        "candidate_name": "Charmes Diniz",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10002126895",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "7da1c9c9-5abc-4196-a058-354c27e8bddf",
+        "candidate_name": "Kikinha Cordeiro",
+        "municipality": "Xapuri",
+        "sq_candidate": "10002163841",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "800532ac-eb83-481d-a939-ff18b9205a58",
+        "candidate_name": "Rosa do Eurico",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10002006757",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "80c2d596-debe-4bce-aa09-84a4687f81c2",
+        "candidate_name": "Lays Mayra",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10001986423",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "80f90730-cf28-49df-8cf4-03798e6ec818",
+        "candidate_name": "Messias",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10002003638",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "829fb799-fb4e-4b0f-8138-d0bfaf47590c",
+        "candidate_name": "Carlos Beliza",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10001986413",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "838b9ebd-d635-4568-818c-7a4a517238ca",
+        "candidate_name": "Rosiclei",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10002132973",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "8498ddcc-07f2-4580-aff7-ebca25bb809d",
+        "candidate_name": "Carlinhos",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10001932044",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "87e6f126-2efe-4bde-a609-7dec2c55d74c",
+        "candidate_name": "Cleuson",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10001984239",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "88fa5afa-0c4f-492a-9900-f03634d515ba",
+        "candidate_name": "Enfermeira Tammy Lima",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002084584",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "8980cb8c-ad15-4802-9af3-7573426d5dc6",
+        "candidate_name": "Prof° Clarice Lemos",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002179721",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "8abcc779-2940-4e9d-978f-72b2dbdcffde",
+        "candidate_name": "Ronaldo Reis",
+        "municipality": "Feijó",
+        "sq_candidate": "10002024626",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "8bf7ae7d-a317-4d15-859e-3a655b3413ed",
+        "candidate_name": "Oscar Sérgio",
+        "municipality": "Jordão",
+        "sq_candidate": "10002238448",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "8c593117-c015-4521-8a6f-9c6ff73727db",
+        "candidate_name": "Gilson Boiadeiro",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10002007950",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "8cf503fe-9313-49cb-9637-f1c199f92dd2",
+        "candidate_name": "Almir Andrade",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002290347",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "948dce6e-0554-4e6e-9a0f-b42023f50da9",
+        "candidate_name": "Meire do Lanca",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10001910449",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "95587061-19a8-461a-b0cb-46679826c1dd",
+        "candidate_name": "Paula Paixão",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002205870",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "9a5531ea-549f-45e7-a2a3-ba516e686519",
+        "candidate_name": "Enfermeira Meire",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10001984583",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "9b1bfb82-049b-40f0-bfef-d1ddd76294e5",
+        "candidate_name": "Dra Angela Paula",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002264241",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "9c04df98-25b0-43ff-8d8e-88c4c909ca0f",
+        "candidate_name": "Gilsim",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10002087818",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "9c2e144b-db7b-4489-be69-e2efe2e9b70f",
+        "candidate_name": "Alana Souza",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001999437",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "9e14f06b-5a1b-4559-a499-2c8ff45dedbf",
+        "candidate_name": "Chico Vaqueiro",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002207217",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "9f9346d0-c561-479c-8f84-541dbc5aeebc",
+        "candidate_name": "Robson Rodrigues",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002002276",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "a0328710-575f-4738-9967-0d8c6c44e672",
+        "candidate_name": "Orlinete Smyth",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002207214",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "a058c631-7502-49b3-8442-50dca296f45b",
+        "candidate_name": "Professor Clemilton",
+        "municipality": "Xapuri",
+        "sq_candidate": "10001934002",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "a1953857-6d4f-436a-805e-3123f47a7463",
+        "candidate_name": "Pilique",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10001950266",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "a33e23a6-88a2-4cf7-a2fe-a28984df295d",
+        "candidate_name": "Gelson",
+        "municipality": "Bujari",
+        "sq_candidate": "10002186191",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "a4f19673-ce8f-483f-bfd1-e367c3734296",
+        "candidate_name": "Endreo Mendes",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10002033398",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "a50cbfa8-1f7a-4e62-9b85-9296133b881f",
+        "candidate_name": "Vei Pescador",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10002003632",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "a58cde19-64f1-48f7-8421-c77ea0c1ea5c",
+        "candidate_name": "Fedego",
+        "municipality": "Feijó",
+        "sq_candidate": "10002273247",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "a6a6b1d0-48fb-4b13-9eea-10049777d28b",
+        "candidate_name": "Eder do Carvão",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002114090",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "a7bbc099-ad6b-4d6e-b69a-fde9956e9363",
+        "candidate_name": "Izabelle Araujo",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10001950662",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "a8ff9d74-728a-4a9d-9887-72c44e7a7047",
+        "candidate_name": "Piqueno Fortunato",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10002033399",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "a91d15c7-6385-4a8f-b889-e6aab3d0d9b5",
+        "candidate_name": "Betinho do Trazibe",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10001917416",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "a9828bdc-d390-495c-a120-525b2d70aa89",
+        "candidate_name": "Glaucio Pedrosa",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002068068",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "ab157590-9675-46a1-a330-b87aa2072dce",
+        "candidate_name": "James Mourão",
+        "municipality": "Bujari",
+        "sq_candidate": "10002175578",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "ab8e9eeb-8e22-4271-9ee9-c3ae91c0469d",
+        "candidate_name": "Pedro Cláver",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002143868",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "abd3b122-44b4-47a5-aa45-5b4cb5ca239f",
+        "candidate_name": "Rúsie Lima",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001998505",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "abf1cca2-885d-491e-b2c9-758651ea2b66",
+        "candidate_name": "Ronaldo Ferraz",
+        "municipality": "Xapuri",
+        "sq_candidate": "10002098409",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "ad8fd92b-f347-48e9-a635-1b17702c8165",
+        "candidate_name": "Txai Shane Hunikui",
+        "municipality": "Jordão",
+        "sq_candidate": "10001988469",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "af0e5509-db70-4528-bc4a-d2d846e2c9c5",
+        "candidate_name": "Paraná",
+        "municipality": "Xapuri",
+        "sq_candidate": "10002098410",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "b1ea05de-592c-4b82-836b-4dc7990763e9",
+        "candidate_name": "Anagildo Câmara",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002055509",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "b3048a56-bb36-4631-9aba-83653abea137",
+        "candidate_name": "Maria Vasconcelos",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10002033396",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "b41dad5a-6e8d-41d0-b025-3f2b97b2b3ce",
+        "candidate_name": "Ivanete Figueiredo",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10001940137",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "b4591dac-92ee-4194-be54-02ab7e4e6d4a",
+        "candidate_name": "Joice Lopes",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10001958280",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "b586a540-2769-48e2-b5f0-f1cc9eb939bd",
+        "candidate_name": "Cleo",
+        "municipality": "Feijó",
+        "sq_candidate": "10002302741",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "b5a14fea-7a18-4c2c-87c7-d87100cfc43f",
+        "candidate_name": "Cleyde do Ronaldo",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002294903",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "b83cfd06-9e40-4b9c-9614-fe65a49ed0d5",
+        "candidate_name": "Telma Queiroz",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002084581",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "bb82be7d-219e-46d5-9063-64cc1f3e611b",
+        "candidate_name": "Pastor Acirlenildo",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002089357",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "bbdf3db6-51ae-4ae2-bbd1-c53e02cfe464",
+        "candidate_name": "James Arcênio",
+        "municipality": "Jordão",
+        "sq_candidate": "10001988531",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "bc666b6b-8240-485d-a3a2-aaf379535523",
+        "candidate_name": "Professor Jean Almeida",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001999439",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "bcd0f62a-57ff-4928-a9aa-0e838dd9b62f",
+        "candidate_name": "Denis Augusto Kaxinawa",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10002172284",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "bcf2a802-7fc8-4cbc-99b0-7d28f04244f0",
+        "candidate_name": "Marconde",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002266960",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "bdc2a57b-a03f-4053-99a4-4190bbf66d0a",
+        "candidate_name": "Veinha do Valmar",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002089349",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "bf1825e7-a9a4-4962-866d-a07e4f966438",
+        "candidate_name": "Prof Rogério",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10001984245",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "bf6e788a-3eee-400e-8386-47642c26634c",
+        "candidate_name": "Rogerio Ribeiro",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002175293",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "bf7c7ce5-70b4-4765-aec1-7750a4dfd596",
+        "candidate_name": "Dhony Gomes",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10001984872",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "c0183a56-5d68-498d-8bfe-84dc437838b4",
+        "candidate_name": "Prof Charles",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10002172094",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "c02278f2-67eb-4846-9cd5-a2db35fc8633",
+        "candidate_name": "Lucélia Borges",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002257319",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "c108ec0a-519a-4905-828e-7972d2bcc873",
+        "candidate_name": "Pastor João da Cruz",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10001984385",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "c5325118-5de7-4cde-b310-882847dc2f1d",
+        "candidate_name": "Professor José Francisco",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002054801",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "c56f85c0-8eb7-45dd-8268-9bddeba13f5c",
+        "candidate_name": "Zé do Bó",
+        "municipality": "Plácido de Castro",
+        "sq_candidate": "10002294902",
+        "sg_ue": "01511"
+    },
+    {
+        "profile_id": "c6c50008-c7f5-4748-904a-c5a08fd20d5e",
+        "candidate_name": "Ernizia Araújo",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002205863",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "c7196951-49d4-4857-bd6a-702e45c7928f",
+        "candidate_name": "Ivoneide Bernardino",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10001998078",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "c75bec22-4c35-4422-8e9f-652c63e6a5b5",
+        "candidate_name": "Elilson Teles",
+        "municipality": "Rodrigues Alves",
+        "sq_candidate": "10002055511",
+        "sg_ue": "01082"
+    },
+    {
+        "profile_id": "c7eb75fb-9dff-4e95-af5d-68eb8e2f4188",
+        "candidate_name": "James Carvalho",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10002224557",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "c8448c73-71cc-4b69-a216-2c5cc10ce90e",
+        "candidate_name": "Marizete Matias",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10001950707",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "cae40021-3e47-42ae-ace4-ab65217b9cf4",
+        "candidate_name": "Tatu do Bem",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002087647",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "cf45cfd9-3629-4083-b1a0-87e7a9c75b47",
+        "candidate_name": "Lenon",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002084582",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "cfaa6afb-ce11-44cb-a93a-0a6e3f2c22ce",
+        "candidate_name": "Jean da Saúde",
+        "municipality": "Xapuri",
+        "sq_candidate": "10001945582",
+        "sg_ue": "01490"
+    },
+    {
+        "profile_id": "d06a248b-77de-4f47-9155-7383e5e3cdfa",
+        "candidate_name": "Lenilson Baquer",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10001984695",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "d2808e49-0cc1-4e71-a773-beaa14b0c05c",
+        "candidate_name": "Rosildo Cassiano",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002001610",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "d45fa721-3969-40a5-ad13-8851c27f7c37",
+        "candidate_name": "Jorge da Serraria",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002089347",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "d5395a46-3b63-4027-a12a-71704c763e9d",
+        "candidate_name": "Rozeno Melo",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10001917413",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "d6ecb5d9-137c-4f72-9547-70b6836c4599",
+        "candidate_name": "Joel Puyanawa",
+        "municipality": "Mâncio Lima",
+        "sq_candidate": "10001999035",
+        "sg_ue": "01090"
+    },
+    {
+        "profile_id": "d847e071-4222-4c3a-9ca4-df32654b9043",
+        "candidate_name": "Leildo",
+        "municipality": "Feijó",
+        "sq_candidate": "10002273255",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "d9ea1447-818a-412a-98a5-5bf0b5c65a65",
+        "candidate_name": "Manoel Bezerra",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002207884",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "da99e02f-ba27-4923-9b59-d4b7c35b144a",
+        "candidate_name": "Sandrão",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002084580",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "dc0a0511-fe9e-4f85-8149-4a218939d70d",
+        "candidate_name": "Felipe Pacheco",
+        "municipality": "Capixaba",
+        "sq_candidate": "10002008730",
+        "sg_ue": "01015"
+    },
+    {
+        "profile_id": "dce9bee4-931f-4fa8-9993-297bb27a1e8e",
+        "candidate_name": "Laura Yslen",
+        "municipality": "Jordão",
+        "sq_candidate": "10001988529",
+        "sg_ue": "01104"
+    },
+    {
+        "profile_id": "e1acb2bd-d8e6-4ce6-89d9-27b57a985784",
+        "candidate_name": "Prof Luan Luz",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10002134565",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "e3e98128-b14e-4ffa-816b-6da6f1d01bb6",
+        "candidate_name": "Tarcisio",
+        "municipality": "Feijó",
+        "sq_candidate": "10002024635",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "e4121b96-7d36-4da6-8db6-bfcade70711f",
+        "candidate_name": "Cleomar Portela",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10001950704",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "e4520f04-a06a-4fa9-bb5f-7e3fa975c856",
+        "candidate_name": "Ivanir Vasconcelos",
+        "municipality": "Acrelândia",
+        "sq_candidate": "10001917417",
+        "sg_ue": "01120"
+    },
+    {
+        "profile_id": "e4e86752-d954-4f0e-b640-e866a8e9f4b9",
+        "candidate_name": "Professora Vanda Aguiar",
+        "municipality": "Feijó",
+        "sq_candidate": "10002271859",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "e64956b3-ed23-422d-8645-330d4ae7849b",
+        "candidate_name": "Marquinho Tiburcio",
+        "municipality": "Brasiléia",
+        "sq_candidate": "10002290349",
+        "sg_ue": "01058"
+    },
+    {
+        "profile_id": "e65ef5a8-f433-4fce-bd9f-83364eb34563",
+        "candidate_name": "Valtair",
+        "municipality": "Porto Acre",
+        "sq_candidate": "10002172098",
+        "sg_ue": "01023"
+    },
+    {
+        "profile_id": "e7cde761-4274-4f97-8739-640e5afecf0d",
+        "candidate_name": "Cleide Silva",
+        "municipality": "Porto Walter",
+        "sq_candidate": "10002002273",
+        "sg_ue": "01066"
+    },
+    {
+        "profile_id": "e89b90d5-0a55-4343-87bf-e057dc6b2cec",
+        "candidate_name": "Miro Bispo",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10001931889",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "e8b06aa5-6169-490b-99f7-ba926095384a",
+        "candidate_name": "Célio Vaz",
+        "municipality": "Manoel Urbano",
+        "sq_candidate": "10001907922",
+        "sg_ue": "01554"
+    },
+    {
+        "profile_id": "ea4dc5e6-a362-41de-98aa-e33e0d340892",
+        "candidate_name": "Prof Fatima Cruz",
+        "municipality": "Marechal Thaumaturgo",
+        "sq_candidate": "10002085752",
+        "sg_ue": "01040"
+    },
+    {
+        "profile_id": "eb4d08e8-b01c-459c-a569-5633f69979ed",
+        "candidate_name": "Chico Batista",
+        "municipality": "Tarauacá",
+        "sq_candidate": "10002089355",
+        "sg_ue": "01473"
+    },
+    {
+        "profile_id": "ebf6de82-9388-49d1-b0d8-1b4f0d778fb9",
+        "candidate_name": "Mário Kaxinawá",
+        "municipality": "Feijó",
+        "sq_candidate": "10002115868",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "edfc2519-0d87-4caa-9d3d-01eff45fe5a3",
+        "candidate_name": "Bida",
+        "municipality": "Feijó",
+        "sq_candidate": "10002115877",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "ef5195e2-a1f3-4b2d-8980-23d53a688c57",
+        "candidate_name": "Tom Cabeleireiro",
+        "municipality": "Sena Madureira",
+        "sq_candidate": "10001998082",
+        "sg_ue": "01457"
+    },
+    {
+        "profile_id": "f441efe5-7931-4fad-bff4-077b4801f10d",
+        "candidate_name": "Leiri do Mixico",
+        "municipality": "Senador Guiomard",
+        "sq_candidate": "10002114088",
+        "sg_ue": "01538"
+    },
+    {
+        "profile_id": "f651b05b-cde9-4a04-b88b-34cdffe3605e",
+        "candidate_name": "Thyero",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10001987598",
+        "sg_ue": "01570"
+    },
+    {
+        "profile_id": "f808e996-b9de-4669-b7f9-fa19d3448dd9",
+        "candidate_name": "Ze Maria",
+        "municipality": "Feijó",
+        "sq_candidate": "10002148309",
+        "sg_ue": "01139"
+    },
+    {
+        "profile_id": "f828a385-2f19-4537-9ab5-8ab1b1243be5",
+        "candidate_name": "Alexandre Lima",
+        "municipality": "Bujari",
+        "sq_candidate": "10002048804",
+        "sg_ue": "01007"
+    },
+    {
+        "profile_id": "fc9b08ba-48aa-4c41-acba-db632bafb328",
+        "candidate_name": "Ari Mendes",
+        "municipality": "Epitaciolândia",
+        "sq_candidate": "10002132980",
+        "sg_ue": "01112"
+    },
+    {
+        "profile_id": "fe612181-831c-400d-b06c-2f9031cc56ae",
+        "candidate_name": "Louro do Juazeiro",
+        "municipality": "Santa Rosa do Purus",
+        "sq_candidate": "10002224555",
+        "sg_ue": "01031"
+    },
+    {
+        "profile_id": "fedbc7a8-f45d-42e5-9652-23ae4d9fc579",
+        "candidate_name": "Jura Pacheco",
+        "municipality": "Assis Brasil",
+        "sq_candidate": "10001987606",
+        "sg_ue": "01570"
+    }
 ]
