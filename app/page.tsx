@@ -1,5 +1,4 @@
 import Link from "next/link";
-import HomeConsultation from "@/components/HomeConsultation";
 import InteractiveMap from "@/components/InteractiveMaps";
 
 export default function Home() {
@@ -23,7 +22,6 @@ export default function Home() {
           <p className="hero-lead">
             Dados minuciosos do seu político favorito (ou não). Consulte remuneração, atuação legislativa, equipe, gastos de gabinete e histórico de cada mandato, com fontes identificadas.
           </p>
-          <HomeConsultation />
           <p className="hero-note">Independente de partidos. Cada informação deve estar vinculada ao político, ao mandato e à sua fonte documental.</p>
         </div>
       </section>
