@@ -1362,3 +1362,31 @@ select:focus-visible, textarea:focus-visible {
 .portal-links small { display: block; color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 7px; }
 @media (max-width: 760px) { .portal-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .portal-links { grid-template-columns: 1fr; } }
+
+/* Ajustes de harmonia visual — consulta e navegação territorial */
+.scope-option{background:#eef4ef;border-color:#cbd9ce;color:var(--navy);transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.scope-option:hover{background:#e3eee6;border-color:var(--green)}
+.scope-option.selected{background:#dcebe0;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.selection-panel select{background:#f3f7f3;border-color:#cbd9ce;color:var(--navy)}
+.institution-card{background:#eaf2ec;border-color:#cbd9ce;color:var(--navy)}
+.institution-card:hover{background:#dfece2;border-color:var(--green)}
+.institution-card span,.institution-card small{color:#5f7165}
+.institution-card .consult-label{color:var(--green)}
+.interactive-maps{background:#eaf1eb}
+.map-tabs button{background:#e2ece4;border-color:#c8d8cc;color:var(--navy)}
+.map-tabs button:hover{background:#d5e5d9;border-color:var(--green)}
+.map-tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.map-layout{background:#f1f6f1;border-color:#cbd9ce;box-shadow:0 14px 34px rgba(11,51,34,.07)}
+.map-canvas{background:#e4eee6}
+.map-sidebar{background:#f1f6f1;border-left-color:#d1ded4}
+.map-link-card{background:#e4eee6;border-color:#cbd9ce;color:var(--navy);transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.map-link-card:hover{background:#d8e8dc;border-color:var(--green);transform:translateY(-1px)}
+.map-link-card span{color:#5f7165}
+.map-link-card b{color:var(--green)}
+.map-secondary-action{background:#dcebe0;border-color:#8db39a;color:var(--green)}
+.map-secondary-action:hover{background:#cfe2d4;border-color:var(--green)}
+.map-municipality-list{border-top-color:#d1ded4}
+.map-municipality-list button{background:#eaf2ec;border-bottom-color:#d1ded4}
+.map-municipality-list button:hover{background:#dcebe0}
+.map-source{background:rgba(228,238,230,.92);color:#4f6657}
+.map-flag{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;object-fit:contain}
