@@ -16,6 +16,7 @@ type LegislativeStaffMember = { id: string; full_name: string; position_title: s
 type LegislativeExpense = { id: string; category: string; description: string | null; amount: number; expense_date: string; official_record_id: string | null; source_name: string | null; source_url: string | null; verified: boolean };
 type LegislativeActivitySummary = { id: string; reference_year: number; bills_authored: number | null; other_propositions_authored: number | null; indications_authored: number | null; motions_authored: number | null; requests_authored: number | null; proposals_authored: number | null; proposals_reported: number | null; plenary_votes: number | null; speeches: number | null; plenary_presence_days: number | null; plenary_absences_justified: number | null; plenary_absences_unjustified: number | null; committee_presence_meetings: number | null; committee_absences_justified: number | null; committee_absences_unjustified: number | null; source_agency: string | null; verified: boolean };
 type ParliamentaryAmendment = { id: string; reference_year: number; amendment_number: string; beneficiary: string; municipality: string | null; object: string; justification: string | null; custeio_amount: number | null; investment_amount: number | null; total_amount: number; paid_amount: number | null; conceding_agency: string | null; status: string; source_agency: string | null; verified: boolean };
+type ElectionResult = { id: string; election_year: number; office: string; candidate_name: string; party_acronym: string | null; votes: number | null; result: string; source_name: string | null; verified: boolean };
 type RatingSummary = { average_score: number; total_ratings: number };
 
 const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Lei", request:"Requerimento", indication:"Indicação", motion:"Moção", vote:"Votação", speech:"Pronunciamento", attendance:"Presença", other:"Outra atividade" };
@@ -45,6 +46,7 @@ export default function PoliticianProfilePage() {
   const [legislativeExpenses,setLegislativeExpenses] = useState<LegislativeExpense[]>([]);
   const [activitySummaries,setActivitySummaries] = useState<LegislativeActivitySummary[]>([]);
   const [amendments,setAmendments] = useState<ParliamentaryAmendment[]>([]);
+  const [electionResults,setElectionResults] = useState<ElectionResult[]>([]);
   const [ratingSummary,setRatingSummary] = useState<RatingSummary|null>(null);
   const [userId,setUserId] = useState<string|null>(null);
   const [myScore,setMyScore] = useState("");
@@ -56,7 +58,7 @@ export default function PoliticianProfilePage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [p,m,a,c,s,comp,lsm,le,las,amd,rating,user] = await Promise.all([
+      const [p,m,a,c,s,comp,lsm,le,las,amd,er,rating,user] = await Promise.all([
         supabase.from("politicians").select("id,name,photo_url,biography,birth_date,birth_place").eq("id",id).maybeSingle(),
         supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,source_name,source_url,source_checked_at,verified,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
@@ -67,6 +69,7 @@ export default function PoliticianProfilePage() {
         supabase.from("legislative_expenses").select("id,category,description,amount,expense_date,official_record_id,source_name,source_url,verified").eq("politician_id",id).order("expense_date",{ascending:false}),
         supabase.from("legislative_activity_summaries").select("id,reference_year,bills_authored,other_propositions_authored,indications_authored,motions_authored,requests_authored,proposals_authored,proposals_reported,plenary_votes,speeches,plenary_presence_days,plenary_absences_justified,plenary_absences_unjustified,committee_presence_meetings,committee_absences_justified,committee_absences_unjustified,source_agency,verified").eq("politician_id",id).order("reference_year",{ascending:false}),
         supabase.from("parliamentary_amendments").select("id,reference_year,amendment_number,beneficiary,municipality,object,justification,custeio_amount,investment_amount,total_amount,paid_amount,conceding_agency,status,source_agency,verified").eq("politician_id",id).order("reference_year",{ascending:false}).order("amendment_number"),
+        supabase.from("public_election_results").select("id,election_year,office,candidate_name,party_acronym,votes,result,source_name,verified").eq("politician_id",id).order("election_year",{ascending:false}),
         supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle(),
         supabase.auth.getUser()
       ]);
@@ -82,6 +85,7 @@ export default function PoliticianProfilePage() {
       setLegislativeExpenses((le.data || []) as LegislativeExpense[]);
       setActivitySummaries((las.data || []) as LegislativeActivitySummary[]);
       setAmendments((amd.data || []) as ParliamentaryAmendment[]);
+      setElectionResults((er.data || []) as ElectionResult[]);
       setRatingSummary(rating.data as RatingSummary | null);
       const currentUser = user.data.user;
       setUserId(currentUser?.id || null);
@@ -200,6 +204,16 @@ export default function PoliticianProfilePage() {
 
       <section className="profile-section"><h2>Histórico de mandatos</h2>
         {mandates.length ? mandates.map(m=><article className="profile-record" key={m.id}><div><strong>{m.position}</strong><p>{m.municipalities?.name || (m.sphere === "state" ? "Estado do Acre" : "Representação federal")} · {m.parties?.acronym || "Partido não informado"}</p><small>{date(m.start_date)} a {date(m.end_date)}</small></div><span className="record-status">{statusNames[m.status] || m.status} · {verification(m.source_checked_at,m.verified)}</span></article>) : <p className="profile-muted">Histórico de mandatos ainda não cadastrado.</p>}
+      </section>
+
+      <section className="profile-section"><h2>Resultados eleitorais</h2>
+        {electionResults.length ? electionResults.map(row=><article className="profile-record" key={row.id}><div>
+          <span className="section-kicker">Eleições {row.election_year} · {row.office}</span>
+          <strong>{row.candidate_name}</strong>
+          <small>Partido na candidatura: {row.party_acronym || "Não informado"}</small>
+          <small>Situação: {row.result}</small>
+          <small>{row.source_name || "Fonte eleitoral"} · {row.verified ? "Resultado conferido" : "Conferência pendente"}</small>
+        </div><div className="staff-values"><strong>{row.votes === null ? "Votos não informados" : row.votes.toLocaleString("pt-BR") + " votos"}</strong></div></article>) : <p className="profile-muted">Resultados eleitorais ainda não vinculados a este perfil.</p>}
       </section>
 
       <section className="profile-section"><h2>Avaliação popular</h2><p className="profile-muted">Média das avaliações de usuários autenticados. Para preservar a privacidade, o resultado só aparece após cinco avaliações. Esta nota representa opinião popular, não desempenho institucional comprovado.</p>{ratingSummary ? <div className="profile-metric-grid"><article className="profile-metric"><span>Nota popular média</span><strong>{Number(ratingSummary.average_score).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})}/10</strong><small>{ratingSummary.total_ratings} avaliações registradas</small></article></div> : <p className="profile-note">Ainda não há avaliações suficientes para publicar uma média. São necessárias pelo menos cinco avaliações.</p>}{userId ? <div className="rating-form"><label htmlFor="popular-score">Sua nota (0 a 10)</label><select id="popular-score" value={myScore} onChange={event=>setMyScore(event.target.value)}><option value="">Selecione uma nota</option>{Array.from({length:11},(_,score)=><option key={score} value={score}>{score}</option>)}</select><button type="button" disabled={!myScore || savingRating} onClick={submitRating}>{savingRating ? "Registrando…" : myScore ? "Enviar ou atualizar avaliação" : "Selecione uma nota"}</button>{ratingMessage && <p role="status">{ratingMessage}</p>}<small>É permitida uma avaliação por conta para cada político. Você pode atualizar sua nota.</small></div> : <p className="profile-note"><Link href="/login">Entre na sua conta</Link> para avaliar este político. É permitido um voto por conta.</p>}</section>
