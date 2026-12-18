@@ -83,7 +83,7 @@ export default function CadastrosPage() {
       birth_place: person.birth_place.trim() || null
     };
     const { data, error } = await supabase.from("politicians")
-      .insert(payload).select("id, name").single();
+      .insert(payload).select("id, name, birth_date, birth_place").single();
     if (error) setMessage("Não foi possível cadastrar: " + error.message);
     else {
       setPoliticians(current => [...current, data].sort((a,b) => a.name.localeCompare(b.name, "pt-BR")));
