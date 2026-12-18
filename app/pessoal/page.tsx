@@ -20,7 +20,7 @@ type StaffRow = {
   politicians: { id: string; name: string } | null;
 };
 
-type AppointedPositionRow = { id: string; agency: string; position_title: string; sphere: string; quantity: number; monthly_cost: number | null; reference_month: string; source_name: string | null; notes: string | null; verified: boolean };
+type AppointedPositionRow = { id: string; agency: string; position_title: string; sphere: string; quantity: number; monthly_cost: number | null; reference_month: string; source_name: string | null; notes: string | null };
 
 type MandateInfo = {
   id: string;
@@ -84,7 +84,7 @@ export default function PublicStaffPage() {
         supabase
           .from("mandates")
           .select("id, position, sphere, municipalities(name)"),
-        supabase.from("appointed_positions").select("id,agency,position_title,sphere,quantity,monthly_cost,reference_month,source_name,notes,verified").order("agency").order("position_title"),
+        supabase.from("appointed_positions").select("id,agency,position_title,sphere,quantity,monthly_cost,reference_month,source_name,notes").order("agency").order("position_title"),
       ]);
 
       if (!active) return;
