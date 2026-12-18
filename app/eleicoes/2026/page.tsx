@@ -55,8 +55,8 @@ export default function Eleicoes2026Page() {
       <div className="directory-wrap wrap">
         <Link href="/" className="directory-back">← O Seringal</Link>
         <span className="section-kicker">ELEIÇÕES GERAIS</span>
-        <h1>Resultados eleitorais de 2026</h1>
-        <p className="directory-intro">Resultados das eleições gerais no Acre: governo estadual, Senado, Câmara dos Deputados e Assembleia Legislativa. A votação nominal e a situação eleitoral foram registradas conforme a totalização oficial proclamada pelo TRE-AC. Os mandatos correspondentes começam em 2027, salvo a sucessão do governo estadual já registrada no perfil de Mailza Assis.</p>
+        <h1>Eleitos nas eleições gerais de 2026</h1>
+        <p className="directory-intro">Relação dos 35 eleitos no Acre para o governo estadual, Senado, Câmara dos Deputados e Assembleia Legislativa. A votação nominal e a situação eleitoral foram registradas conforme a totalização oficial proclamada pelo TRE-AC. A página apresenta os eleitos, não a lista completa de candidatos não eleitos. Os mandatos correspondentes começam em 2027, salvo a sucessão do governo estadual já registrada no perfil de Mailza Assis.</p>
         <div className="directory-filters">
           <label>CARGO
             <select value={office} onChange={event => setOffice(event.target.value)}>
