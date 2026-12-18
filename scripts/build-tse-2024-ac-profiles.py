@@ -144,7 +144,7 @@ def main() -> None:
     photos_verified = False
     if sample:
         real_hash = image_hash(sample["photo_url"])
-        placeholder_url = re.sub(r"/\\d+/([^/]+)$", r"/1/\\1", sample["photo_url"])
+        placeholder_url = re.sub(r"/\d+/([^/]+)$", r"/1/\1", sample["photo_url"])
         placeholder_hash = image_hash(placeholder_url)
         photos_verified = bool(real_hash and placeholder_hash and real_hash != placeholder_hash)
     if not photos_verified:
