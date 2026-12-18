@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "data/imports/tse-2024-ac-map.json"
+  pull_request:
+    paths:
+      - "data/imports/tse-2024-ac-map.json"
   workflow_dispatch:
 
 permissions:
