@@ -25,6 +25,7 @@ export default function Eleicoes2024Page() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [municipality, setMunicipality] = useState("all");
+  const [office, setOffice] = useState("all");
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function Eleicoes2024Page() {
     async function load() {
       const { data, error } = await supabase.from("public_election_results")
         .select("id,election_year,office,candidate_name,party_acronym,votes,result,politician_id,municipalities(name),politicians(id,name)")
-        .eq("election_year", 2024).eq("office", "Vereador")
+        .eq("election_year", 2024).in("office", ["Prefeito", "Vereador"])
         .order("municipality_id", { ascending: true }).order("votes", { ascending: false })
         .range(0, 999);
       if (!alive) return;
@@ -49,17 +50,18 @@ export default function Eleicoes2024Page() {
     const term = normalize(search.trim());
     return rows.filter(row => {
       if (municipality !== "all" && row.municipalities?.name !== municipality) return false;
+      if (office !== "all" && row.office !== office) return false;
       return !term || normalize([row.candidate_name,row.party_acronym || "",row.municipalities?.name || ""].join(" ")).includes(term);
     });
-  }, [rows, municipality, search]);
+  }, [rows, municipality, office, search]);
 
   return (
     <main className="directory-page">
       <div className="directory-wrap wrap">
         <Link href="/" className="directory-back">← O Seringal</Link>
         <span className="section-kicker">ELEIÇÕES MUNICIPAIS</span>
-        <h1>Vereadores eleitos em 2024</h1>
-        <p className="directory-intro">Relação dos 241 vereadores eleitos nas 22 câmaras municipais do Acre em 2024, com partido da candidatura e votação nominal. O resultado eleitoral registra a eleição, não comprova que o candidato permaneceu no exercício durante todo o mandato. Substituições e suplências são acompanhadas separadamente nos mandatos.</p>
+        <h1>Resultados municipais de 2024</h1>
+        <p className="directory-intro">Relação dos 22 prefeitos e 241 vereadores eleitos nos 22 municípios do Acre em 2024, com partido da candidatura e votação nominal. O resultado eleitoral registra a eleição, não comprova que o candidato permaneceu no exercício durante todo o mandato. Substituições e suplências são acompanhadas separadamente nos mandatos.</p>
         <div className="directory-filters">
           <label>MUNICÍPIO
             <select value={municipality} onChange={event => setMunicipality(event.target.value)}>
@@ -83,14 +85,14 @@ export default function Eleicoes2024Page() {
           <article className="profile-section" key={row.id}>
             <div className="profile-record">
               <div>
-                <span className="section-kicker">{row.municipalities?.name || "Município não identificado"}</span>
+                <span className="section-kicker">{row.office} · {row.municipalities?.name || "Município não identificado"}</span>
                 <strong>{row.candidate_name}</strong>
                 <small>Partido em 2024: {row.party_acronym || "Não informado"}</small>
                 {row.politicians?.id ? <Link className="profile-source" href={`/politico/${row.politicians.id}`}>Ver perfil no O seringal</Link> : <small>Perfil individual ainda não vinculado</small>}
               </div>
               <div className="staff-values">
                 <strong>{row.votes === null ? "Votos não informados" : row.votes.toLocaleString("pt-BR") + " votos"}</strong>
-                <small>Eleito em 2024</small>
+                <small>{row.office === "Prefeito" ? "Eleito prefeito em 2024" : "Eleito vereador em 2024"}</small>
               </div>
             </div>
           </article>
