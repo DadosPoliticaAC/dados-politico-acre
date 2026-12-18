@@ -8,6 +8,7 @@ No CPF, voter ID, email, or other restricted personal fields are read or emitted
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -45,6 +46,21 @@ def state_name(uf: str | None) -> str | None:
         "RN": "Rio Grande do Norte", "AL": "Alagoas", "SE": "Sergipe",
     }
     return names.get((uf or "").strip().upper())
+
+def image_hash(url: str) -> str | None:
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "O-Seringal/1.0 (dados abertos TSE)"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            content_type = response.headers.get_content_type()
+            if not content_type.startswith("image/"):
+                return None
+            payload = response.read()
+            return hashlib.sha1(payload).hexdigest() if payload else None
+    except Exception:
+        return None
 
 def main() -> None:
     mapping = json.loads(MAP_PATH.read_text(encoding="utf-8"))
@@ -122,6 +138,18 @@ def main() -> None:
 
     if len(output) != 206:
         raise SystemExit(f"Saída incompleta: {len(output)} de 206 perfis.")
+    # DivulgaCand devolve uma imagem padrão quando a candidatura não tem foto.
+    # Compara uma foto real com a resposta para SQ_CANDIDATO inexistente (1).
+    sample = next((record for record in output if record["photo_url"]), None)
+    photos_verified = False
+    if sample:
+        real_hash = image_hash(sample["photo_url"])
+        placeholder_url = re.sub(r"/\\d+/([^/]+)$", r"/1/\\1", sample["photo_url"])
+        placeholder_hash = image_hash(placeholder_url)
+        photos_verified = bool(real_hash and placeholder_hash and real_hash != placeholder_hash)
+    if not photos_verified:
+        for record in output:
+            record["photo_url"] = None
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(
         json.dumps({
@@ -129,6 +157,7 @@ def main() -> None:
             "source": TSE_SOURCE,
             "records": output,
             "count": len(output),
+            "photos_verified": photos_verified,
         }, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
