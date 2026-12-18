@@ -1,0 +1,33 @@
+name: Enriquecer perfis municipais do Acre com dados oficiais do TSE
+
+on:
+  push:
+    paths:
+      - "data/imports/tse-2024-ac-map.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and validate official TSE 2024 candidate data
+        run: python scripts/build-tse-2024-ac-profiles.py
+
+      - name: Upload enriched profile data
+        uses: actions/upload-artifact@v4
+        with:
+          name: tse-2024-ac-profiles
+          path: data/imports/tse-2024-ac-profiles.json
+          if-no-files-found: error
+          retention-days: 7
