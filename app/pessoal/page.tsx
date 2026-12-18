@@ -20,7 +20,7 @@ type StaffRow = {
   politicians: { id: string; name: string } | null;
 };
 
-type AppointedPositionRow = { id: string; agency: string; position_title: string; sphere: string; quantity: number; monthly_cost: number | null; reference_month: string; source_name: string | null; notes: string | null };
+type AppointedPositionRow = { id: string; agency: string; position_title: string; sphere: string; quantity: number | null; monthly_cost: number | null; reference_month: string; source_name: string | null; notes: string | null };
 
 type MandateInfo = {
   id: string;
@@ -322,7 +322,7 @@ export default function PublicStaffPage() {
                   <table style={{ width: "100%", borderCollapse: "collapse", background: "#fff" }}>
                     <thead><tr><th style={{ textAlign: "left", padding: 10 }}>Órgão</th><th style={{ textAlign: "left", padding: 10 }}>Categoria</th><th style={{ textAlign: "right", padding: 10 }}>Quantidade</th><th style={{ textAlign: "right", padding: 10 }}>Custo mensal</th></tr></thead>
                     <tbody>{appointedRows.filter(row => row.sphere === "state").map(row => <tr key={row.id} style={{ borderTop: "1px solid #dbe2ea" }}>
-                      <td style={{ padding: 10 }}>{row.agency}</td><td style={{ padding: 10 }}>{row.position_title}</td><td style={{ padding: 10, textAlign: "right" }}>{row.quantity.toLocaleString("pt-BR")}</td><td style={{ padding: 10, textAlign: "right" }}>{money(row.monthly_cost)}</td>
+                      <td style={{ padding: 10 }}>{row.agency}</td><td style={{ padding: 10 }}>{row.position_title}</td><td style={{ padding: 10, textAlign: "right" }}>{row.quantity === null ? "Não informado" : row.quantity.toLocaleString("pt-BR")}</td><td style={{ padding: 10, textAlign: "right" }}>{money(row.monthly_cost)}</td>
                     </tr>)}</tbody>
                   </table>
                 </div>
