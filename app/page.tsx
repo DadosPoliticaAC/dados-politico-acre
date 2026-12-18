@@ -39,6 +39,23 @@ export default function Home() {
         <div className="number-item"><strong>03</strong><small>ESFERAS DE GOVERNO</small></div>
       </section>
 
+      <section className="portal-links-section wrap" aria-label="Bases públicas do portal">
+        <span className="section-kicker">CONSULTA PÚBLICA</span>
+        <h2>Explore os dados</h2>
+        <p>Informações disponíveis para leitura pública, organizadas por tema e com indicação da situação de cada registro.</p>
+        <div className="portal-links">
+          <Link href="/consulta"><strong>Políticos e mandatos</strong><small>Perfis, cargos e histórico de mandatos.</small></Link>
+          <Link href="/vereadores"><strong>Vereadores</strong><small>Representantes municipais e legislaturas.</small></Link>
+          <Link href="/pessoal"><strong>Pessoal e equipes</strong><small>Quantitativos agregados e custos informados.</small></Link>
+          <Link href="/emendas"><strong>Emendas parlamentares</strong><small>Valores publicados, entidades e destinações.</small></Link>
+          <Link href="/despesas"><strong>Despesas públicas</strong><small>Execução orçamentária e registros de despesas.</small></Link>
+          <Link href="/obras"><strong>Obras públicas</strong><small>Projetos, situação, prazos e valores disponíveis.</small></Link>
+          <Link href="/contratos"><strong>Contratos públicos</strong><small>Objeto, fornecedor, órgão e valor contratado.</small></Link>
+          <Link href="/fiscalizacao"><strong>Fiscalização</strong><small>Itens de acompanhamento e controle público.</small></Link>
+          <Link href="/metodologia"><strong>Metodologia</strong><small>Critérios de coleta, validação e leitura dos dados.</small></Link>
+        </div>
+      </section>
+
       <footer>
         <div className="wrap footer-inner">
           <a className="brand footer-brand" href="#inicio">
