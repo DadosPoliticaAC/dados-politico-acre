@@ -63,6 +63,13 @@ export default function Eleicoes2024Page() {
         <h1>Resultados municipais de 2024</h1>
         <p className="directory-intro">Relação dos 22 prefeitos e 241 vereadores eleitos nos 22 municípios do Acre em 2024, com partido da candidatura e votação nominal. O resultado eleitoral registra a eleição, não comprova que o candidato permaneceu no exercício durante todo o mandato. Substituições e suplências são acompanhadas separadamente nos mandatos.</p>
         <div className="directory-filters">
+          <label>CARGO
+            <select value={office} onChange={event => setOffice(event.target.value)}>
+              <option value="all">Todos os cargos</option>
+              <option value="Prefeito">Prefeitos</option>
+              <option value="Vereador">Vereadores</option>
+            </select>
+          </label>
           <label>MUNICÍPIO
             <select value={municipality} onChange={event => setMunicipality(event.target.value)}>
               <option value="all">Todos os municípios</option>
@@ -70,12 +77,12 @@ export default function Eleicoes2024Page() {
             </select>
           </label>
           <label>BUSCAR
-            <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Nome do vereador ou partido" />
+            <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Nome do candidato ou partido" />
           </label>
         </div>
         <div className="profile-metric-grid">
           <article className="profile-metric"><span>Eleitos cadastrados</span><strong>{filtered.length.toLocaleString("pt-BR")}</strong><small>De {rows.length.toLocaleString("pt-BR")} eleitos registrados</small></article>
-          <article className="profile-metric"><span>Municípios</span><strong>{new Set(filtered.map(row => row.municipalities?.name)).size}</strong><small>Câmaras municipais abrangidas</small></article>
+          <article className="profile-metric"><span>Municípios</span><strong>{new Set(filtered.map(row => row.municipalities?.name)).size}</strong><small>Municípios abrangidos</small></article>
           <article className="profile-metric"><span>Partidos</span><strong>{new Set(filtered.map(row => row.party_acronym).filter(Boolean)).size}</strong><small>Siglas das candidaturas de 2024</small></article>
         </div>
         {loading && <p className="directory-state">Carregando resultados eleitorais…</p>}
