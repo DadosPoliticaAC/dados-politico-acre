@@ -67,7 +67,8 @@ export default function ConsultaPage() {
       let query = supabase
         .from("mandates")
         .select("id, position, sphere, municipality_id, party_id, start_date, end_date, status, source_name, source_url, source_checked_at, verified, politicians(id, name, photo_url, biography), municipalities(name), parties(acronym, name)")
-        .or("start_date.gte.2024-01-01,end_date.gte.2024-01-01,end_date.is.null")
+        .lte("start_date", "2026-12-31")
+        .or("end_date.gte.2024-01-01,end_date.is.null")
         .order("position", { ascending: true });
       if (scope === "municipio") query = query.eq("sphere", "municipal");
       else query = query.in("sphere", ["state", "federal"]);
@@ -99,7 +100,7 @@ export default function ConsultaPage() {
         <Link href="/" className="directory-back">← Página inicial</Link>
         <span className="section-kicker">BANCO DE DADOS POLÍTICOS AC</span>
         <h1>Consulta de representantes</h1>
-        <p className="directory-intro">Mandatos com início a partir de 2024. Os resultados dependem dos registros efetivamente cadastrados e publicados no banco de dados.</p>
+        <p className="directory-intro">Mandatos com início até 31 de dezembro de 2026 e vigência em algum momento desde 2024. Os resultados dependem dos registros efetivamente cadastrados e publicados no banco de dados.</p>
 
         <div className="directory-filters">
           <label>ESFERA
