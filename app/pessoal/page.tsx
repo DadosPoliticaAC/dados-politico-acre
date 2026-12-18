@@ -20,6 +20,8 @@ type StaffRow = {
   politicians: { id: string; name: string } | null;
 };
 
+type AppointedPositionRow = { id: string; agency: string; position_title: string; sphere: string; quantity: number; monthly_cost: number | null; reference_month: string; source_name: string | null; notes: string | null; verified: boolean };
+
 type MandateInfo = {
   id: string;
   position: string;
@@ -60,6 +62,7 @@ function monthLabel(value: string) {
 export default function PublicStaffPage() {
   const [rows, setRows] = useState<StaffRow[]>([]);
   const [mandates, setMandates] = useState<MandateInfo[]>([]);
+  const [appointedRows, setAppointedRows] = useState<AppointedPositionRow[]>([]);
   const [sphere, setSphere] = useState("all");
   const [municipality, setMunicipality] = useState("all");
   const [position, setPosition] = useState("all");
@@ -72,7 +75,7 @@ export default function PublicStaffPage() {
     let active = true;
 
     async function load() {
-      const [staffResult, mandatesResult] = await Promise.all([
+      const [staffResult, mandatesResult, appointedResult] = await Promise.all([
         supabase
           .from("politician_staff_snapshots")
           .select("id, politician_id, mandate_id, reference_month, staff_type, category, staff_count, monthly_cost, source_agency, source_url, verified, collected_at, politicians(id, name)")
@@ -81,18 +84,20 @@ export default function PublicStaffPage() {
         supabase
           .from("mandates")
           .select("id, position, sphere, municipalities(name)"),
+        supabase.from("appointed_positions").select("id,agency,position_title,sphere,quantity,monthly_cost,reference_month,source_name,notes,verified").order("agency").order("position_title"),
       ]);
 
       if (!active) return;
 
-      if (staffResult.error || mandatesResult.error) {
+      if (staffResult.error || mandatesResult.error || appointedResult.error) {
         setError(
           "Não foi possível carregar os dados agregados. " +
-          (staffResult.error?.message || mandatesResult.error?.message || "")
+          (staffResult.error?.message || mandatesResult.error?.message || appointedResult.error?.message || "")
         );
       } else {
         setRows((staffResult.data || []) as unknown as StaffRow[]);
         setMandates((mandatesResult.data || []) as unknown as MandateInfo[]);
+        setAppointedRows((appointedResult.data || []) as unknown as AppointedPositionRow[]);
       }
 
       setLoading(false);
@@ -307,6 +312,23 @@ export default function PublicStaffPage() {
                 </section>
               </>
             )}
+
+            <section className="profile-section" style={{ marginTop: 36 }}>
+              <h2>Quadro agregado da administração estadual</h2>
+              <p className="directory-intro">Quantitativos por órgão e tipo de vínculo, extraídos do relatório da Comissão de Transição Governamental com data-base de 13/11/2026. Estes números descrevem estruturas dos órgãos e não devem ser interpretados como equipe pessoal da governadora ou de um político específico.</p>
+              <p className="directory-count">{appointedRows.filter(row => row.sphere === "state").length} registros em {new Set(appointedRows.filter(row => row.sphere === "state").map(row => row.agency)).size} órgãos/entidades cadastrados nesta base.</p>
+              {appointedRows.filter(row => row.sphere === "state").length === 0 ? <div className="directory-empty">Não há quadro agregado importado.</div> : (
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", background: "#fff" }}>
+                    <thead><tr><th style={{ textAlign: "left", padding: 10 }}>Órgão</th><th style={{ textAlign: "left", padding: 10 }}>Categoria</th><th style={{ textAlign: "right", padding: 10 }}>Quantidade</th><th style={{ textAlign: "right", padding: 10 }}>Custo mensal</th></tr></thead>
+                    <tbody>{appointedRows.filter(row => row.sphere === "state").map(row => <tr key={row.id} style={{ borderTop: "1px solid #dbe2ea" }}>
+                      <td style={{ padding: 10 }}>{row.agency}</td><td style={{ padding: 10 }}>{row.position_title}</td><td style={{ padding: 10, textAlign: "right" }}>{row.quantity.toLocaleString("pt-BR")}</td><td style={{ padding: 10, textAlign: "right" }}>{money(row.monthly_cost)}</td>
+                    </tr>)}</tbody>
+                  </table>
+                </div>
+              )}
+              <p className="directory-note">A base apresenta apenas os órgãos cujos quantitativos foram individualizados e importados até o momento. Custo mensal não informado no relatório aparece como “Não informado”, nunca como zero. Fonte documental: {appointedRows[0]?.source_name || "Relatório Final da Comissão de Transição Governamental — Acre 2026/2027"}.</p>
+            </section>
 
             <p className="directory-note">
               A página publica somente quantitativos e valores agregados por categoria, sem nomes,
