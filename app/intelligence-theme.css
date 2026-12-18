@@ -1,0 +1,88 @@
+/* O Seringal — camada visual Intelligence Desk */
+:root {
+  --os-bg: #08111f;
+  --os-surface: #101d2e;
+  --os-surface-2: #14243a;
+  --os-border: #26384d;
+  --os-text: #e8eef7;
+  --os-muted: #94a5ba;
+  --os-accent: #36c6a0;
+  --os-accent-soft: rgba(54,198,160,.12);
+}
+html { color-scheme: dark; }
+body { background: var(--os-bg); color: var(--os-text); font-family: Inter, system-ui, sans-serif; }
+.wrap { max-width: 1320px; }
+.topline { background: #050b14; border-bottom: 1px solid #1d2b3d; }
+.header { min-height: 76px; }
+.brand-copy strong { color: #f3f7fc; letter-spacing: .7px; }
+.brand-copy small { color: #8da1b8; }
+.nav { color: #b5c3d4; gap: 22px; }
+.nav a { transition: color .18s ease; }
+.nav a:hover, .directory-back:hover { color: var(--os-accent); }
+.header-cta, .search-row button { background: var(--os-accent); color: #041710; border-radius: 7px; }
+.hero { background: radial-gradient(ellipse at 78% 35%, #183451 0%, #0d1b2d 43%, #08111f 78%); min-height: 480px; }
+.hero-grid { opacity: .2; }
+.hero h1 { letter-spacing: -2.5px; }
+.search-panel, .source-card { background: var(--os-surface); color: var(--os-text); border: 1px solid var(--os-border); border-radius: 12px; box-shadow: 0 22px 65px rgba(0,0,0,.28); }
+.search-input-wrap, .search-row select, .selection-panel select { background: #0b1727; border: 1px solid var(--os-border); color: var(--os-text); border-radius: 7px; }
+.search-input-wrap input { background: transparent; color: var(--os-text); }
+.numbers { border-color: var(--os-border); }
+.numbers-intro strong, .number-item strong, .section-heading h2, .preview-inner h2, .area-card h3, .final-inner h2 { color: var(--os-text); }
+.number-item { border-color: var(--os-border); }
+.section-pad { padding-top: 76px; padding-bottom: 76px; }
+.section-heading h2, .preview-inner h2 { letter-spacing: -1px; }
+.area-grid { gap: 16px; }
+.area-card, .institution-card, .scope-option { background: var(--os-surface); color: var(--os-text); border: 1px solid var(--os-border); border-radius: 12px; }
+.area-card { min-height: 210px; padding: 26px; }
+.area-card:hover, .institution-card:hover { border-color: var(--os-accent); box-shadow: 0 14px 36px rgba(0,0,0,.2); }
+.area-card h3, .institution-card strong { color: var(--os-text); }
+.area-card p, .institution-card span, .institution-card small, .section-heading > p { color: var(--os-muted); }
+.area-icon { background: var(--os-accent-soft); color: var(--os-accent); border-radius: 9px; }
+.area-link, .area-link b, .institution-card b { color: var(--os-accent); }
+.method, .about, footer { background: #050b14; border-top: 1px solid #1b2a3d; }
+.method h2, .about h2 { color: #f1f5fa; }
+.data-preview, .final-cta, .interactive-maps { background: var(--os-bg); }
+.source-card-head, .source-row { border-color: var(--os-border); color: var(--os-muted); }
+.source-card-head, .source-row b { color: var(--os-text); }
+.source-foot, .final-inner p { color: var(--os-muted); }
+.about-symbol { border-color: var(--os-border); border-radius: 18px; }
+.directory-page { background: var(--os-bg); }
+.directory-wrap h1, .directory-filters label, .directory-empty { color: var(--os-text); }
+.directory-intro, .directory-state, .directory-count, .directory-note { color: var(--os-muted); }
+.directory-filters, .directory-empty, .politician-card, .profile-section, .profile-data-chart, .profile-chart, .profile-metric, .profile-hero, .rating-form, .map-panel, .map-sidebar, .ranking-card, .data-card, .table-wrap, .filter-panel {
+  background: var(--os-surface); border-color: var(--os-border); color: var(--os-text);
+}
+.directory-filters { border-radius: 12px; }
+.directory-filters select, .directory-filters input, .rating-form select { background: #0b1727; color: var(--os-text); border: 1px solid var(--os-border); border-radius: 7px; }
+.politician-card { border-radius: 12px; padding: 17px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.politician-card h2, .profile-section h2, .profile-record strong, .profile-metric strong, .profile-chart h3, .profile-data-chart-heading h3 { color: var(--os-text); }
+.politician-card p, .politician-card small, .profile-record p, .profile-record small, .profile-muted, .profile-description, .profile-note { color: var(--os-muted); }
+.politician-avatar { border-radius: 9px; background: #1c344a; color: var(--os-accent); }
+.politician-office, .profile-source { color: var(--os-accent); }
+.profile-hero { background: linear-gradient(120deg, #142a41, #0c1929); border: 1px solid var(--os-border); border-radius: 14px; padding: 30px; }
+.profile-photo { border-radius: 10px; background: #1d3449; color: var(--os-accent); }
+.profile-section { border: 1px solid var(--os-border); border-radius: 12px; padding: 24px; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+.profile-record { border-color: var(--os-border); }
+.record-status { background: var(--os-accent-soft); color: var(--os-accent); border-radius: 5px; }
+.profile-metric-grid { gap: 12px; }
+.profile-metric { background: #0b1727; border: 1px solid var(--os-border); border-radius: 10px; padding: 17px; }
+.profile-metric span, .profile-metric small { color: var(--os-muted); }
+.profile-data-chart, .profile-chart { border: 1px solid var(--os-border); border-radius: 11px; padding: 18px; }
+.profile-data-chart-heading { border-color: var(--os-border); }
+.profile-chart-track { background: #26384d; }
+.profile-chart-track i { background: var(--os-accent); }
+.profile-chart-column i { background: linear-gradient(180deg,#48d5ae,#1d8f79); }
+.profile-chart-column small, .profile-chart-axis { color: var(--os-muted); }
+.map-tabs button { background: var(--os-surface); border-color: var(--os-border); color: var(--os-text); border-radius: 7px; }
+.map-tabs button.active { background: var(--os-accent); color: #041710; border-color: var(--os-accent); }
+button, a, input, select { transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 3px; }
+@media (max-width: 700px) {
+ .header { gap: 12px; }
+ .profile-section { padding: 17px; }
+ .profile-hero { border-radius: 10px; }
+ .numbers { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
