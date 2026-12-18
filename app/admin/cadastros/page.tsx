@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-type Politician = { id: string; name: string };
+type Politician = { id: string; name: string; birth_date: string | null; birth_place: string | null };
 type Municipality = { id: number; name: string };
 type Party = { id: number; name: string; acronym: string | null };
 
@@ -24,11 +24,13 @@ export default function CadastrosPage() {
   const [loading, setLoading] = useState(true);
   const [savingPerson, setSavingPerson] = useState(false);
   const [savingMandate, setSavingMandate] = useState(false);
+  const [savingBirth, setSavingBirth] = useState(false);
   const [message, setMessage] = useState("");
   const [politicians, setPoliticians] = useState<Politician[]>([]);
   const [municipalities, setMunicipalities] = useState<Municipality[]>([]);
   const [parties, setParties] = useState<Party[]>([]);
-  const [person, setPerson] = useState({ name: "", photo_url: "", biography: "" });
+  const [person, setPerson] = useState({ name: "", photo_url: "", biography: "", birth_date: "", birth_place: "" });
+  const [birthEditor, setBirthEditor] = useState({ politician_id: "", birth_date: "", birth_place: "" });
   const [mandate, setMandate] = useState({
     politician_id: "", position: "prefeito", sphere: "municipal",
     municipality_id: "", party_id: "", start_date: "2025-01-01",
@@ -53,7 +55,7 @@ export default function CadastrosPage() {
 
   async function loadPoliticians() {
     const { data, error } = await supabase.from("politicians")
-      .select("id, name").order("name");
+      .select("id, name, birth_date, birth_place").order("name");
     if (error) setMessage("Erro ao carregar políticos: " + error.message);
     else setPoliticians(data || []);
   }
@@ -86,7 +88,7 @@ export default function CadastrosPage() {
     else {
       setPoliticians(current => [...current, data].sort((a,b) => a.name.localeCompare(b.name, "pt-BR")));
       setMandate(current => ({ ...current, politician_id: data.id }));
-      setPerson({ name: "", photo_url: "", biography: "" });
+      setPerson({ name: "", photo_url: "", biography: "", birth_date: "", birth_place: "" });
       setMessage("Político cadastrado. Agora vincule o mandato na seção abaixo.");
     }
     setSavingPerson(false);
