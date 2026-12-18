@@ -14,6 +14,7 @@ type Staff = { id: string; reference_month: string; staff_type: string; category
 type Compensation = { id: string; reference_month: string; compensation_type: string; gross_monthly: number | null; net_monthly: number | null; allowances_monthly: number | null; other_payments_monthly: number | null; source_agency: string | null; source_url: string; source_document: string | null; verified: boolean; notes: string | null };
 type LegislativeStaffMember = { id: string; full_name: string; position_title: string; employment_type: string | null; gross_monthly: number | null; net_monthly: number | null; reference_month: string; appointment_date: string | null; termination_date: string | null; source_agency: string | null; source_url: string; verified: boolean };
 type LegislativeExpense = { id: string; category: string; description: string | null; amount: number; expense_date: string; official_record_id: string | null; source_name: string | null; source_url: string | null; verified: boolean };
+type LegislativeActivitySummary = { id: string; reference_year: number; bills_authored: number | null; indications_authored: number | null; motions_authored: number | null; requests_authored: number | null; proposals_authored: number | null; proposals_reported: number | null; plenary_votes: number | null; speeches: number | null; plenary_presence_days: number | null; plenary_absences_justified: number | null; plenary_absences_unjustified: number | null; committee_presence_meetings: number | null; committee_absences_justified: number | null; committee_absences_unjustified: number | null; source_agency: string | null; verified: boolean };
 type RatingSummary = { average_score: number; total_ratings: number };
 
 const actionNames: Record<string,string> = { bill:"Projeto apresentado", law:"Lei", request:"Requerimento", indication:"Indicação", motion:"Moção", vote:"Votação", speech:"Pronunciamento", attendance:"Presença", other:"Outra atividade" };
@@ -40,7 +41,7 @@ export default function PoliticianProfilePage() {
   const [staff,setStaff] = useState<Staff[]>([]);
   const [compensation,setCompensation] = useState<Compensation[]>([]);
   const [legislativeStaff,setLegislativeStaff] = useState<LegislativeStaffMember[]>([]);
-  const [legislativeExpenses,setLegislativeExpenses] = useState<LegislativeExpense[]>([]);
+  const [legislativeExpenses,setLegislativeExpenses] = useState<LegislativeExpense[]>([]);\n  const [activitySummaries,setActivitySummaries] = useState<LegislativeActivitySummary[]>([]);
   const [ratingSummary,setRatingSummary] = useState<RatingSummary|null>(null);
   const [userId,setUserId] = useState<string|null>(null);
   const [myScore,setMyScore] = useState("");
@@ -52,7 +53,7 @@ export default function PoliticianProfilePage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [p,m,a,c,s,comp,lsm,le,rating,user] = await Promise.all([
+      const [p,m,a,c,s,comp,lsm,le,las,rating,user] = await Promise.all([
         supabase.from("politicians").select("id,name,photo_url,biography,birth_date,birth_place").eq("id",id).maybeSingle(),
         supabase.from("mandates").select("id,position,sphere,start_date,end_date,status,source_name,source_url,source_checked_at,verified,municipalities(name),parties(acronym)").eq("politician_id",id).order("start_date",{ascending:false}),
         supabase.from("political_actions").select("id,action_type,title,description,protocol_number,action_date,status,outcome_date,official_url,source_agency,verified,source_checked_at").eq("politician_id",id).order("action_date",{ascending:false}),
@@ -60,7 +61,7 @@ export default function PoliticianProfilePage() {
         supabase.from("politician_staff_snapshots").select("id,reference_month,staff_type,category,staff_count,monthly_cost,source_agency,source_url,verified,collected_at").eq("politician_id",id).order("reference_month",{ascending:false}),
         supabase.from("politician_compensation_snapshots").select("id,reference_month,compensation_type,gross_monthly,net_monthly,allowances_monthly,other_payments_monthly,source_agency,source_url,source_document,verified,notes").eq("politician_id",id).order("reference_month",{ascending:false}),
         supabase.from("legislative_staff_members").select("id,full_name,position_title,employment_type,gross_monthly,net_monthly,reference_month,appointment_date,termination_date,source_agency,source_url,verified").eq("politician_id",id).order("reference_month",{ascending:false}),
-        supabase.from("legislative_expenses").select("id,category,description,amount,expense_date,official_record_id,source_name,source_url,verified").eq("politician_id",id).order("expense_date",{ascending:false}),
+        supabase.from("legislative_expenses").select("id,category,description,amount,expense_date,official_record_id,source_name,source_url,verified").eq("politician_id",id).order("expense_date",{ascending:false}),\n        supabase.from("legislative_activity_summaries").select("id,reference_year,bills_authored,indications_authored,motions_authored,requests_authored,proposals_authored,proposals_reported,plenary_votes,speeches,plenary_presence_days,plenary_absences_justified,plenary_absences_unjustified,committee_presence_meetings,committee_absences_justified,committee_absences_unjustified,source_agency,verified").eq("politician_id",id).order("reference_year",{ascending:false}),
         supabase.from("public_rating_summary").select("average_score,total_ratings").eq("politician_id",id).maybeSingle(),
         supabase.auth.getUser()
       ]);
@@ -73,7 +74,7 @@ export default function PoliticianProfilePage() {
       setStaff((s.data || []) as Staff[]);
       setCompensation((comp.data || []) as Compensation[]);
       setLegislativeStaff((lsm.data || []) as LegislativeStaffMember[]);
-      setLegislativeExpenses((le.data || []) as LegislativeExpense[]);
+      setLegislativeExpenses((le.data || []) as LegislativeExpense[]);\n      setActivitySummaries((las.data || []) as LegislativeActivitySummary[]);
       setRatingSummary(rating.data as RatingSummary | null);
       const currentUser = user.data.user;
       setUserId(currentUser?.id || null);
@@ -200,6 +201,24 @@ export default function PoliticianProfilePage() {
 
       <section className="profile-section"><h2>Atividade institucional</h2>
         {actions.length ? actions.map(a=><article className="profile-record" key={a.id}><div><span className="section-kicker">{actionNames[a.action_type] || a.action_type}</span><strong>{a.title}</strong>{a.description && <p>{a.description}</p>}<small>{date(a.action_date)} · {a.protocol_number || "Protocolo não informado"} · {a.source_agency || "Órgão não informado"}</small>{a.status && <small>Situação registrada: {a.status}</small>}{a.outcome_date && <small>Data do resultado: {date(a.outcome_date)}</small>}</div><span className="record-status">{verification(a.source_checked_at, a.verified)}</span></article>) : <p className="profile-muted">Atividades e proposições ainda não cadastradas.</p>}
+      </section>
+
+      <section className="profile-section"><h2>Resumo anual da atividade legislativa</h2>
+        {activitySummaries.length ? activitySummaries.map(row=><article className="profile-record" key={row.id}>
+          <div style={{width:"100%"}}>
+            <strong>Ano {row.reference_year}</strong>
+            <div className="profile-metric-grid" style={{marginTop:12}}>
+              {[
+                ["Projetos de lei",row.bills_authored],["Indicações",row.indications_authored],["Moções",row.motions_authored],["Requerimentos",row.requests_authored],
+                ["Proposições de autoria",row.proposals_authored],["Proposições relatadas",row.proposals_reported],["Votações nominais",row.plenary_votes],["Discursos em plenário",row.speeches],
+                ["Presenças em plenário (dias)",row.plenary_presence_days],["Ausências justificadas",row.plenary_absences_justified],["Ausências não justificadas",row.plenary_absences_unjustified],
+                ["Presenças em comissões",row.committee_presence_meetings],["Ausências justificadas em comissões",row.committee_absences_justified],["Ausências não justificadas em comissões",row.committee_absences_unjustified]
+              ].filter((item): item is [string,number] => item[1] !== null).map(([label,value])=><div className="profile-metric" key={label}><span>{label}</span><strong>{value.toLocaleString("pt-BR")}</strong></div>)}
+            </div>
+            <small>{row.source_agency || "Fonte institucional"} · {row.verified ? "Dados conferidos" : "Conferência pendente"}</small>
+          </div>
+        </article>) : <p className="profile-muted">Resumo anual de atividade ainda não importado. A ausência de resumo não significa ausência de atuação parlamentar.</p>}
+        <p className="profile-note">Os quantitativos são reproduzidos conforme os painéis oficiais de cada órgão e não substituem a consulta individual de cada proposição, votação ou presença.</p>
       </section>
 
       <section className="profile-section"><h2>Compromissos públicos</h2>
