@@ -1401,3 +1401,101 @@ button:disabled,input[type="button"]:disabled,input[type="submit"]:disabled{opac
 button:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .map-tabs button,.scope-option,.map-secondary-action{background:var(--control-bg);color:var(--control-text);border-color:var(--control-border)}
 .map-tabs button.active,.scope-option.selected,button[aria-pressed="true"],button[aria-selected="true"]{background:var(--control-bg-active);color:var(--navy);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+
+
+ 
+/* PADRÃO GLOBAL DE BOTÕES — referência visual: Município / Estado do Acre */
+:root {
+  --control-bg: #101d2d;
+  --control-bg-hover: #17283b;
+  --control-bg-active: #1d3045;
+  --control-border: #2b3c50;
+  --control-text: #e4edf6;
+  --control-muted: #aab8c7;
+}
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"],
+.header-cta,
+.scope-option,
+.institution-card,
+.map-tabs button,
+.map-link-card,
+.map-secondary-action,
+.map-municipality-list button,
+.rating-form button,
+.search-row button,
+.nav a,
+.portal-links a {
+  background: var(--control-bg) !important;
+  color: var(--control-text) !important;
+  border: 1px solid var(--control-border) !important;
+  border-radius: 20px !important;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease !important;
+}
+button:hover:not(:disabled),
+input[type="button"]:hover:not(:disabled),
+input[type="submit"]:hover:not(:disabled),
+[role="button"]:hover,
+.header-cta:hover,
+.scope-option:hover,
+.institution-card:hover,
+.map-tabs button:hover,
+.map-link-card:hover,
+.map-secondary-action:hover,
+.map-municipality-list button:hover,
+.rating-form button:hover:not(:disabled),
+.search-row button:hover:not(:disabled),
+.nav a:hover,
+.portal-links a:hover {
+  background: var(--control-bg-hover) !important;
+  border-color: #465b72 !important;
+  color: #f4f8fc !important;
+}
+button:active:not(:disabled),
+input[type="button"]:active:not(:disabled),
+input[type="submit"]:active:not(:disabled),
+[role="button"]:active,
+.header-cta:active,
+.scope-option:active,
+.institution-card:active,
+.map-tabs button:active,
+.map-link-card:active,
+.map-secondary-action:active,
+.map-municipality-list button:active,
+.rating-form button:active:not(:disabled),
+.search-row button:active:not(:disabled) {
+  background: var(--control-bg-active) !important;
+}
+.scope-option.selected,
+.map-tabs button.active,
+button[aria-pressed="true"],
+button[aria-selected="true"] {
+  background: #1a2b3e !important;
+  border-color: #52677d !important;
+  color: #f4f8fc !important;
+  box-shadow: inset 0 0 0 1px #354b62 !important;
+}
+.scope-option span,
+.institution-card span,
+.institution-card small,
+.map-link-card span,
+.nav a,
+.portal-links small {
+  color: var(--control-muted) !important;
+}
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible {
+  outline: 2px solid #9fb4c9 !important;
+  outline-offset: 3px;
+}
