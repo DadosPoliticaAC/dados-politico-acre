@@ -44,12 +44,6 @@ export default function Home() {
         <h2>Explore os dados</h2>
         <p>Informações disponíveis para leitura pública, organizadas por tema e com indicação da situação de cada registro.</p>
         <div className="portal-links">
-          <Link href="/consulta"><strong>Políticos e mandatos</strong><small>Perfis, cargos e histórico de mandatos.</small></Link>
-          <Link href="/vereadores"><strong>Vereadores</strong><small>Representantes municipais e legislaturas.</small></Link>
-          <Link href="/eleicoes/2024"><strong>Eleitos em 2024</strong><small>Os 241 vereadores eleitos nas 22 cidades do Acre.</small></Link>
-          <Link href="/eleicoes/2026"><strong>Eleitos em 2026</strong><small>Governadora, senadores e deputados do Acre.</small></Link>
-          <Link href="/pessoal"><strong>Pessoal e equipes</strong><small>Quantitativos agregados e custos informados.</small></Link>
-          <Link href="/emendas"><strong>Emendas parlamentares</strong><small>Valores publicados, entidades e destinações.</small></Link>
           <Link href="/despesas"><strong>Despesas públicas</strong><small>Execução orçamentária e registros de despesas.</small></Link>
           <Link href="/obras"><strong>Obras públicas</strong><small>Projetos, situação, prazos e valores disponíveis.</small></Link>
           <Link href="/contratos"><strong>Contratos públicos</strong><small>Objeto, fornecedor, órgão e valor contratado.</small></Link>
