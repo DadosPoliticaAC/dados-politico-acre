@@ -323,7 +323,7 @@ export default function PublicStaffPage() {
 
             <section className="profile-section" style={{ marginTop: 36 }}>
               <h2>Quadro agregado da administração estadual</h2>
-              <p className="directory-intro">Quantitativos por órgão e tipo de vínculo, extraídos do relatório da Comissão de Transição Governamental com data-base de 13/11/2026. Estes números descrevem estruturas dos órgãos e não devem ser interpretados como equipe pessoal da governadora ou de um político específico.</p>
+              <p className="directory-intro">Quantitativos por órgão e tipo de vínculo, extraídos do relatório da Comissão de Transição Governamental com data-base de 13/11/2026, além de limites legais de cargos e funções previstos na LC nº 419/2022. Quantidade autorizada e custo teórico legal não significam ocupação efetiva nem folha paga. Estes números não representam equipe pessoal da governadora ou de um político específico.</p>
               <p className="directory-count">{appointedRows.filter(row => row.sphere === "state").length} registros em {new Set(appointedRows.filter(row => row.sphere === "state").map(row => row.agency)).size} órgãos/entidades cadastrados nesta base.</p>
               {statewideAggregate.length > 0 && (
                 <div className="profile-metric-grid" style={{ margin: "20px 0" }}>
@@ -336,14 +336,14 @@ export default function PublicStaffPage() {
               {appointedRows.filter(row => row.sphere === "state").length === 0 ? <div className="directory-empty">Não há quadro agregado importado.</div> : (
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", background: "#fff" }}>
-                    <thead><tr><th style={{ textAlign: "left", padding: 10 }}>Órgão</th><th style={{ textAlign: "left", padding: 10 }}>Categoria</th><th style={{ textAlign: "right", padding: 10 }}>Quantidade</th><th style={{ textAlign: "right", padding: 10 }}>Custo mensal</th></tr></thead>
+                    <thead><tr><th style={{ textAlign: "left", padding: 10 }}>Órgão</th><th style={{ textAlign: "left", padding: 10 }}>Categoria e fonte</th><th style={{ textAlign: "left", padding: 10 }}>Referência</th><th style={{ textAlign: "right", padding: 10 }}>Quantidade</th><th style={{ textAlign: "right", padding: 10 }}>Custo mensal</th></tr></thead>
                     <tbody>{appointedRows.filter(row => row.sphere === "state").map(row => <tr key={row.id} style={{ borderTop: "1px solid #dbe2ea" }}>
-                      <td style={{ padding: 10 }}>{row.agency}</td><td style={{ padding: 10 }}>{row.position_title}</td><td style={{ padding: 10, textAlign: "right" }}>{row.quantity === null ? "Não informado" : row.quantity.toLocaleString("pt-BR")}</td><td style={{ padding: 10, textAlign: "right" }}>{money(row.monthly_cost)}</td>
+                      <td style={{ padding: 10 }}>{row.agency}</td><td style={{ padding: 10 }}><strong>{row.position_title}</strong><small style={{ display: "block", maxWidth: 420, marginTop: 4 }}>{row.source_name || "Fonte não informada"}{row.notes ? " · " + row.notes : ""}</small></td><td style={{ padding: 10 }}>{monthLabel(row.reference_month.slice(0, 7))}</td><td style={{ padding: 10, textAlign: "right" }}>{row.quantity === null ? "Não informado" : row.quantity.toLocaleString("pt-BR")}</td><td style={{ padding: 10, textAlign: "right" }}>{money(row.monthly_cost)}</td>
                     </tr>)}</tbody>
                   </table>
                 </div>
               )}
-              <p className="directory-note">A base apresenta apenas os órgãos cujos quantitativos foram individualizados e importados até o momento. Custo mensal não informado no relatório aparece como “Não informado”, nunca como zero. Fonte documental: {appointedRows[0]?.source_name || "Relatório Final da Comissão de Transição Governamental — Acre 2026/2027"}.</p>
+              <p className="directory-note">Os registros distinguem quantitativos observados no relatório de 2026 e limites legais autorizados pela LC nº 419/2022. A fonte, a data de referência e as notas específicas aparecem em cada linha. Custo mensal não informado aparece como “Não informado”, nunca como zero.</p>
             </section>
 
             <p className="directory-note">
